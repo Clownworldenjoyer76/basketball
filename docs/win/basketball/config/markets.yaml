@@ -1,0 +1,267 @@
+# docs/win/basketball/markets.yaml
+# selection_mode:
+#   pick_one       = if both sides pass, keep only one
+#   all_qualifying = keep every side that passes
+# pick_preference:
+#   Only matters when selection_mode = pick_one.
+#  metric options:
+#     ev
+#     kelly
+#     model_prob
+#     edge_vs_market
+#   direction options:
+#     max
+#     min
+pick_preference: { metric: model_prob, direction: max }
+ml_vs_spread_tiebreak: model_prob
+markets:
+#########################################################################################################################################################
+#########################################################################################################################################################
+######################################              NBA                                   ###############################################################
+#########################################################################################################################################################
+#########################################################################################################################################################
+  nba:
+    moneyline:
+      enabled: true
+      selection_mode: pick_one
+      pick_preference: { metric: model_prob, direction: max }
+
+      home:
+        enabled: true
+        odds_bands:           [[-150, 10000]]
+        ev_bands:             [[0.00, 1000.0]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.60, 1.0]]
+
+      away:
+        enabled: true
+        odds_bands:           [[-100000, -100], [149.99, 199.99]]
+        ev_bands:             [[0.00, 1000.0]]
+        kelly_bands:          [[0.00, 0.20]]
+        model_prob_bands:     [[0.50, 1.0]]
+
+###  NBA SPREAD  #######################################################################################################################################
+
+    spread:
+      enabled: true
+      selection_mode: pick_one
+      pick_preference: { metric: model_prob, direction: max }
+
+      home:
+        enabled: true
+        line_bands:           [[-100.0, 100.0]]
+        odds_bands:           [[-100000, -110.0]]
+        ev_bands:             [[0.00, 1000.0]]
+        kelly_bands:          [[0.10, 0.20]]
+        model_prob_bands:     [[0.50, 1.0]]
+
+      away:
+        enabled: true
+        line_bands:           [[-100.0, 100.0]]
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.04, 0.0599]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.50, 1.0]]
+
+###  NBA TOTAL  ########################################################################################################################################
+
+    total:
+      enabled: true
+      selection_mode: pick_one
+      pick_preference: { metric: model_prob, direction: max }
+
+      over:
+        enabled: true
+        line_bands:           [[0.0, 214.99], [220.0, 224.99], [230.0, 239.99]]
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.00, 0.0199]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.50, 0.70]]
+
+      under:
+        enabled: true
+        line_bands:           [[225.0, 1000.0]]
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.00, 1000.0]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.70, 1.0]]
+#########################################################################################################################################################
+#########################################################################################################################################################
+######################################              NCAAM                                 ###############################################################
+#########################################################################################################################################################
+#########################################################################################################################################################
+
+  ncaam:
+    moneyline:
+      enabled: true
+      selection_mode: pick_one
+      pick_preference: { metric: model_prob, direction: max }
+
+      home:
+        enabled: true
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.02, 0.075]]
+        kelly_bands:          [[0.05, 1000.0]]
+        model_prob_bands:     [[0.70, 0.80]]
+
+      away:
+        enabled: true
+        odds_bands:           [[-125.0, 10000]]
+        ev_bands:             [[0.00, 1000.0]]
+        kelly_bands:          [[0.00, 1000.0]]
+        model_prob_bands:     [[0.50, 1.0]]
+
+###  NCAAM SPREAD  #####################################################################################################################################
+
+    spread:
+      enabled: true
+      selection_mode: pick_one
+      pick_preference: { metric: model_prob, direction: max }
+
+      home:
+        enabled: true
+        line_bands:           [[-500.0, 500.0]]
+        odds_bands:           [[-149.99, -110.0]]
+        ev_bands:             [[0.00, 0.025], [0.04, 0.10]]
+        kelly_bands:          [[0.10, 1000.0]]
+        model_prob_bands:     [[0.70, 0.60]]
+
+      away:
+        enabled: true
+        line_bands:           [[-500.0, 500.0]]
+        odds_bands:           [[-5000.0, -110.0]]
+        ev_bands:             [[0.00, 0.0299], [0.10, 1000.0]]
+        kelly_bands:          [[0.00, 1000.0]]
+        model_prob_bands:     [[0.80, 0.90]]
+
+###  NCAAM TOTAL  ######################################################################################################################################
+
+    total:
+      enabled: true
+      selection_mode: pick_one
+      pick_preference: { metric: model_prob, direction: max }
+
+      over:
+        enabled: true
+        line_bands:           [[135.0, 1000.0]]
+        odds_bands:           [[-100000, -110.0]]
+        ev_bands:             [[0.075, 0.0999]]
+        kelly_bands:          [[0.00, 1000.0]]
+        model_prob_bands:     [[0.50, 1.0]]
+
+      under:
+        enabled: true
+        line_bands:           [[0.0, 139.99], [155.0, 159.99]]
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.03, 0.0399], [0.05, 0.0749]]
+        kelly_bands:          [[0.00, 1000.0]]
+        model_prob_bands:     [[0.50, 0.750]]
+
+#########################################################################################################################################################
+#########################################################################################################################################################
+######################################              WNBA                                  ###############################################################
+#########################################################################################################################################################
+#########################################################################################################################################################
+
+  wnba:
+    moneyline:
+      enabled: true
+      selection_mode: pick_one
+      pick_preference: { metric: model_prob, direction: max }
+
+      home:
+        enabled: true
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.00, 1000.0]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.50, 1.0]]
+
+      away:
+        enabled: true
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.01, 1000.0]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.50, 1.0]]
+
+###  WNBA SPREAD  ######################################################################################################################################
+
+    spread:
+      enabled: true
+      selection_mode: pick_one
+      pick_preference: { metric: model_prob, direction: max }
+
+      home:
+        enabled: true
+        line_bands:           [[-100.0, 100.0]]
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.00, 1000.0]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.50, 0.70]]
+
+      away:
+        enabled: true
+        line_bands:           [[-100.0, 100.0]]
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.04, 1000.0]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.60, 1.0]]
+
+###  WNBA TOTAL  #######################################################################################################################################
+
+    total:
+      enabled: true
+      selection_mode: pick_one
+      pick_preference: { metric: model_prob, direction: max }
+
+      over:
+        enabled: true
+        line_bands:           [[0.0, 500.0]]
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.00, 1000.0]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.90, 1.0]]
+
+      under:
+        enabled: true
+        line_bands:           [[180.0, 500.0]]
+        odds_bands:           [[-100000, 10000]]
+        ev_bands:             [[0.00, 1000.0]]
+        kelly_bands:          [[0.00, 1000.00]]
+        model_prob_bands:     [[0.60, 1.0]]
+
+#########################################################################################################################################################
+#########################################################################################################################################################
+#########################################################################################################################################################
+#########################################################################################################################################################
+
+# Per-market:
+#
+#   selection_mode
+#
+#     pick_one
+#       If both sides qualify, retain only one according to pick_preference.
+#
+#     all_qualifying
+#       Retain every side that passes.
+#
+#     Development configuration uses:
+#       all_qualifying
+#
+#     This prevents side-selection logic from prematurely removing observations
+#     that are useful for model evaluation.
+#
+#
+#   pick_preference.metric
+#
+#     Supported:
+#       ev
+#       kelly
+#       model_prob
+#       edge_vs_market
+#
+#   pick_preference.direction
+#
+#     Supported:
+#       max
+#       min
+#
