@@ -163,6 +163,55 @@ def find_file(folder: Path, name: str) -> Path:
     return exact
 
 
+# TARGETED_HISTORICAL_FRONTEND_RECOVERY_V1
+_RECOVERY_SCOPES = {("wnba", "2026_05_12"), ("wnba", "2026_05_13"),
+                    ("wnba", "2026_07_20"), ("ncaam", "2026_11_17"),
+                    ("nba", "2026_12_11"), ("ncaam", "2026_12_12")}
+_RECOVERY_DATES = {("nba", "2026_12_11"), ("ncaam", "2026_12_12")}
+
+def _recovery_identity(row):
+    return (clean(row.get("game_date")).replace("-", "_"),
+            " ".join(clean(row.get("home_team")).casefold().split()),
+            " ".join(clean(row.get("away_team")).casefold().split()))
+
+def _recovery_join(league, date, odds_rows, pred_rows):
+    if (league, date) not in _RECOVERY_SCOPES:
+        return odds_rows, pred_rows
+    path = BB / "daily_games" / league / f"{date}_{league.upper()}.csv"
+    _, schedule = read_csv(path)
+    sched, books = {}, {}
+    for r in schedule:
+        sched.setdefault(_recovery_identity(r), []).append(r)
+    for r in odds_rows:
+        books.setdefault(_recovery_identity(r), []).append(r)
+    odds_rows = list(odds_rows)
+    pred_rows = [dict(r) for r in pred_rows]
+    used = {r.get("game_id") for r in odds_rows if r.get("game_id")}
+    for p in pred_rows:
+        k = _recovery_identity(p)
+        matches = sched.get(k, [])
+        if len(matches) != 1 or not matches[0].get("game_id"):
+            continue
+        verified = matches[0]
+        existing = books.get(k, [])
+        if len(existing) == 1 and existing[0].get("game_id"):
+            old = p.get("game_id", "")
+            p["game_id"] = existing[0]["game_id"]
+            if old != p["game_id"]:
+                log(f"HISTORICAL FRONTEND ALIAS | {league} {date} {old} -> {p['game_id']}")
+        elif not existing:
+            official = verified["game_id"]
+            if official in used or p.get("game_id") not in ("", None, official):
+                continue
+            # Only identity/schedule fields, never fabricated odds or selections.
+            row = {f: verified.get(f, "") for f in SLATE_FIRST_COLUMNS}
+            p["game_id"] = official
+            odds_rows.append(row)
+            books[k] = [row]
+            used.add(official)
+            log(f"HISTORICAL FRONTEND NO ODDS | {league} {date} {official}")
+    return odds_rows, pred_rows
+
 def build_slate() -> int:
     upper_cols: list[str] = []
     all_rows: list[dict[str, str]] = []
@@ -175,7 +224,7 @@ def build_slate() -> int:
 
     for league in LEAGUES:
         league_up = league.upper()
-        dates = odds_dates(league)
+        dates = sorted(set(odds_dates(league)) | {d for lg, d in _RECOVERY_DATES if lg == league and (BB / "00_intake/predictions/predictions_cleaned" / lg / f"{d}_{lg.upper()}_predictions.csv").is_file()})
         if not dates:
             log(f"No odds files found for {league_up}; skipping", "WARN")
             continue
@@ -190,10 +239,11 @@ def build_slate() -> int:
             )
 
             odds_headers, odds_rows = read_csv(odds_path)
+            pred_headers, pred_rows = read_csv(pred_path)
+            odds_rows, pred_rows = _recovery_join(league, date, odds_rows, pred_rows)
             if not odds_rows:
                 log(f"Empty odds file {rel(odds_path)}; skipping", "WARN")
                 continue
-            pred_headers, pred_rows = read_csv(pred_path)
             pick_headers, pick_rows = read_csv(picks_path)
             include(odds_headers)
             include(pred_headers)
