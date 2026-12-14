@@ -4,8 +4,9 @@
 
 Default: current New York date plus the previous seven days.
 
-NBA team-name comparisons use:
-    docs/win/basketball/maps/team_map_nba.csv
+Team-name comparisons use the existing NBA, NCAAM and WNBA maps.
+Exact aliases take precedence; punctuation-only variants are resolved only
+when the alphanumeric key identifies one mapped canonical team.
 
 Aliases are resolved transitively. Placeholder names such as
 TBC and TBD are supported without changing actual team identities.
@@ -39,6 +40,8 @@ RESULTS_BASE = BASE / "05_final_scores/results"
 ERROR_DIR = BASE / "errors/05_final_scores"
 LOG_FILE = ERROR_DIR / "00_basketball_final_scores.txt"
 NBA_TEAM_MAP = BASE / "maps/team_map_nba.csv"
+NCAAM_TEAM_MAP = BASE / "maps/team_map_ncaam.csv"
+WNBA_TEAM_MAP = BASE / "maps/team_map_wnba.csv"
 NY = ZoneInfo("America/New_York")
 NCAAM_SCOREBOARD_LIMIT = 1000
 LOCKED_PICKS_ROOT = BASE / "04_select"
@@ -97,38 +100,28 @@ def log(message: str, level: str = "INFO") -> None:
 
 
 def normalize_text(value: Any) -> str:
-    return " ".join(str(value or "").strip().split())
+    return " ".join(("" if value is None else str(value)).strip().split())
 
 
 def comparison_text(value: Any) -> str:
     return normalize_text(value).casefold()
 
 
-@lru_cache(maxsize=1)
-def load_nba_team_map() -> dict[str, str]:
-    """Load and validate the existing NBA team-map CSV.
-
-    Explicit alias mappings take precedence over implicit
-    canonical-name self mappings.
-
-    This prevents the erroneous conflict:
-        TBC -> TBD
-        Winner of EC -> TBC
-
-    Alias chains are resolved to their final destination.
-
-    Contradictory explicit aliases and circular mappings
-    remain fatal.
-    """
-    if not NBA_TEAM_MAP.is_file():
+@lru_cache(maxsize=3)
+def load_team_map(league: str) -> dict[str, str]:
+    """Resolve each league's explicit aliases transitively; reject conflicts."""
+    league = league.strip().lower()
+    team_map = {"nba": NBA_TEAM_MAP, "ncaam": NCAAM_TEAM_MAP, "wnba": WNBA_TEAM_MAP}[league]
+    label = league.upper()
+    if not team_map.is_file():
         raise FileNotFoundError(
-            f"NBA team map not found: {NBA_TEAM_MAP}"
+            f"{label} team map not found: {team_map}"
         )
 
     explicit: dict[str, str] = {}
     canonical_names: set[str] = set()
 
-    with NBA_TEAM_MAP.open(
+    with team_map.open(
         newline="",
         encoding="utf-8-sig",
     ) as handle:
@@ -144,14 +137,14 @@ def load_nba_team_map() -> dict[str, str]:
             set(reader.fieldnames or [])
         ):
             raise ValueError(
-                "NBA team map missing required columns: "
+                f"{label} team map missing required columns: "
                 f"{sorted(required)}"
             )
 
         for line_number, row in enumerate(
             reader, start=2
         ):
-            if comparison_text(row.get("league")) != "nba":
+            if comparison_text(row.get("league")) != league:
                 continue
 
             alias = comparison_text(row.get("alias"))
@@ -161,7 +154,7 @@ def load_nba_team_map() -> dict[str, str]:
 
             if not alias or not canonical:
                 raise ValueError(
-                    "Blank NBA alias/canonical name "
+                    f"Blank {label} alias/canonical name "
                     f"on line {line_number}"
                 )
 
@@ -169,7 +162,7 @@ def load_nba_team_map() -> dict[str, str]:
 
             if previous is not None and previous != canonical:
                 raise ValueError(
-                    "Conflicting NBA team-map alias "
+                    f"Conflicting {label} team-map alias "
                     f"on line {line_number}: "
                     f"{alias!r} maps to both "
                     f"{previous!r} and {canonical!r}"
@@ -180,8 +173,8 @@ def load_nba_team_map() -> dict[str, str]:
 
     if not explicit:
         raise ValueError(
-            "NBA team map contains no NBA mappings: "
-            f"{NBA_TEAM_MAP}"
+            f"{label} team map contains no {label} mappings: "
+            f"{team_map}"
         )
 
     resolved: dict[str, str] = {}
@@ -192,7 +185,7 @@ def load_nba_team_map() -> dict[str, str]:
 
         if name in visiting:
             raise ValueError(
-                "Circular NBA team-map aliases involving "
+                f"Circular {label} team-map aliases involving "
                 f"{name!r}"
             )
 
@@ -221,13 +214,13 @@ def load_nba_team_map() -> dict[str, str]:
     for alias, target in explicit.items():
         if resolved[alias] != resolved[target]:
             raise ValueError(
-                "Unresolved NBA team-map conflict: "
+                f"Unresolved {label} team-map conflict: "
                 f"{alias!r} -> {target!r}"
             )
 
     log(
-        "NBA TEAM MAP VALIDATED | "
-        f"path={NBA_TEAM_MAP} "
+        f"{label} TEAM MAP VALIDATED | "
+        f"path={team_map} "
         f"explicit_aliases={len(explicit)} "
         f"resolved_names={len(resolved)}"
     )
@@ -235,15 +228,43 @@ def load_nba_team_map() -> dict[str, str]:
     return resolved
 
 
+def load_nba_team_map() -> dict[str, str]:
+    return load_team_map("nba")
+
+
+def _alphanumeric_team_key(name: str) -> str:
+    """Ignore only punctuation/spacing, never approximate spelling."""
+    return "".join(ch for ch in name if ch.isalnum())
+
+
+@lru_cache(maxsize=3)
+def _unique_team_format_aliases(league: str) -> dict[str, str]:
+    """Resolve formatting variants only when the existing map is unambiguous.
+
+    Exact aliases always win. If multiple canonical identities share a key,
+    that key is excluded from the fallback rather than choosing a team.
+    Unmapped names are never inferred from another unmapped name.
+    """
+    candidates: dict[str, set[str]] = {}
+    for alias, canonical in load_team_map(league).items():
+        key = _alphanumeric_team_key(alias)
+        if key:
+            candidates.setdefault(key, set()).add(canonical)
+    return {key: next(iter(teams)) for key, teams in candidates.items()
+            if len(teams) == 1}
+
+
 def normalize_team(value: Any, league: str) -> str:
     name = comparison_text(value)
-
-    if not name:
+    if not name or name in {"nan", "none", "<na>", "null"}:
         return ""
-
-    if comparison_text(league) == "nba":
-        return load_nba_team_map().get(name, name)
-
+    league = comparison_text(league)
+    if league in LEAGUES:
+        aliases = load_team_map(league)
+        if name in aliases:
+            return aliases[name]
+        key = _alphanumeric_team_key(name)
+        return _unique_team_format_aliases(league).get(key, name)
     return name
 
 
@@ -1016,14 +1037,9 @@ def main() -> None:
     dates = resolve_dates(args)
     leagues = args.league or list(LEAGUES)
 
-    if "nba" in leagues:
-        aliases = load_nba_team_map()
-
-        log(
-            "NBA TEAM MAP LOADED | "
-            f"path={NBA_TEAM_MAP} "
-            f"aliases={len(aliases)}"
-        )
+    for league_key in leagues:
+        aliases = load_team_map(league_key)
+        log(f"{league_key.upper()} TEAM MAP LOADED | aliases={len(aliases)}")
 
     failures: list[str] = []
     total_completed = 0

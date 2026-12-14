@@ -36,6 +36,8 @@
 #                 (None if bet_stake_pct is missing)
 
 import csv
+import importlib.util
+from functools import lru_cache
 import math
 import os
 import sys
@@ -216,7 +218,8 @@ def optional_float(v):
     try:
         if v is None or pd.isna(v):
             return None
-        return float(v)
+        number = float(v)
+        return number if math.isfinite(number) else None
     except (TypeError, ValueError, OverflowError):
         return None
 
@@ -347,12 +350,13 @@ def load_scores_for_league(league: str) -> pd.DataFrame:
         return pd.DataFrame()
 
     out = pd.concat(dfs, ignore_index=True)
-    keep = [c for c in ["game_id", "home_team", "away_team", "home_score", "away_score"] if c in out.columns]
+    keep = [c for c in ["game_id", "game_date", "home_team", "away_team", "home_score", "away_score"] if c in out.columns]
     if "game_id" not in keep:
         _log(f"[{league}] scores have no game_id column", "ERROR")
         return pd.DataFrame()
 
     out = out[keep].copy()
+    out = out.loc[out["game_id"].notna() & out["game_id"].astype("string").str.strip().ne("")].copy()
     out = out.drop_duplicates(subset=["game_id"], keep="last")
     _log(f"[{league}] loaded {len(out)} unique scored games from {len(files)} files")
     return out
@@ -421,6 +425,25 @@ def _audit_ungraded_locked(league: str, unmatched: pd.DataFrame, summary: dict) 
         summary["errors"] += 1
 
 
+@lru_cache(maxsize=1)
+def _final_score_normalizer():
+    path = Path(__file__).with_name("00_basketball_final_scores.py")
+    spec = importlib.util.spec_from_file_location("basketball_grading_team_maps", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load team normalizer: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.normalize_team
+
+
+def normalize_team_for_grading(value, league):
+    return "" if pd.isna(value) else _final_score_normalizer()(value, league)
+
+
+def _date_key(value):
+    return "" if pd.isna(value) else str(value).strip().replace("-", "_").replace("/", "_")
+
+
 def grade_league(league: str, summary: dict, *, locked: bool = False) -> None:
     upper = league.upper()
     label = "locked" if locked else "replay"
@@ -455,95 +478,83 @@ def grade_league(league: str, summary: dict, *, locked: bool = False) -> None:
 
     scores = load_scores_for_league(league)
     if scores.empty:
-        # Still audit locked picks when the score directory is empty. Silently
-        # returning here previously hid even confirmed-completed games.
         _log(f"[{league} {label}] no scores; recording unmatched picks")
-        scores = pd.DataFrame(columns=["game_id", "home_score", "away_score"])
+        scores = pd.DataFrame(columns=["game_id", "game_date", "home_team", "away_team", "home_score", "away_score"])
 
-    # Preserve IDs as text on BOTH sides, including in-memory fallback aliases.
-    # The two inputs may originate from CSV files with different pandas dtypes.
-    picks = picks.copy()
+    # Only official final-score columns may supply a result. Never reuse stale
+    # scores that happen to be present in a historical pick input.
+    picks = picks.copy().drop(columns=["home_score", "away_score", "home_team_score", "away_team_score", "game_date_score", "score_orientation"], errors="ignore")
     scores = scores.copy()
+    required_scores = {"game_id", "game_date", "home_team", "away_team", "home_score", "away_score"}
+    if not required_scores.issubset(scores.columns):
+        raise RuntimeError(f"{upper} scorer cannot verify official identity: missing {required_scores - set(scores.columns)}")
     picks["game_id"] = picks["game_id"].astype("string").str.strip()
     scores["game_id"] = scores["game_id"].astype("string").str.strip()
-    merged = picks.merge(scores, on="game_id", how="left", suffixes=("", "_score"))
-
+    scores = scores.loc[scores["game_id"].notna() & scores["game_id"].ne("")]
+    merged = picks.merge(scores, on="game_id", how="left", suffixes=("", "_score"), validate="many_to_one")
     for col in ("home_score", "away_score"):
-        side = f"{col}_score"
-        if side in merged.columns:
-            merged[col] = merged[side].combine_first(merged.get(col))
-            merged = merged.drop(columns=[side])
+        merged[col] = pd.to_numeric(merged[col], errors="coerce")
 
-    # SCORE_ORIENTATION_FIX_V2 (all leagues): game_id alone does not establish team order.
-    # Preserve the official score names and align scores with selected team's side.
-    if not scores.empty:
-        needed = {"home_team", "away_team", "home_team_score", "away_team_score"}
-        if not needed.issubset(merged.columns):
-            raise RuntimeError(f"{upper} scorer cannot verify team orientation: missing names")
-
-        def _normalize_team(value):
-            if pd.isna(value):
-                return ""
-            return "".join(ch for ch in str(value).casefold() if ch.isalnum())
-
-        def _score_orientation(row):
-            if pd.isna(row.get("home_score")) or pd.isna(row.get("away_score")):
-                return "no_final"
-            selected_home = _normalize_team(row.get("home_team"))
-            selected_away = _normalize_team(row.get("away_team"))
-            final_home = _normalize_team(row.get("home_team_score"))
-            final_away = _normalize_team(row.get("away_team_score"))
-            if not all((selected_home, selected_away, final_home, final_away)):
-                return "unverified"
-            direct = selected_home == final_home and selected_away == final_away
-            reversed_order = selected_home == final_away and selected_away == final_home
-            if reversed_order and not direct:
-                return "reversed"
-            if direct:
-                return "matched"
+    def _score_orientation(row):
+        home, away = optional_float(row.get("home_score")), optional_float(row.get("away_score"))
+        if home is None or away is None:
+            return "no_final"
+        if home < 0 or away < 0 or not home.is_integer() or not away.is_integer() or (home == 0 and away == 0):
+            return "invalid_score"
+        date = _date_key(row.get("game_date"))
+        if not date or date != _date_key(row.get("game_date_score")):
+            return "unverified_date"
+        sh, sa, fh, fa = (normalize_team_for_grading(row.get(k), league) for k in (
+            "home_team", "away_team", "home_team_score", "away_team_score"))
+        if not all((sh, sa, fh, fa)) or sh == sa or fh == fa:
             return "unverified"
+        if sh == fh and sa == fa:
+            return "matched"
+        if sh == fa and sa == fh:
+            return "reversed"
+        return "unverified"
 
-        merged["score_orientation"] = merged.apply(_score_orientation, axis=1)
-        reversed_rows = merged["score_orientation"].eq("reversed")
-        if reversed_rows.any():
-            merged.loc[reversed_rows, ["home_score", "away_score"]] = (
-                merged.loc[reversed_rows, ["away_score", "home_score"]].to_numpy()
-            )
-        unverified_rows = merged[merged["score_orientation"].eq("unverified")]
-        for _, bad in unverified_rows.iterrows():
-            _log(
-                f"[{league} {label}] UNVERIFIED TEAM NAMES game_id={bad.get('game_id')} "
-                f"date={bad.get('game_date')} {bad.get('market_type')}/{bad.get('bet_side')} | "
-                f"pick={bad.get('home_team')} vs {bad.get('away_team')} | "
-                f"final={bad.get('home_team_score')} vs {bad.get('away_team_score')}",
-                "WARN",
-            )
-        unverified = len(unverified_rows)
-        _log(
-            f"[{league} {label}] score orientation: "
-            f"reversed_rows={int(reversed_rows.sum())}, "
-            f"unverified_team_names={unverified}"
+    merged["score_orientation"] = merged.apply(_score_orientation, axis=1)
+    reversed_rows = merged["score_orientation"].eq("reversed")
+    if reversed_rows.any():
+        merged.loc[reversed_rows, ["home_score", "away_score"]] = (
+            merged.loc[reversed_rows, ["away_score", "home_score"]].to_numpy()
         )
-    matched_mask = merged["home_score"].notna() & merged["away_score"].notna()
+    blocked = merged[merged["score_orientation"].isin(["unverified", "unverified_date", "invalid_score"])]
+    for _, bad in blocked.iterrows():
+        _log(f"[{league} {label}] GRADING BLOCKED | reason={bad.get('score_orientation')} "
+             f"game_id={bad.get('game_id')} date={bad.get('game_date')} "
+             f"{bad.get('market_type')}/{bad.get('bet_side')} | pick={bad.get('home_team')} vs {bad.get('away_team')} | "
+             f"final={bad.get('home_team_score')} vs {bad.get('away_team_score')} date={bad.get('game_date_score')}", "WARN")
+    _log(f"[{league} {label}] score orientation: reversed_rows={int(reversed_rows.sum())}, blocked_rows={len(blocked)}")
+    summary[f"{summary_prefix}{league}_identity_blocked"] = len(blocked)
+    # All markets need verified game identity. Even totals are withheld when
+    # identity/date cannot be verified, not silently graded using a wrong game.
+    matched_mask = merged["score_orientation"].isin(["matched", "reversed"])
     unmatched = merged.loc[~matched_mask].copy()
     matched   = merged.loc[ matched_mask].copy()
 
     if not unmatched.empty:
         no_match_cols = [c for c in [
             "game_id", "game_date", "home_team", "away_team",
-            "league", "market_type", "bet_side"
+            "league", "market_type", "bet_side", "score_orientation",
+            "home_team_score", "away_team_score", "game_date_score"
         ] if c in unmatched.columns]
         unmatched_out = unmatched[no_match_cols].copy()
         unmatched_out["source"] = "locked_pick_no_score" if locked else "pick_no_score"
+        unmatched_out.loc[unmatched_out["score_orientation"].ne("no_final"), "source"] = "unverified_final_identity_or_score"
         unmatched_out.to_csv(unmatched_path, index=False)
         _log(
-            f"[{league} {label}] {len(unmatched_out)} picks had no matching final score "
+            f"[{league} {label}] {len(unmatched_out)} picks had no verified final score "
             f"-> {unmatched_path}"
         )
         summary[f"{summary_prefix}{league}_unmatched"] = len(unmatched_out)
 
     if locked:
         _audit_ungraded_locked(league, unmatched, summary)
+        if not blocked.empty:
+            _log(f"[{league} locked] {len(blocked)} locked picks have unverified final identity or invalid scores", "ERROR")
+            summary["errors"] += 1
 
     if matched.empty:
         clear_stale()

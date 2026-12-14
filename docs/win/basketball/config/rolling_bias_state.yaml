@@ -1,8 +1,8 @@
 schema_version: 1
-generated_at_utc: '2026-12-14T09:02:43+00:00'
+generated_at_utc: '2026-12-14T15:36:37+00:00'
 source_config: docs/win/basketball/config/model_config.yaml
 script_path: docs/win/basketball/scripts/00_intake/calculate_rolling_bias.py
-script_sha256: 9a759210ebca5a875aa2fe15d47491a6007a7e8b2de726e976309c15dcb724c0
+script_sha256: 0c7b8da0af4019c181e8f5e3c21b046485770f30ee0d2fb062d1f3aaa6c9f373
 leagues:
   nba:
     status: ready_with_warnings
@@ -70,6 +70,7 @@ leagues:
       expected_unmatched_current_finals: 0
       invalid_current_matches: 0
       current_matched_games: 369
+      history_season: 2026
       duplicates_removed_from_completed_history: 0
       unique_completed_games: 1637
       first_game_date: '2025-10-21'
@@ -139,6 +140,7 @@ leagues:
       expected_unmatched_current_finals: 246
       invalid_current_matches: 0
       current_matched_games: 1751
+      history_season: 2026
       duplicates_removed_from_completed_history: 0
       unique_completed_games: 5782
       first_game_date: '2025-11-04'
@@ -149,16 +151,16 @@ leagues:
     margin_bias:
       status: ready
       method: rolling
-      value: -1.38
+      value: -1.092
       window_games: 100
       games_used: 100
-      first_game_date: '2025-08-07'
-      last_game_date: '2025-10-10'
+      first_game_date: '2026-08-13'
+      last_game_date: '2026-10-31'
       mean_error_definition: projected_minus_actual
     total_bias:
       status: ready
       method: regime_aware
-      value: -0.564
+      value: 4.977
       window_games: 100
       windows_games:
       - 25
@@ -169,16 +171,16 @@ leagues:
       - 0.3
       - 0.2
       window_mean_residuals:
-        '25': -3.908
-        '50': 1.028
-        '100': 0.176
-      unshrunk_weighted_value: -1.6104
-      sign_conflict: true
+        '25': 6.2343
+        '50': 3.413
+        '100': 4.1823
+      unshrunk_weighted_value: 4.9775
+      sign_conflict: false
       sign_conflict_shrink: 0.35
-      regime_status: sign_conflict_shrunk
+      regime_status: aligned
       games_used: 100
-      first_game_date: '2025-08-07'
-      last_game_date: '2025-10-10'
+      first_game_date: '2026-08-13'
+      last_game_date: '2026-10-31'
       mean_error_definition: projected_minus_actual
     history:
       historical_files_scanned: 1
@@ -196,13 +198,13 @@ leagues:
       season_status: offseason
       prediction_files_scanned: 127
       prediction_rows_scanned: 355
-      prediction_rows_current_season: 0
-      prediction_rows_ignored_not_current_season: 355
+      prediction_rows_current_season: 355
+      prediction_rows_ignored_not_current_season: 0
       prediction_rows_invalid_date: 0
       final_files_scanned: 137
       final_rows_scanned: 367
-      final_rows_current_season: 0
-      final_rows_ignored_not_current_season: 367
+      final_rows_current_season: 351
+      final_rows_ignored_not_current_season: 16
       final_rows_invalid_date: 0
       prediction_rows_missing_game_id: 0
       prediction_rows_missing_composite: 0
@@ -217,16 +219,17 @@ leagues:
       final_duplicate_rows_removed: 0
       final_conflicting_rows_excluded: 0
       finals_already_covered_by_historical: 0
-      matched_by_game_id: 0
+      matched_by_game_id: 351
       matched_by_composite: 0
       game_id_identity_mismatches: 0
       ambiguous_prediction_matches: 0
       true_unmatched_current_finals: 0
       expected_unmatched_current_finals: 0
       invalid_current_matches: 0
-      current_matched_games: 0
+      current_matched_games: 351
+      history_season: 2026
       duplicates_removed_from_completed_history: 0
-      unique_completed_games: 262
+      unique_completed_games: 613
       first_game_date: '2025-05-16'
-      last_game_date: '2025-10-10'
+      last_game_date: '2026-10-31'
 run_status: success_with_warnings

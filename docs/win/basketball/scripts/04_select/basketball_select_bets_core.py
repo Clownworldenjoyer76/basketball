@@ -59,6 +59,7 @@ LEAGUES = ["nba", "ncaam", "wnba"]
 MARKETS = ["moneyline", "spread", "total"]
 
 DEBUG_COUNTS = defaultdict(int)
+FILE_FILTER_COUNTS = []
 _UNPARSEABLE_LOGGED = set()
 
 
@@ -148,6 +149,10 @@ def _write_summary(summary: dict, per_file: list) -> None:
     ]
     for k, v in sorted(DEBUG_COUNTS.items()):
         lines.append(f"  {k:<28} : {v}")
+    lines += ["", "--- Per-file first-rejection counts (before ML/spread reconciliation) ---"]
+    for entry in FILE_FILTER_COUNTS:
+        counts = ", ".join(f"{key}={value}" for key, value in sorted(entry["counts"].items()))
+        lines.append(f"  {entry['file']} | league={entry['league']} market={entry['market']} | {counts}")
     lines += [
         "",
         f"  {'file':<48} {'market':<10} {'league':>6} {'selected':>9} {'status':>10}",
@@ -550,6 +555,7 @@ def _row_game_date(row, file_date):
 
 def process_file(file: Path, league: str, market_type: str):
     """Return (selected_df, selected_count, status); status is ok, empty or disabled."""
+    before_counts = dict(DEBUG_COUNTS)
     df = pd.read_csv(file)
     if df.empty:
         _log(f"EMPTY: {file.name}", "WARN")
@@ -620,6 +626,22 @@ def process_file(file: Path, league: str, market_type: str):
             out_rows.append(r)
 
     n = len(out_rows)
+    counts = {k: v - before_counts.get(k, 0) for k, v in DEBUG_COUNTS.items()
+              if v != before_counts.get(k, 0)}
+    # rejected_* are rollups, not additional rejection causes; keep them
+    # out of the mutually exclusive first-reason totals.
+    first_reasons = {k: v for k, v in counts.items()
+                     if k.startswith(("fail_", "invalid_adjusted_"))}
+    enabled_sides = sum(bool(side_config(cfg, side).get("enabled", True))
+                        for side in (("over", "under") if market_type == "total" else ("home", "away")))
+    evaluated = len(df) * enabled_sides
+    rejected = sum(first_reasons.values())
+    entry = {"file": file.name, "league": league, "market": market_type,
+             "counts": {"input_rows": len(df), "evaluated_sides": evaluated,
+                        "rejected_sides": rejected, "qualified_sides": evaluated - rejected,
+                        "selected_before_reconciliation": n, **first_reasons}}
+    FILE_FILTER_COUNTS.append(entry)
+    _log(f"{file.name} | FILTER AUDIT | " + " ".join(f"{key}={value}" for key, value in entry["counts"].items()))
     _log(f"{file.name} | {n} selected from {len(df)} rows")
     return pd.DataFrame(out_rows), n, "ok"
 
@@ -729,6 +751,9 @@ def _write_final_pick_files(all_candidates, summary):
 
 
 def main():
+    DEBUG_COUNTS.clear()
+    FILE_FILTER_COUNTS.clear()
+    _UNPARSEABLE_LOGGED.clear()
     with open(LOG_FILE, "w", encoding="utf-8") as log_handle:
         log_handle.write(
             f"=== basketball select_bets RUN {_now()} ===\n"

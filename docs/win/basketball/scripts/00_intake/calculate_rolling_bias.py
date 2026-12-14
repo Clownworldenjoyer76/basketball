@@ -160,6 +160,8 @@ LOG_PATH = (
     ERROR_DIR
     / "calculate_rolling_bias.txt"
 )
+UNMATCHED_DIAGNOSTIC = ERROR_DIR / "rolling_bias_unmatched_finals.csv"
+UNMATCHED_ROWS: list[dict[str, str]] = []
 
 NY_TZ = ZoneInfo("America/New_York")
 
@@ -1302,6 +1304,17 @@ def current_season_for_league(
         league,
         reference.isoformat(),
     )
+
+
+def history_season_for_league(league: str, today: date | None = None) -> int:
+    """Latest started season, including the completed season during offseason."""
+    reference = today or local_today()
+    current = current_season_for_league(league, reference)
+    if current is not None:
+        return current
+    cfg = load_season_config()[league.lower()]
+    start = (cfg["start_month"], cfg["start_day"])
+    return reference.year if (reference.month, reference.day) >= start else reference.year - 1
 
 
 def season_status_for_league(
@@ -3089,6 +3102,7 @@ def load_current_completed_games(
     games: list[
         CompletedGame
     ] = []
+    prediction_source = production_prediction_source(load_model_config())
 
     for final in finals:
         gid = canonical_game_id(
@@ -3285,6 +3299,17 @@ def load_current_completed_games(
                 ] += 1
                 if league.lower() == "ncaam" and expected_ncaam_unmatched(final, gid):
                     stats["expected_unmatched_current_finals"] += 1
+                else:
+                    UNMATCHED_ROWS.append({
+                        "league": league.lower(), "game_id": gid,
+                        "game_date": str(final.get("game_date") or ""),
+                        "home_team": str(final.get("home_team") or ""),
+                        "away_team": str(final.get("away_team") or ""),
+                        "final_source_file": str(final.get("_source_file") or ""),
+                        "final_source_row": str(final.get("_source_row") or ""),
+                        "prediction_source": prediction_source,
+                        "reason": "no_usable_prediction_match",
+                    })
 
             continue
 
@@ -3616,14 +3641,18 @@ def build_completed_history(
         league
     )
 
+    history_season = history_season_for_league(league)
     (
         current,
         current_stats,
     ) = load_current_completed_games(
         league,
-        current_season,
+        history_season,
         historical,
     )
+    current_stats["history_season"] = history_season
+    current_stats["current_season"] = current_season
+    current_stats["season_status"] = season_status_for_league(current_season)
 
     (
         combined,
@@ -4914,8 +4943,22 @@ def write_state(
 # MAIN
 # ============================================================================
 
+def write_unmatched_diagnostic() -> None:
+    """Replace the run-specific diagnostic without changing any exclusion rules."""
+    fields = ["league", "game_id", "game_date", "home_team", "away_team",
+              "final_source_file", "final_source_row", "prediction_source", "reason"]
+    temporary = UNMATCHED_DIAGNOSTIC.with_suffix(".csv.tmp")
+    with temporary.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(sorted(UNMATCHED_ROWS, key=lambda r: (r["league"], r["game_date"], r["game_id"])))
+    temporary.replace(UNMATCHED_DIAGNOSTIC)
+    log(f"UNMATCHED FINAL DIAGNOSTIC | rows={len(UNMATCHED_ROWS)} | {repo_relative(UNMATCHED_DIAGNOSTIC)}")
+
+
 def main() -> int:
     init_log()
+    UNMATCHED_ROWS.clear()
 
     try:
         cfg = load_model_config()
@@ -5082,6 +5125,7 @@ def main() -> int:
             load_previous_state(),
         )
 
+        write_unmatched_diagnostic()
         write_state(
             state
         )

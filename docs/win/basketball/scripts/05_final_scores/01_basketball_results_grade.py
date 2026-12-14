@@ -15,6 +15,7 @@ from __future__ import annotations
 from functools import lru_cache
 
 import csv
+import math
 import importlib.util
 import sys
 import traceback
@@ -52,7 +53,8 @@ def _log(msg: str, level: str = "INFO") -> None:
 
 
 def clean(v) -> str:
-    return "" if v is None else str(v).strip()
+    text = "" if v is None else str(v).strip()
+    return "" if text.casefold() in {"nan", "none", "<na>", "null"} else text
 
 
 def clean_date(v) -> str:
@@ -61,7 +63,7 @@ def clean_date(v) -> str:
 
 @lru_cache(maxsize=1)
 def _team_normalizer():
-    """Use the same NBA team map as the final-scores fetch script."""
+    """Use the same league-specific team maps as the final-score fetcher."""
     path = Path(__file__).with_name("00_basketball_final_scores.py")
     spec = importlib.util.spec_from_file_location("basketball_finals_aliases", path)
     if spec is None or spec.loader is None:
@@ -72,7 +74,7 @@ def _team_normalizer():
 
 
 def clean_team(v, league: str = "") -> str:
-    return _team_normalizer()(v, league)
+    return "" if pd.isna(v) else _team_normalizer()(v, league)
 
 
 
@@ -89,7 +91,16 @@ def comp(row: dict, league: str | None = None) -> tuple[str, str, str]:
 
 
 def score_sig(row: dict) -> tuple[str, str]:
-    return clean(row.get("home_score")), clean(row.get("away_score"))
+    values = []
+    for name in ("home_score", "away_score"):
+        try:
+            value = float(clean(row.get(name)))
+            values.append(str(int(value)) if math.isfinite(value) and value >= 0 and value.is_integer() else "")
+        except (TypeError, ValueError, OverflowError):
+            values.append("")
+    if values == ["0", "0"]:
+        return "", ""
+    return tuple(values)
 
 
 def clear_stale_diagnostics() -> None:
@@ -172,32 +183,19 @@ def load_core():
     return module
 
 
-def _read_final_score_composites(league: str) -> dict[tuple[str, str, str], tuple[str, str]]:
-    """Return unique composite -> score pairs after validate_final_scores()."""
-    matches: dict[tuple[str, str, str], tuple[str, str]] = {}
-    folder = RESULTS / league
-
-    if not folder.exists():
-        return matches
-
-    for path in sorted(folder.glob("*.csv")):
-        with open(path, newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                key = comp(row, league)
-                scores = score_sig(row)
-
-                if not all(key) or not all(scores):
+def _read_final_score_composites(league: str) -> dict[tuple[str, str, str], dict]:
+    """Return official identity and scores for each validated ordered composite."""
+    matches = {}
+    for path in sorted((RESULTS / league).glob("*.csv")):
+        with path.open(newline="", encoding="utf-8-sig") as handle:
+            for row in csv.DictReader(handle):
+                key, scores = comp(row, league), score_sig(row)
+                if not all(key) or not all(scores) or key[1] == key[2]:
                     continue
-
                 prior = matches.get(key)
-                if prior is not None and prior != scores:
-                    raise RuntimeError(
-                        f"{league.upper()} composite fallback is ambiguous for {key}: "
-                        f"{prior} vs {scores}"
-                    )
-
-                matches[key] = scores
-
+                if prior is not None and score_sig(prior) != scores:
+                    raise RuntimeError(f"{league.upper()} ambiguous composite final: {key}")
+                matches[key] = dict(row)
     return matches
 
 
@@ -208,7 +206,7 @@ def _iter_pick_rows(league: str):
             continue
 
         for path in sorted(folder.glob("*.csv")):
-            with open(path, newline="", encoding="utf-8") as f:
+            with open(path, newline="", encoding="utf-8-sig") as f:
                 for row in csv.DictReader(f):
                     yield row
 
@@ -225,8 +223,8 @@ def install_composite_score_fallback(core) -> None:
 
     def load_scores_for_league_with_fallback(league: str) -> pd.DataFrame:
         scores = original_loader(league)
-        if scores.empty or "game_id" not in scores.columns:
-            return scores
+        if "game_id" not in scores.columns:
+            scores = pd.DataFrame(columns=["game_id", "game_date", "home_team", "away_team", "home_score", "away_score"])
 
         known_ids = {
             clean(value)
@@ -236,28 +234,33 @@ def install_composite_score_fallback(core) -> None:
 
         by_comp = _read_final_score_composites(league)
         aliases: list[dict[str, object]] = []
-
+        candidates: dict[str, set[tuple[str, str, str]]] = {}
         for pick in _iter_pick_rows(league):
             gid = clean(pick.get("game_id"))
             if not gid or gid in known_ids:
                 continue
-
             key = comp(pick, league)
-            if not all(key):
-                continue
+            if all(key) and key[1] != key[2]:
+                candidates.setdefault(gid, set()).add((key[0], *sorted(key[1:])))
 
-            score_pair = by_comp.get(key)
-            if score_pair is None:
+        for gid, identities in sorted(candidates.items()):
+            if len(identities) != 1:
+                core.log(f"[{league}] ambiguous fallback pick identity: game_id={gid}", "WARN")
                 continue
-
-            aliases.append(
-                {
-                    "game_id": gid,
-                    "home_score": score_pair[0],
-                    "away_score": score_pair[1],
-                }
-            )
-            known_ids.add(gid)
+            date, team1, team2 = next(iter(identities))
+            found = [by_comp[k] for k in ((date, team1, team2), (date, team2, team1)) if k in by_comp]
+            if len(found) != 1:
+                if found:
+                    core.log(f"[{league}] ambiguous fallback final orientation: game_id={gid}", "WARN")
+                continue
+            final = found[0]
+            hs, aws = score_sig(final)
+            aliases.append({
+                "game_id": gid, "game_date": clean_date(final.get("game_date")),
+                "home_team": clean(final.get("home_team")),
+                "away_team": clean(final.get("away_team")),
+                "home_score": int(hs), "away_score": int(aws),
+            })
 
         if aliases:
             alias_df = pd.DataFrame(aliases)
@@ -271,6 +274,7 @@ def install_composite_score_fallback(core) -> None:
         return scores
 
     core.load_scores_for_league = load_scores_for_league_with_fallback
+    core.normalize_team_for_grading = clean_team
 
 
 def main() -> None:

@@ -1,0 +1,1765 @@
+﻿[2026-12-14 10:18:40] Start. DATE=2026_12_14 Log=G:\basketball\local_logs\pipeline_20261214_101840.log
+[2026-12-14 10:18:40] === Git pull ===
+> git pull
+Already up to date.
+[2026-12-14 10:18:40] === Ensure output directories ===
+[2026-12-14 10:18:40] === Install dependencies if missing ===
+[2026-12-14 10:18:40] requirements.txt unchanged and already installed
+[2026-12-14 10:18:40] === Run basketball odds ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/basketball_odds.py
+basketball_odds complete.
+[2026-12-14 10:18:48] === Consolidate sportsbook aliases ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/consolidate_sportsbook_aliases.py
+[2026-12-14 10:18:48] === Basketball Drat Scraper ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/basketball_drat_scraper.py
+2026-12-14T10:18:50.989896-05:00 | SEASON GATE | date=2026_12_14 | config=docs\win\basketball\config\season_dates.yaml | active=nba,ncaa | skipped=wnba | force_all=0
+2026-12-14T10:18:58.461788-05:00 | Scraping NBA
+2026-12-14T10:18:58.470799-05:00 | EXISTING SNAPSHOT | path=docs\win\basketball\00_intake\drat_raw\nba\2026_12_14_nba_raw.json | games=11
+2026-12-14T10:19:00.554973-05:00 | DRATINGS RESPONSE | sport=nba | attempt=1 | status=200 | url=https://www.dratings.com/predictor/nba-basketball-predictions/
+2026-12-14T10:19:00.986200-05:00 | DRATINGS TABLE READY | sport=nba | attempt=1 | status=200
+2026-12-14T10:19:00.994110-05:00 | RAW TABLE ROW | idx=0 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n07:10 PM", "Brooklyn Nets (8-16)\nDetroit Pistons (15-9)", "26.3%\n73.7%", "+275\n-325", "+8\u00bd-110\n-8\u00bd-107", "103.9\n111.3", "215.2", "o212\u00bd-110\nu212\u00bd-108", "", ""]
+2026-12-14T10:19:00.994110-05:00 | RAW TABLE ROW | idx=1 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n07:10 PM", "Philadelphia 76ers (18-8)\nOrlando Magic (12-11)", "53.9%\n46.1%", "-129\n+110", "-1\u00bd-114\n+2-110", "107.8\n106.1", "213.9", "o210\u00bd-108\nu211-110", "", ""]
+2026-12-14T10:19:00.994110-05:00 | RAW TABLE ROW | idx=2 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n07:10 PM", "Toronto Raptors (10-14)\nCharlotte Hornets (6-17)", "52.0%\n48.0%", "-110\n+100", "+0-110\n+1\u00bd-112", "106.6\n105.7", "212.3", "o210\u00bd-110\nu211\u00bd-110", "", ""]
+2026-12-14T10:19:00.994110-05:00 | RAW TABLE ROW | idx=3 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n07:40 PM", "Washington Wizards (9-16)\nBoston Celtics (17-8)", "22.5%\n77.5%", "+320\n-380", "+9\u00bd-110\n-9-110", "103.5\n111.8", "215.3", "o213\u00bd-113\nu214\u00bd-110", "", ""]
+2026-12-14T10:19:00.994110-05:00 | RAW TABLE ROW | idx=4 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n08:10 PM", "Golden State Warriors (14-10)\nMemphis Grizzlies (17-9)", "47.7%\n52.3%", "-120\n+102", "-1\u00bd-109\n+1\u00bd-110", "111.9\n112.9", "224.8", "o223\u00bd-109\nu223\u00bd-109", "", ""]
+2026-12-14T10:19:00.994110-05:00 | RAW TABLE ROW | idx=5 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n08:10 PM", "Miami Heat (16-8)\nChicago Bulls (10-14)", "73.5%\n26.5%", "-295\n+260", "-7\u00bd-114\n+8-110", "121.9\n114.7", "236.6", "o234\u00bd-110\nu235-110", "", ""]
+2026-12-14T10:19:00.994110-05:00 | RAW TABLE ROW | idx=6 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n08:10 PM", "Milwaukee Bucks (5-21)\nDallas Mavericks (13-10)", "25.7%\n74.3%", "+240\n-275", "+7\u00bd-110\n-7\u00bd-107", "111.4\n118.9", "230.3", "o231\u00bd-107\nu231\u00bd-110", "", ""]
+2026-12-14T10:19:00.994110-05:00 | RAW TABLE ROW | idx=7 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n08:40 PM", "New York Knicks (13-12)\nHouston Rockets (19-6)", "37.9%\n62.1%", "+150\n-170", "+4\u00bd-110\n-4-110", "105.2\n109.0", "214.2", "o212\u00bd-108\nu212\u00bd-110", "", ""]
+2026-12-14T10:19:00.994110-05:00 | RAW TABLE ROW | idx=8 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n09:10 PM", "Atlanta Hawks (15-9)\nPhoenix Suns (10-14)", "46.4%\n53.6%", "+105\n-120", "+1\u00bd-108\n-1\u00bd-110", "111.3\n113.0", "224.3", "o223-110\nu223\u00bd-114", "", ""]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=9 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n09:10 PM", "Minnesota Timberwolves (19-7)\nUtah Jazz (7-19)", "66.3%\n33.7%", "-190\n+170", "-4\u00bd-110\n+5-110", "115.1\n109.8", "224.9", "o225-110\nu225\u00bd-114", "", ""]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=10 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n10:10 PM", "New Orleans Pelicans (8-18)\nLos Angeles Lakers (18-6)", "27.9%\n72.1%", "+220\n-260", "+7-110\n-6\u00bd-110", "111.1\n118.0", "229.1", "o226\u00bd-112\nu228\u00bd-110", "Volatility Bet Value Active", ""]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=11 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n09:10 PM", "New Orleans Pelicans\nSacramento Kings", "57.4%\n42.6%", "-185\n+165", "-5-110\n+5-110", "122\n110", "-0.45828", "-0.55598"]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=12 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n07:10 PM", "Los Angeles Clippers\nSan Antonio Spurs", "25.8%\n74.2%", "+375\n-450", "+10-110\n-10-110", "106\n111", "-0.22897", "-0.29810"]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=13 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n06:10 PM", "Houston Rockets\nChicago Bulls", "80.2%\n19.8%", "-400\n+350", "-10\u00bd-110\n+10\u00bd-110", "107\n115", "-1.52606", "-1.62025"]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=14 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n05:10 PM", "Detroit Pistons\nIndiana Pacers", "56.3%\n43.7%", "-120\n+100", "-1\u00bd-110\n+1\u00bd-110", "108\n122", "-0.73760", "-0.82862"]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=15 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n03:40 PM", "Toronto Raptors\nOklahoma City Thunder", "40.8%\n59.2%", "+140\n-160", "+4-110\n-3\u00bd-110", "110\n116", "-0.51706", "-0.52386"]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=16 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n03:10 PM", "Boston Celtics\nBrooklyn Nets", "71.1%\n28.9%", "-275\n+245", "-8-105\n+8-110", "115\n105", "-0.33308", "-0.34118"]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=17 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/12/2026\n10:10 PM", "Atlanta Hawks\nPortland Trail Blazers", "45.8%\n54.2%", "+105\n-120", "+1\u00bd-110\n-1\u00bd-110", "121\n114", "-0.75056", "-0.77986"]
+2026-12-14T10:19:01.003336-05:00 | RAW TABLE ROW | idx=18 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/12/2026\n09:40 PM", "Denver Nuggets\nUtah Jazz", "65.6%\n34.4%", "-215\n+190", "-5\u00bd-110\n+6-110", "137\n123", "-0.40893", "-0.42196"]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=19 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/12/2026\n09:10 PM", "Minnesota Timberwolves\nPhoenix Suns", "58.5%\n41.5%", "-115\n-105", "+0-110\n+1-110", "131\n119", "-0.67172", "-0.53657"]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=20 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/12/2026\n08:40 PM", "New York Knicks\nMiami Heat", "44.4%\n55.6%", "+110\n-125", "+2-110\n-1\u00bd-110", "98\n104", "-0.61904", "-0.58684"]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=21 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/12/2026\n08:10 PM", "Golden State Warriors\nCleveland Cavaliers", "40.8%\n59.2%", "+130\n-140", "+3-105\n-3-110", "116\n106", "-0.85085", "-0.89563"]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=22 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/12/2026\n07:40 PM", "Orlando Magic\nPhiladelphia 76ers", "42.8%\n57.2%", "+125\n-125", "+2\u00bd-110\n-1\u00bd-110", "118\n100", "-0.81094", "-0.84793"]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=23 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/12/2026\n07:10 PM", "Charlotte Hornets\nWashington Wizards", "41.0%\n59.0%", "-115\n+105", "-1-110\n+2-110", "96\n90", "-0.64814", "-0.89065"]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=24 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/12/2026\n05:10 PM", "Milwaukee Bucks\nMemphis Grizzlies", "24.9%\n75.1%", "", "", "103\n136", "", "-0.28592"]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=25 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/11/2026\n08:00 PM", "San Antonio Spurs\nBoston Celtics", "53.9%\n46.1%", "-145\n+125", "-2\u00bd-110\n+2\u00bd-110", "84\n94", "-0.84658", "-0.77418"]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=26 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/10/2026\n10:40 PM", "Houston Rockets\nLos Angeles Clippers", "78.8%\n21.2%", "-420\n+340", "-9-110\n+9-110", "127\n113", "-0.24794", "-0.23838"]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=27 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["Sportsbooks", "6", "4-2 (0.667)", "0", "-0.63461", ""]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=28 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["Sportsbooks", "6", "4-2 (0.667)", "0", "-0.63351", ""]
+2026-12-14T10:19:01.005345-05:00 | RAW TABLE ROW | idx=29 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["DRatings", "6", "4-2 (0.667)", "0", "-0.69466", "-0.06116"]
+2026-12-14T10:19:01.005345-05:00 | RAW ROWS | sport=nba | count=30
+2026-12-14T10:19:01.005345-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'brooklyn nets', 'detroit pistons')
+2026-12-14T10:19:01.005345-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'philadelphia 76ers', 'orlando magic')
+2026-12-14T10:19:01.005345-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'toronto raptors', 'charlotte hornets')
+2026-12-14T10:19:01.005345-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'washington wizards', 'boston celtics')
+2026-12-14T10:19:01.009863-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'golden state warriors', 'memphis grizzlies')
+2026-12-14T10:19:01.009863-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'miami heat', 'chicago bulls')
+2026-12-14T10:19:01.009863-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'milwaukee bucks', 'dallas mavericks')
+2026-12-14T10:19:01.009863-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'new york knicks', 'houston rockets')
+2026-12-14T10:19:01.009863-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'atlanta hawks', 'phoenix suns')
+2026-12-14T10:19:01.009863-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'minnesota timberwolves', 'utah jazz')
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION UPDATED | sport=nba | game=('nba', '12/14/2026', 'new orleans pelicans', 'los angeles lakers')
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=New Orleans Pelicans
+Sacramento Kings
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Los Angeles Clippers
+San Antonio Spurs
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Houston Rockets
+Chicago Bulls
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Detroit Pistons
+Indiana Pacers
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Toronto Raptors
+Oklahoma City Thunder
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Boston Celtics
+Brooklyn Nets
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Atlanta Hawks
+Portland Trail Blazers
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Denver Nuggets
+Utah Jazz
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Minnesota Timberwolves
+Phoenix Suns
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=New York Knicks
+Miami Heat
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Golden State Warriors
+Cleveland Cavaliers
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Orlando Magic
+Philadelphia 76ers
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Charlotte Hornets
+Washington Wizards
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Milwaukee Bucks
+Memphis Grizzlies
+2026-12-14T10:19:01.011872-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=San Antonio Spurs
+Boston Celtics
+2026-12-14T10:19:01.014174-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Houston Rockets
+Los Angeles Clippers
+2026-12-14T10:19:01.014174-05:00 | WROTE docs\win\basketball\00_intake\drat_raw\nba\2026_12_14_nba_raw.json (11 games)
+2026-12-14T10:19:01.014174-05:00 | SCRAPE SUMMARY | sport=nba | existing=11 | final=11 | new=0 | updated=11 | unchanged=0 | protected_live=0 | protected_completed=16 | protected_unknown=0 | invalid=0
+2026-12-14T10:19:04.209857-05:00 | Scraping NCAA
+2026-12-14T10:19:04.216573-05:00 | EXISTING SNAPSHOT | path=docs\win\basketball\00_intake\drat_raw\ncaam\2026_12_14_ncaam_raw.json | games=11
+2026-12-14T10:19:05.207875-05:00 | DRATINGS RESPONSE | sport=ncaa | attempt=1 | status=200 | url=https://www.dratings.com/predictor/ncaa-basketball-predictions/
+2026-12-14T10:19:05.329618-05:00 | DRATINGS TABLE READY | sport=ncaa | attempt=1 | status=200
+2026-12-14T10:19:05.335956-05:00 | RAW TABLE ROW | idx=0 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n11:00 AM", "Queens Royals (5-7)\nSacred Heart Pioneers (4-6)", "73.1%\n26.9%", "-250\n+225", "-6-110\n+6\u00bd-110", "87.6\n80.4", "168.0", "o165-110\nu165\u00bd-110", "", ""]
+2026-12-14T10:19:05.335956-05:00 | RAW TABLE ROW | idx=1 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n07:00 PM", "Towson Tigers (6-4)\nHoward Bison (6-5)", "50.8%\n49.2%", "-115\n-105", "-1-110\n+1-110", "68.9\n68.6", "137.5", "o136\u00bd-110\nu137-110", "", ""]
+2026-12-14T10:19:05.336953-05:00 | RAW TABLE ROW | idx=2 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n07:00 PM", "Stetson Hatters (3-7)\nCincinnati Bearcats (9-1)", "0.6%\n99.4%", "", "+30-110\n-29\u00bd-110", "58.8\n89.0", "147.8", "o147\u00bd-110\nu147\u00bd-110", "", ""]
+2026-12-14T10:19:05.336953-05:00 | RAW TABLE ROW | idx=3 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n07:00 PM", "Northwestern State Demons (4-6)\nTennessee-Martin Skyhawks (8-4)", "20.8%\n79.2%", "+360\n-450", "+9-110\n-9-110", "62.8\n71.6", "134.4", "o131-110\nu131\u00bd-110", "", ""]
+2026-12-14T10:19:05.336953-05:00 | RAW TABLE ROW | idx=4 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n07:30 PM", "Charleston Cougars (7-4)\nBelmont Bruins (7-4)", "49.7%\n50.3%", "-110\n-105", "+0-110\n+1-110", "77.1\n77.2", "154.3", "o152\u00bd-110\nu153-110", "", ""]
+2026-12-14T10:19:05.336953-05:00 | RAW TABLE ROW | idx=5 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n08:30 PM", "Winthrop Eagles (3-9)\nWyoming Cowboys (8-3)", "5.4%\n94.6%", "+1800\n-4600", "+22\u00bd-110\n-21\u00bd-110", "72.5\n89.1", "161.6", "o160\u00bd-110\nu162\u00bd-110", "All Bet Values Active", ""]
+2026-12-14T10:19:05.337951-05:00 | RAW TABLE ROW | idx=6 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n09:00 PM", "California Baptist Lancers (5-5)\nUC Davis Aggies (6-4)", "52.8%\n47.2%", "+135\n-155", "+3-110\n-2\u00bd-110", "72.4\n71.2", "143.6", "o142\u00bd-110\nu143-110", "", ""]
+2026-12-14T10:19:05.337951-05:00 | RAW TABLE ROW | idx=7 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n09:00 PM", "Denver Pioneers (4-8)\nUtah Tech Trailblazers (5-6)", "37.7%\n62.3%", "+115\n-125", "+2-110\n-1\u00bd-110", "71.8\n75.7", "147.5", "o144\u00bd-110\nu146-110", "Overall Bet Value Active", ""]
+2026-12-14T10:19:05.337951-05:00 | RAW TABLE ROW | idx=8 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n09:00 PM", "McNeese State Cowboys (8-2)\nSanta Clara Broncos (8-4)", "36.2%\n63.8%", "+155\n-170", "+4\u00bd-110\n-3\u00bd-110", "74.2\n78.8", "153.0", "o153\u00bd-110\nu154\u00bd-110", "", ""]
+2026-12-14T10:19:05.337951-05:00 | RAW TABLE ROW | idx=9 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n10:00 PM", "Arizona State Sun Devils (8-2)\nOregon State Beavers (11-0)", "44.0%\n56.0%", "-110\n-110", "+0-110\n+0-110", "76.0\n78.4", "154.4", "o155-110\nu155\u00bd-110", "", ""]
+2026-12-14T10:19:05.337951-05:00 | RAW TABLE ROW | idx=10 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/14/2026\n10:00 PM", "Northern Colorado Bears (6-5)\nStanford Cardinal (7-4)", "4.8%\n95.2%", "+1875\n-5000", "+21\u00bd-110\n-21\u00bd-110", "62.8\n80.2", "143.0", "o140-110\nu140\u00bd-110", "", ""]
+2026-12-14T10:19:05.338956-05:00 | RAW TABLE ROW | idx=11 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n08:07 PM", "UCLA Bruins\nWashington Huskies", "82.1%\n17.9%", "-475\n+385", "-9\u00bd-110\n+9\u00bd-110", "91\n78", "-0.22282", "-0.19673"]
+2026-12-14T10:19:05.338956-05:00 | RAW TABLE ROW | idx=12 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n07:00 PM", "McNeese State Cowboys\nLoyola Marymount Lions", "62.4%\n37.6%", "-180\n+160", "-4-110\n+4-110", "75\n56", "-0.46893", "-0.47088"]
+2026-12-14T10:19:05.338956-05:00 | RAW TABLE ROW | idx=13 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n06:00 PM", "North Carolina Central Eagles\nIowa State Cyclones", "0.1%\n99.9%", "", "+39\u00bd-110\n-39-110", "42\n93", "", "-0.00139"]
+2026-12-14T10:19:05.338956-05:00 | RAW TABLE ROW | idx=14 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n06:00 PM", "Western Illinois Leathernecks\nIowa Hawkeyes", "0.4%\n99.6%", "", "+31-110\n-31-110", "49\n76", "", "-0.00395"]
+2026-12-14T10:19:05.338956-05:00 | RAW TABLE ROW | idx=15 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n05:00 PM", "Le Moyne Dolphins\nFairfield Stags", "30.7%\n69.3%", "+220\n-260", "+6\u00bd-110\n-6-110", "63\n75", "-0.35955", "-0.36673"]
+2026-12-14T10:19:05.339959-05:00 | RAW TABLE ROW | idx=16 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n05:00 PM", "Central Connecticut Blue Devils\nLoyola Maryland Greyhounds", "55.3%\n44.7%", "-140\n+120", "-2\u00bd-110\n+2\u00bd-110", "53\n69", "-0.82563", "-0.80562"]
+2026-12-14T10:19:05.339959-05:00 | RAW TABLE ROW | idx=17 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n05:00 PM", "Pepperdine Waves\nSacramento State Hornets", "67.6%\n32.4%", "-160\n+145", "-4-105\n+4-110", "76\n63", "-0.50878", "-0.39161"]
+2026-12-14T10:19:05.339959-05:00 | RAW TABLE ROW | idx=18 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n05:00 PM", "North Dakota State Bison\nIllinois State Redbirds", "14.1%\n85.9%", "+825\n-1200", "+14-110\n-14-110", "73\n94", "-0.11075", "-0.15171"]
+2026-12-14T10:19:05.339959-05:00 | RAW TABLE ROW | idx=19 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n05:00 PM", "UT Arlington Mavericks\nArkansas Razorbacks", "4.3%\n95.7%", "", "+25-110\n-24\u00bd-110", "71\n101", "", "-0.04414"]
+2026-12-14T10:19:05.339959-05:00 | RAW TABLE ROW | idx=20 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n04:30 PM", "Texas State Bobcats\nNorth Texas Mean Green", "66.2%\n33.8%", "-170\n+155", "-3\u00bd-110\n+4-110", "83\n73", "-0.48418", "-0.41195"]
+2026-12-14T10:19:05.339959-05:00 | RAW TABLE ROW | idx=21 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n04:17 PM", "Northeastern Huskies\nVermont Catamounts", "43.1%\n56.9%", "+145\n-165", "+3\u00bd-110\n-3\u00bd-110", "76\n69", "-0.92644", "-0.84258"]
+2026-12-14T10:19:05.340957-05:00 | RAW TABLE ROW | idx=22 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n04:00 PM", "Drexel Dragons\nNJIT Highlanders", "63.1%\n36.9%", "-175\n+155", "-4-110\n+4-110", "62\n50", "-0.48012", "-0.45983"]
+2026-12-14T10:19:05.340957-05:00 | RAW TABLE ROW | idx=23 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n04:00 PM", "Lipscomb Bisons\nEastern Kentucky Colonels", "47.7%\n52.3%", "-125\n+105", "-1\u00bd-110\n+2-115", "103\n105", "-0.76029", "-0.64907"]
+2026-12-14T10:19:05.340957-05:00 | RAW TABLE ROW | idx=24 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n04:00 PM", "Alabama State Hornets\nAuburn Tigers", "0.6%\n99.4%", "", "+36\u00bd-110\n-36-110", "44\n88", "", "-0.00571"]
+2026-12-14T10:19:05.340957-05:00 | RAW TABLE ROW | idx=25 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n04:00 PM", "Eastern Washington Eagles\nPortland Pilots", "34.5%\n65.5%", "+145\n-160", "+3\u00bd-110\n-3\u00bd-110", "89\n72", "-0.91937", "-1.06352"]
+2026-12-14T10:19:05.340957-05:00 | RAW TABLE ROW | idx=26 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/13/2026\n03:30 PM", "LSU Tigers\nHouston Cougars", "16.2%\n83.8%", "+500\n-600", "+11-110\n-10\u00bd-110", "76\n63", "-1.81529", "-1.81714"]
+2026-12-14T10:19:05.340957-05:00 | RAW TABLE ROW | idx=27 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["Sportsbooks", "28", "14-8 (0.607)", "6", "-0.55063", ""]
+2026-12-14T10:19:05.341956-05:00 | RAW TABLE ROW | idx=28 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["Sportsbooks", "28", "13-8 (0.589)", "7", "-0.58023", ""]
+2026-12-14T10:19:05.341956-05:00 | RAW TABLE ROW | idx=29 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["DRatings", "28", "22-6 (0.786)", "0", "-0.41276", "0.16746"]
+2026-12-14T10:19:05.341956-05:00 | RAW ROWS | sport=ncaa | count=30
+2026-12-14T10:19:05.342957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'queens royals', 'sacred heart pioneers')
+2026-12-14T10:19:05.342957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'towson tigers', 'howard bison')
+2026-12-14T10:19:05.343961-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'stetson hatters', 'cincinnati bearcats')
+2026-12-14T10:19:05.343961-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'northwestern state demons', 'tennessee-martin skyhawks')
+2026-12-14T10:19:05.343961-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'charleston cougars', 'belmont bruins')
+2026-12-14T10:19:05.344957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'winthrop eagles', 'wyoming cowboys')
+2026-12-14T10:19:05.344957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'california baptist lancers', 'uc davis aggies')
+2026-12-14T10:19:05.344957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'denver pioneers', 'utah tech trailblazers')
+2026-12-14T10:19:05.345960-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'mcneese state cowboys', 'santa clara broncos')
+2026-12-14T10:19:05.345960-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'arizona state sun devils', 'oregon state beavers')
+2026-12-14T10:19:05.345960-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'northern colorado bears', 'stanford cardinal')
+2026-12-14T10:19:05.345960-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=UCLA Bruins
+Washington Huskies
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=McNeese State Cowboys
+Loyola Marymount Lions
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=North Carolina Central Eagles
+Iowa State Cyclones
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Western Illinois Leathernecks
+Iowa Hawkeyes
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Le Moyne Dolphins
+Fairfield Stags
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Central Connecticut Blue Devils
+Loyola Maryland Greyhounds
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Pepperdine Waves
+Sacramento State Hornets
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=North Dakota State Bison
+Illinois State Redbirds
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=UT Arlington Mavericks
+Arkansas Razorbacks
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Texas State Bobcats
+North Texas Mean Green
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Northeastern Huskies
+Vermont Catamounts
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Drexel Dragons
+NJIT Highlanders
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Lipscomb Bisons
+Eastern Kentucky Colonels
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Alabama State Hornets
+Auburn Tigers
+2026-12-14T10:19:05.348948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Eastern Washington Eagles
+Portland Pilots
+2026-12-14T10:19:05.348948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=LSU Tigers
+Houston Cougars
+2026-12-14T10:19:05.350944-05:00 | WROTE docs\win\basketball\00_intake\drat_raw\ncaam\2026_12_14_ncaam_raw.json (11 games)
+2026-12-14T10:19:05.350944-05:00 | SCRAPE SUMMARY | sport=ncaa | existing=11 | final=11 | new=0 | updated=11 | unchanged=0 | protected_live=0 | protected_completed=16 | protected_unknown=0 | invalid=0
+2026-12-14T10:19:08.564028-05:00 | --- SUMMARY ---
+2026-12-14T10:19:08.564028-05:00 | Files processed: 2
+2026-12-14T10:19:08.564028-05:00 | FILE: docs\win\basketball\00_intake\drat_raw\nba\2026_12_14_nba_raw.json (11 games)
+2026-12-14T10:19:08.564028-05:00 | FILE: docs\win\basketball\00_intake\drat_raw\ncaam\2026_12_14_ncaam_raw.json (11 games)
+2026-12-14T10:19:08.564028-05:00 | STATUS: SUCCESS
+Basketball drat scraper complete.
+[2026-12-14 10:19:08] === Basketball Transform ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/transform_basketball.py
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_18_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_19_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_20_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_21_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_22_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_23_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_24_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_25_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_26_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_28_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_30_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_03_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_05_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_08_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_10_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_13_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_18_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_19_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_20_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_21_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_22_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_23_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_24_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_25_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_26_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_28_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_30_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_03_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_05_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_08_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_10_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_13_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_18_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_19_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_20_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_21_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_22_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_23_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_24_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_25_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_26_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_28_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_05_30_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_03_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_05_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_08_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_10_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_13_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_10_final_scores_NBA.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\nba\2026_06_13_final_scores_NBA.csv
+  Saved 3 rows -> docs\win\basketball\05_final_scores\results\nba\2026_10_20_final_scores_NBA.csv
+  Saved 11 rows -> docs\win\basketball\05_final_scores\results\nba\2026_10_21_final_scores_NBA.csv
+  Saved 4 rows -> docs\win\basketball\05_final_scores\results\nba\2026_11_12_final_scores_NBA.csv
+  Saved 9 rows -> docs\win\basketball\05_final_scores\results\nba\2026_11_13_final_scores_NBA.csv
+  Saved 5 rows -> docs\win\basketball\05_final_scores\results\nba\2026_11_14_final_scores_NBA.csv
+  Saved 9 rows -> docs\win\basketball\05_final_scores\results\nba\2026_11_15_final_scores_NBA.csv
+  Saved 8 rows -> docs\win\basketball\05_final_scores\results\nba\2026_11_16_final_scores_NBA.csv
+  Saved 6 rows -> docs\win\basketball\05_final_scores\results\nba\2026_11_21_final_scores_NBA.csv
+  Saved 7 rows -> docs\win\basketball\05_final_scores\results\nba\2026_11_22_final_scores_NBA.csv
+  Saved 9 rows -> docs\win\basketball\05_final_scores\results\nba\2026_11_25_final_scores_NBA.csv
+  Saved 11 rows -> docs/win/basketball/00_intake/predictions/nba/2026_12_14_NBA_predictions.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_03_28_final_scores_NCAAM.csv
+  Saved 2 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_03_29_final_scores_NCAAM.csv
+  Saved 2 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_01_final_scores_NCAAM.csv
+  Saved 4 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_02_final_scores_NCAAM.csv
+  Saved 4 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_04_final_scores_NCAAM.csv
+  Saved 2 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_05_final_scores_NCAAM.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_06_final_scores_NCAAM.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_03_28_final_scores_NCAAM.csv
+  Saved 2 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_03_29_final_scores_NCAAM.csv
+  Saved 2 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_01_final_scores_NCAAM.csv
+  Saved 4 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_02_final_scores_NCAAM.csv
+  Saved 4 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_04_final_scores_NCAAM.csv
+  Saved 2 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_05_final_scores_NCAAM.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_06_final_scores_NCAAM.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_03_28_final_scores_NCAAM.csv
+  Saved 2 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_03_29_final_scores_NCAAM.csv
+  Saved 2 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_01_final_scores_NCAAM.csv
+  Saved 4 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_02_final_scores_NCAAM.csv
+  Saved 4 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_04_final_scores_NCAAM.csv
+  Saved 2 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_05_final_scores_NCAAM.csv
+  Saved 1 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_04_06_final_scores_NCAAM.csv
+  Saved 43 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_11_15_final_scores_NCAAM.csv
+  Saved 33 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_11_16_final_scores_NCAAM.csv
+  Saved 57 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_11_21_final_scores_NCAAM.csv
+  Saved 42 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_11_22_final_scores_NCAAM.csv
+  Saved 70 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_11_25_final_scores_NCAAM.csv
+  Saved 24 rows -> docs\win\basketball\05_final_scores\results\ncaam\2026_11_26_final_scores_NCAAM.csv
+  Saved 11 rows -> docs/win/basketball/00_intake/predictions/ncaam/2026_12_14_NCAAM_predictions.csv
+
+Done.
+[2026-12-14 10:19:14] === Basketball Name Normalization ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/name_normalization.py
+Basketball name normalization complete.
+[2026-12-14 10:19:23] === Basketball Daily Games ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/basketball_daily_games.py
+Basketball daily games complete.
+[2026-12-14 10:20:26] === Basketball Game ID ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/basketball_game_id.py
+Basketball game_id injection complete.
+[2026-12-14 10:20:32] === SDV Predictions ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/sdv_predict.py --league nba --game-date 2026_12_14
+SDV production prediction complete: SUCCESS. league=NBA dates_found=1 dates_written=1 rows_written=11 dates_skipped=0 date_errors=0
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/sdv_predict.py --league ncaam --game-date 2026_12_14
+SDV production prediction complete: SUCCESS. league=NCAAM dates_found=1 dates_written=1 rows_written=16 dates_skipped=0 date_errors=0
+[2026-12-14 10:21:07] SKIP SDV wnba: no current-day schedule (docs/win/basketball/daily_games/wnba/2026_12_14_WNBA.csv)
+[2026-12-14 10:21:07] === DRatings + SDV Ensemble ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/basketball_model_ensemble.py --mode predict
+Basketball ensemble prediction complete: SUCCESS. matching_files=222 files_written=222 rows_written=2497 file_errors=0 game_errors=0
+[2026-12-14 10:21:13] === Capture PIT source evidence ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/pit_provenance.py --phase capture --date 2026_12_14 --run-id local_20261214T151840_1
+PIT CAPTURE: active_forecasts=71 orphan_forecasts=0 active_quotes=57 orphan_quotes=9 file=G:\basketball\docs\win\basketball\pit_audit\runs\local_20261214T151840_1\capture.json
+[2026-12-14 10:21:18] === Sanitize historical inputs ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/sanitize_historical_inputs.py
+[2026-12-14 10:21:19] === Fetch final scores ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/05_final_scores/00_basketball_final_scores.py
+2026-12-14T15:21:19.557608+00:00 | INFO  | NBA TEAM MAP VALIDATED | path=G:\basketball\docs\win\basketball\maps\team_map_nba.csv explicit_aliases=64 resolved_names=64
+2026-12-14T15:21:19.558608+00:00 | INFO  | NBA TEAM MAP LOADED | aliases=64
+2026-12-14T15:21:19.564533+00:00 | INFO  | NCAAM TEAM MAP VALIDATED | path=G:\basketball\docs\win\basketball\maps\team_map_ncaam.csv explicit_aliases=1331 resolved_names=1331
+2026-12-14T15:21:19.565533+00:00 | INFO  | NCAAM TEAM MAP LOADED | aliases=1331
+2026-12-14T15:21:19.578698+00:00 | INFO  | WNBA TEAM MAP VALIDATED | path=G:\basketball\docs\win\basketball\maps\team_map_wnba.csv explicit_aliases=36 resolved_names=36
+2026-12-14T15:21:19.578698+00:00 | INFO  | WNBA TEAM MAP LOADED | aliases=36
+2026-12-14T15:21:20.170380+00:00 | INFO  | [NBA] 2026-12-07: scoreboard_events=4
+2026-12-14T15:21:20.293410+00:00 | INFO  | [NBA] 2026-12-07: fetched=4 stored=4 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_07_final_scores_NBA.csv
+2026-12-14T15:21:20.570816+00:00 | INFO  | [NCAAM] 2026-12-07: scoreboard_events=20
+2026-12-14T15:21:20.830761+00:00 | INFO  | [NCAAM] 2026-12-07: fetched=20 stored=20 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_07_final_scores_NCAAM.csv
+2026-12-14T15:21:21.034487+00:00 | INFO  | [WNBA] 2026-12-07: scoreboard_events=0
+2026-12-14T15:21:21.053544+00:00 | INFO  | [WNBA] 2026-12-07: no completed games
+2026-12-14T15:21:21.287577+00:00 | INFO  | [NBA] 2026-12-08: scoreboard_events=2
+2026-12-14T15:21:21.326143+00:00 | INFO  | [NBA] 2026-12-08: fetched=2 stored=2 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_08_final_scores_NBA.csv
+2026-12-14T15:21:21.702502+00:00 | INFO  | [NCAAM] 2026-12-08: scoreboard_events=56
+2026-12-14T15:21:21.771197+00:00 | INFO  | [NCAAM] 2026-12-08: fetched=56 stored=56 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_08_final_scores_NCAAM.csv
+2026-12-14T15:21:21.971308+00:00 | INFO  | [WNBA] 2026-12-08: scoreboard_events=0
+2026-12-14T15:21:21.971308+00:00 | INFO  | [WNBA] 2026-12-08: no completed games
+2026-12-14T15:21:22.210074+00:00 | INFO  | [NBA] 2026-12-09: scoreboard_events=0
+2026-12-14T15:21:22.210074+00:00 | INFO  | [NBA] 2026-12-09: no completed games
+2026-12-14T15:21:22.603068+00:00 | INFO  | [NCAAM] 2026-12-09: scoreboard_events=54
+2026-12-14T15:21:22.684122+00:00 | INFO  | [NCAAM] 2026-12-09: fetched=54 stored=54 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_09_final_scores_NCAAM.csv
+2026-12-14T15:21:23.013349+00:00 | INFO  | [WNBA] 2026-12-09: scoreboard_events=0
+2026-12-14T15:21:23.013349+00:00 | INFO  | [WNBA] 2026-12-09: no completed games
+2026-12-14T15:21:23.271643+00:00 | INFO  | [NBA] 2026-12-10: scoreboard_events=13
+2026-12-14T15:21:23.308384+00:00 | INFO  | [NBA] 2026-12-10: fetched=13 stored=13 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_10_final_scores_NBA.csv
+2026-12-14T15:21:23.579467+00:00 | INFO  | [NCAAM] 2026-12-10: scoreboard_events=19
+2026-12-14T15:21:23.605262+00:00 | INFO  | [NCAAM] 2026-12-10: fetched=19 stored=19 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_10_final_scores_NCAAM.csv
+2026-12-14T15:21:23.783475+00:00 | INFO  | [WNBA] 2026-12-10: scoreboard_events=0
+2026-12-14T15:21:23.783475+00:00 | INFO  | [WNBA] 2026-12-10: no completed games
+2026-12-14T15:21:23.953566+00:00 | INFO  | [NBA] 2026-12-11: scoreboard_events=1
+2026-12-14T15:21:23.955606+00:00 | INFO  | [NBA] 2026-12-11: fetched=1 stored=1 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_11_final_scores_NBA.csv
+2026-12-14T15:21:24.262597+00:00 | INFO  | [NCAAM] 2026-12-11: scoreboard_events=17
+2026-12-14T15:21:24.284956+00:00 | INFO  | [NCAAM] 2026-12-11: fetched=17 stored=17 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_11_final_scores_NCAAM.csv
+2026-12-14T15:21:24.449395+00:00 | INFO  | [WNBA] 2026-12-11: scoreboard_events=0
+2026-12-14T15:21:24.449395+00:00 | INFO  | [WNBA] 2026-12-11: no completed games
+2026-12-14T15:21:24.785496+00:00 | INFO  | [NBA] 2026-12-12: scoreboard_events=8
+2026-12-14T15:21:24.791856+00:00 | INFO  | [NBA] 2026-12-12: fetched=8 stored=8 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_12_final_scores_NBA.csv
+2026-12-14T15:21:25.216021+00:00 | INFO  | [NCAAM] 2026-12-12: scoreboard_events=102
+2026-12-14T15:21:25.252908+00:00 | INFO  | [NCAAM] 2026-12-12: fetched=102 stored=102 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_12_final_scores_NCAAM.csv
+2026-12-14T15:21:25.434156+00:00 | INFO  | [WNBA] 2026-12-12: scoreboard_events=0
+2026-12-14T15:21:25.434156+00:00 | INFO  | [WNBA] 2026-12-12: no completed games
+2026-12-14T15:21:25.679000+00:00 | INFO  | [NBA] 2026-12-13: scoreboard_events=6
+2026-12-14T15:21:25.690897+00:00 | INFO  | [NBA] 2026-12-13: fetched=6 stored=6 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_13_final_scores_NBA.csv
+2026-12-14T15:21:26.026544+00:00 | INFO  | [NCAAM] 2026-12-13: scoreboard_events=36
+2026-12-14T15:21:26.087488+00:00 | INFO  | [NCAAM] 2026-12-13: fetched=36 stored=36 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_13_final_scores_NCAAM.csv
+2026-12-14T15:21:26.305945+00:00 | INFO  | [WNBA] 2026-12-13: scoreboard_events=0
+2026-12-14T15:21:26.305945+00:00 | INFO  | [WNBA] 2026-12-13: no completed games
+2026-12-14T15:21:26.522049+00:00 | INFO  | [NBA] 2026-12-14: scoreboard_events=11
+2026-12-14T15:21:26.524057+00:00 | INFO  | [NBA] 2026-12-14: no completed games
+2026-12-14T15:21:26.825605+00:00 | INFO  | [NCAAM] 2026-12-14: scoreboard_events=16
+2026-12-14T15:21:26.825941+00:00 | INFO  | [NCAAM] 2026-12-14: no completed games
+2026-12-14T15:21:27.094027+00:00 | INFO  | [WNBA] 2026-12-14: scoreboard_events=0
+2026-12-14T15:21:27.094027+00:00 | INFO  | [WNBA] 2026-12-14: no completed games
+2026-12-14T15:21:27.100966+00:00 | INFO  | completed_games_fetched=338 dates=8 leagues=3
+2026-12-14T15:21:27.100966+00:00 | INFO  | STATUS: SUCCESS
+[2026-12-14 10:21:27] === Calculate Rolling Bias ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/calculate_rolling_bias.py
+2026-12-14T15:21:27+00:00 | INFO  | PRODUCTION PREDICTION SOURCE | source=ensemble | root=docs/win/basketball/00_intake/predictions_ensemble
+2026-12-14T15:21:28+00:00 | INFO  | NBA | HISTORICAL | 2025_NBA.csv | rows=1268
+2026-12-14T15:21:29+00:00 | INFO  | NBA | HISTORY | historical=1268 current=369 duplicate_completed=0 unique=1637 range=2025-10-21..2026-12-13
+2026-12-14T15:21:29+00:00 | INFO  | NBA | READY_WITH_WARNINGS | margin=-4.298 total=10.992 warnings=1
+2026-12-14T15:21:31+00:00 | INFO  | NCAAM | HISTORICAL | 2025_NCAAM.csv | rows=4031
+2026-12-14T15:21:35+00:00 | INFO  | NCAAM | HISTORY | historical=4031 current=1751 duplicate_completed=0 unique=5782 range=2025-11-04..2026-12-13
+2026-12-14T15:21:35+00:00 | INFO  | NCAAM | READY_WITH_WARNINGS | margin=3.178 total=0.0 warnings=304
+2026-12-14T15:21:35+00:00 | INFO  | WNBA | HISTORICAL | 2025_WNBA.csv | rows=262
+2026-12-14T15:21:36+00:00 | INFO  | WNBA | HISTORY | historical=262 current=351 duplicate_completed=0 unique=613 range=2025-05-16..2026-10-31
+2026-12-14T15:21:36+00:00 | INFO  | WNBA | READY | margin=-1.092 total=4.977 warnings=0
+2026-12-14T15:21:36+00:00 | INFO  | UNMATCHED FINAL DIAGNOSTIC | rows=305 | docs/win/basketball/errors/00_intake/rolling_bias_unmatched_finals.csv
+2026-12-14T15:21:37+00:00 | INFO  | STATE WRITTEN | docs/win/basketball/config/rolling_bias_state.yaml
+2026-12-14T15:21:37+00:00 | INFO  | RUN STATUS | success_with_warnings
+2026-12-14T15:21:37+00:00 | INFO  | STATUS: SUCCESS
+[2026-12-14 10:21:37] === Basketball Clean Inputs ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/clean_basketball_inputs.py
+STATUS: SUCCESS
+log_file_master                  : docs\win\basketball\errors\00_intake\clean_basketball_inputs.txt
+log_file_nba                     : docs\win\basketball\errors\00_intake\clean_basketball_inputs_nba.txt
+log_file_ncaam                   : docs\win\basketball\errors\00_intake\clean_basketball_inputs_ncaam.txt
+log_file_wnba                    : docs\win\basketball\errors\00_intake\clean_basketball_inputs_wnba.txt
+[2026-12-14 10:21:41] === Remove orphan sportsbook placeholders ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/cleanup_orphan_sportsbook.py --date 2026_12_14
+SPORTSBOOK PLACEHOLDER CLEANUP: removed=0 unmatched_priced_retained=0 date=2026_12_14; historical data unchanged
+[2026-12-14 10:21:41] === Run merge intake ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/01_merge/merge_intake.py
+merge_intake complete.
+[2026-12-14 10:21:42] === Run build juice files ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/01_merge/build_juice_files.py
+build_juice_files complete.
+[2026-12-14 10:21:44] === Run EV and Kelly ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/03_edges/compute_ev_kelly.py
+compute_ev_kelly complete.
+[2026-12-14 10:21:46] === Run bet selection ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/04_select/basketball_select_bets.py
+basketball select_bets complete.
+Historical and current daily selections rebuilt using the current filters.
+Original locked_picks were not changed.
+[2026-12-14 10:22:02] === Audit PIT selection evidence ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/pit_provenance.py --phase selection --date 2026_12_14 --run-id local_20261214T151840_1
+PIT SELECTION AUDIT: 2/2 provisional matches; no picks changed.
+[2026-12-14 10:22:03] === Run daily slate ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/04_select/daily_slate.py
+basketball daily_slate complete.
+[2026-12-14 10:22:03] === Grade results ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/05_final_scores/01_basketball_results_grade.py
+[10:22:04] [INFO] Clearing stale diagnostics
+[10:22:04] [INFO] Validating final scores
+2026-12-14T15:22:04.096525+00:00 | INFO  | NBA TEAM MAP VALIDATED | path=G:\basketball\docs\win\basketball\maps\team_map_nba.csv explicit_aliases=64 resolved_names=64
+2026-12-14T15:22:04.118100+00:00 | INFO  | NCAAM TEAM MAP VALIDATED | path=G:\basketball\docs\win\basketball\maps\team_map_ncaam.csv explicit_aliases=1331 resolved_names=1331
+2026-12-14T15:22:04.155600+00:00 | INFO  | WNBA TEAM MAP VALIDATED | path=G:\basketball\docs\win\basketball\maps\team_map_wnba.csv explicit_aliases=36 resolved_names=36
+[10:22:04] [INFO] Loading grading core
+[10:22:04] [INFO] Running grading core
+2026-12-14T15:22:04.252314+00:00 | INFO  | SELECT_BASE        : G:\basketball\docs\win\basketball\04_select
+2026-12-14T15:22:04.252314+00:00 | INFO  | FINAL_SCORES_DIR   : G:\basketball\docs\win\basketball\05_final_scores\results
+2026-12-14T15:22:04.252314+00:00 | INFO  | LOCKED_RESULTS_DIR : G:\basketball\docs\win\basketball\05_final_scores\locked_picks
+2026-12-14T15:22:04.254322+00:00 | INFO  | ERROR_DIR          : G:\basketball\docs\win\basketball\errors\05_final_scores
+2026-12-14T15:22:04.254322+00:00 | INFO  | LOCK GAME DATE   : 2026_12_14 (America/New_York)
+2026-12-14T15:22:04.254322+00:00 | INFO  | [nba] LOCKED PICKS CREATED: G:\basketball\docs\win\basketball\04_select\nba\locked_picks\2026_12_14_nba_selected.csv
+2026-12-14T15:22:04.254322+00:00 | INFO  | [ncaam] no current daily pick file to lock: G:\basketball\docs\win\basketball\04_select\ncaam\daily_picks\2026_12_14_ncaam_selected.csv
+2026-12-14T15:22:04.256327+00:00 | INFO  | [wnba] no current daily pick file to lock: G:\basketball\docs\win\basketball\04_select\wnba\daily_picks\2026_12_14_wnba_selected.csv
+2026-12-14T15:22:04.653691+00:00 | INFO  | [nba] loaded 41 picks rows from 25 files
+2026-12-14T15:22:04.790299+00:00 | INFO  | [nba] loaded 437 unique scored games from 82 files
+2026-12-14T15:22:05.390909+00:00 | INFO  | [nba replay] score orientation: reversed_rows=0, blocked_rows=0
+2026-12-14T15:22:05.404997+00:00 | INFO  | [nba replay] 2 picks had no verified final score -> G:\basketball\docs\win\basketball\errors\05_final_scores\nba_game_id_no_match.csv
+2026-12-14T15:22:05.431102+00:00 | INFO  | [nba replay] graded 39 bets -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\graded\NBA_final.csv
+2026-12-14T15:22:05.431102+00:00 | INFO  | [nba replay] W/L/P/Unk = 34/5/0/0  PnL_unit=+20.90  PnL_kelly=+0.4681
+2026-12-14T15:22:05.971320+00:00 | INFO  | [nba] loaded 85 locked picks rows from 40 files
+2026-12-14T15:22:06.119552+00:00 | INFO  | [nba] loaded 437 unique scored games from 82 files
+2026-12-14T15:22:06.182095+00:00 | INFO  | [nba locked] score orientation: reversed_rows=0, blocked_rows=0
+2026-12-14T15:22:06.191394+00:00 | INFO  | [nba locked] 2 picks had no verified final score -> G:\basketball\docs\win\basketball\errors\05_final_scores\nba_locked_game_id_no_match.csv
+2026-12-14T15:22:06.234214+00:00 | INFO  | [nba locked] graded 83 bets -> G:\basketball\docs\win\basketball\05_final_scores\locked_picks\nba\NBA_final.csv
+2026-12-14T15:22:06.234214+00:00 | INFO  | [nba locked] W/L/P/Unk = 44/39/0/0  PnL_unit=-2.08  PnL_kelly=-0.1370
+2026-12-14T15:22:06.755244+00:00 | INFO  | [ncaam] loaded 118 picks rows from 32 files
+2026-12-14T15:22:06.840161+00:00 | INFO  | [ncaam] loaded 2297 unique scored games from 50 files
+2026-12-14T15:22:07.288583+00:00 | INFO  | [ncaam replay] score orientation: reversed_rows=1, blocked_rows=0
+2026-12-14T15:22:07.352576+00:00 | INFO  | [ncaam replay] graded 118 bets -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\graded\NCAAM_final.csv
+2026-12-14T15:22:07.352576+00:00 | INFO  | [ncaam replay] W/L/P/Unk = 93/25/0/0  PnL_unit=+31.94  PnL_kelly=+2.0138
+2026-12-14T15:22:07.865624+00:00 | INFO  | [ncaam] loaded 244 locked picks rows from 35 files
+2026-12-14T15:22:07.948476+00:00 | INFO  | [ncaam] loaded 2297 unique scored games from 50 files
+2026-12-14T15:22:08.020448+00:00 | WARN  | [ncaam locked] GRADING BLOCKED | reason=unverified game_id=401925097 date=2026_11_06 moneyline/home | pick=Louisiana Ragin Cajuns vs Texas AM Corpus Christi Islanders | final=Louisiana Ragin' Cajuns vs Texas A&M-Corpus Christi Islanders date=2026_11_06
+2026-12-14T15:22:08.020448+00:00 | INFO  | [ncaam locked] score orientation: reversed_rows=6, blocked_rows=1
+2026-12-14T15:22:08.029896+00:00 | INFO  | [ncaam locked] 1 picks had no verified final score -> G:\basketball\docs\win\basketball\errors\05_final_scores\ncaam_locked_game_id_no_match.csv
+2026-12-14T15:22:08.078240+00:00 | ERROR | [ncaam locked] 1 completed past-date locked bet(s) have no final score: ['2026_11_06:401925097 moneyline/home']
+2026-12-14T15:22:08.078240+00:00 | ERROR | [ncaam locked] 1 locked picks have unverified final identity or invalid scores
+2026-12-14T15:22:08.174047+00:00 | INFO  | [ncaam locked] graded 243 bets -> G:\basketball\docs\win\basketball\05_final_scores\locked_picks\ncaam\NCAAM_final.csv
+2026-12-14T15:22:08.174047+00:00 | INFO  | [ncaam locked] W/L/P/Unk = 123/120/0/0  PnL_unit=-18.79  PnL_kelly=-0.5985
+2026-12-14T15:22:08.588115+00:00 | INFO  | [wnba] loaded 49 picks rows from 33 files
+2026-12-14T15:22:08.804567+00:00 | INFO  | [wnba] loaded 351 unique scored games from 137 files
+2026-12-14T15:22:09.035443+00:00 | INFO  | [wnba] composite final-score fallback added 30 game_id alias(es)
+2026-12-14T15:22:09.046552+00:00 | INFO  | [wnba replay] score orientation: reversed_rows=0, blocked_rows=0
+2026-12-14T15:22:09.073535+00:00 | INFO  | [wnba replay] graded 49 bets -> G:\basketball\docs\win\basketball\05_final_scores\results\wnba\graded\WNBA_final.csv
+2026-12-14T15:22:09.073535+00:00 | INFO  | [wnba replay] W/L/P/Unk = 43/6/0/0  PnL_unit=+26.38  PnL_kelly=+3.1565
+2026-12-14T15:22:09.306294+00:00 | INFO  | [wnba] loaded 45 locked picks rows from 18 files
+2026-12-14T15:22:09.509484+00:00 | INFO  | [wnba] loaded 351 unique scored games from 137 files
+2026-12-14T15:22:09.538486+00:00 | INFO  | [wnba] composite final-score fallback added 30 game_id alias(es)
+2026-12-14T15:22:09.554342+00:00 | INFO  | [wnba locked] score orientation: reversed_rows=0, blocked_rows=0
+2026-12-14T15:22:09.598628+00:00 | INFO  | [wnba locked] graded 45 bets -> G:\basketball\docs\win\basketball\05_final_scores\locked_picks\wnba\WNBA_final.csv
+2026-12-14T15:22:09.598628+00:00 | INFO  | [wnba locked] W/L/P/Unk = 20/25/0/0  PnL_unit=-7.68  PnL_kelly=-0.0056
+2026-12-14T15:22:09.600644+00:00 | INFO  | --- SUMMARY ---
+2026-12-14T15:22:09.600644+00:00 | INFO  |   errors                   : 2
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_completed_ungraded : 0
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_graded        : 83
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_identity_blocked : 0
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_losses        : 39
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_pnl_kelly     : -0.137
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_pnl_unit      : -2.0811
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_pushes        : 0
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_unknown       : 0
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_unmatched     : 2
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_wins          : 44
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_ncaam_completed_ungraded : 1
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_ncaam_graded      : 243
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_identity_blocked : 1
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_losses      : 120
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_pnl_kelly   : -0.5985
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_pnl_unit    : -18.7905
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_pushes      : 0
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_unknown     : 0
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_unmatched   : 1
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_wins        : 123
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_wnba_completed_ungraded : 0
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_wnba_graded       : 45
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_identity_blocked : 0
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_losses       : 25
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_pnl_kelly    : -0.0056
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_pnl_unit     : -7.6849
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_pushes       : 0
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_unknown      : 0
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_wins         : 20
+2026-12-14T15:22:09.606616+00:00 | INFO  |   nba_graded               : 39
+2026-12-14T15:22:09.606616+00:00 | INFO  |   nba_identity_blocked     : 0
+2026-12-14T15:22:09.606616+00:00 | INFO  |   nba_locked_created       : 1
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_losses               : 5
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_pnl_kelly            : 0.4681
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_pnl_unit             : 20.9025
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_pushes               : 0
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_unknown              : 0
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_unmatched            : 2
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_wins                 : 34
+2026-12-14T15:22:09.608641+00:00 | INFO  |   ncaam_graded             : 118
+2026-12-14T15:22:09.608641+00:00 | INFO  |   ncaam_identity_blocked   : 0
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_locked_created     : 0
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_losses             : 25
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_pnl_kelly          : 2.0138
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_pnl_unit           : 31.9406
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_pushes             : 0
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_unknown            : 0
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_wins               : 93
+2026-12-14T15:22:09.610651+00:00 | INFO  |   wnba_graded              : 49
+2026-12-14T15:22:09.612658+00:00 | INFO  |   wnba_identity_blocked    : 0
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_locked_created      : 0
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_losses              : 6
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_pnl_kelly           : 3.1565
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_pnl_unit            : 26.3788
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_pushes              : 0
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_unknown             : 0
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_wins                : 43
+2026-12-14T15:22:09.613368+00:00 | INFO  | STATUS: COMPLETED WITH ERRORS
+Grading completed with errors.
+[10:22:09] [ERROR] Core reports errors (exit code 1): G:\basketball\docs\win\basketball\errors\05_final_scores\01_basketball_results_grade.txt
+[10:22:09] [INFO] STATUS: COMPLETED WITH ERRORS
+[2026-12-14 10:22:09] FAILED: Grade results
+[2026-12-14 10:22:09] === Validate pipeline health ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/pipeline_health.py
+=== basketball pipeline health 2026-12-14T15:22:10.666960+00:00 ===
+game_date_new_york: 2026_12_14
+season_config: docs\win\basketball\config\season_dates.yaml
+status: failed
+NBA: in_season=True scheduled=11 dratings=11 predictions=11 sportsbook=11 merged=11 selected=2
+NCAAM: in_season=True scheduled=16 dratings=11 predictions=11 sportsbook=16 merged=11 selected=0
+WARN: NCAAM: 5 ESPN games omitted (no DRatings prediction)
+WNBA: in_season=False scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WARN: NCAAM: 5 scheduled games have no DRatings prediction; ignored
+WNBA drift report: docs\win\basketball\errors\99_validation\wnba_bias_drift.csv matched_games=325
+WNBA drift 25: games=25 margin=-4.5136 total=3.4676 warning=True
+WNBA drift 50: games=50 margin=-1.3764 total=1.1156 warning=False
+WNBA drift 100: games=100 margin=-1.7598 total=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+FATAL: stage failure: docs\win\basketball\errors\05_final_scores\01_basketball_results_grade.txt -> 2026-12-14T15:22:09.613368+00:00 | INFO  | STATUS: COMPLETED WITH ERRORS
+FATAL: NCAAM: 1 completed past-date locked bets are missing graded results: game_ids=['401925097']
+STATUS: FAILED
+[2026-12-14 10:22:10] FAILED: Validate pipeline health
+[2026-12-14 10:22:10] === Write WNBA bias drift warning ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/write_wnba_bias_drift_warning.py
+=== WNBA bias drift 2026-12-14T15:22:11.111496+00:00 ===
+pipeline_health_generated_at_utc: 2026-12-14T15:22:10.666960+00:00
+definition: adjusted_projected_minus_actual
+warning_threshold_abs_points: 2.0
+matched_games: 325
+window_25: games=25 margin_mean_residual=-4.5136 total_mean_residual=3.4676 warning=True
+window_50: games=50 margin_mean_residual=-1.3764 total_mean_residual=1.1156 warning=False
+window_100: games=100 margin_mean_residual=-1.7598 total_mean_residual=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+STATUS: WARNING
+[2026-12-14 10:22:11] === Publish pipeline health data ===
+[2026-12-14 10:22:11] SKIP (earlier failure): Analyze results
+[2026-12-14 10:22:11] SKIP (earlier failure): Build reports
+[2026-12-14 10:22:11] SKIP (earlier failure): Build dashboard
+[2026-12-14 10:22:11] SKIP (earlier failure): Build frontend
+[2026-12-14 10:22:11] === Write daily status ===
+BASKETBALL DAILY STATUS
+=======================
+generated_at_utc: 2026-12-14T15:22:11Z
+game_date_new_york: 2026_12_14
+local_run_log: G:\basketball\local_logs\pipeline_20261214_101840.log
+workflow_status: failure
+
+PIPELINE HEALTH
+=== basketball pipeline health 2026-12-14T15:22:10.666960+00:00 ===
+game_date_new_york: 2026_12_14
+season_config: docs\win\basketball\config\season_dates.yaml
+status: failed
+NBA: in_season=True scheduled=11 dratings=11 predictions=11 sportsbook=11 merged=11 selected=2
+NCAAM: in_season=True scheduled=16 dratings=11 predictions=11 sportsbook=16 merged=11 selected=0
+WARN: NCAAM: 5 ESPN games omitted (no DRatings prediction)
+WNBA: in_season=False scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WARN: NCAAM: 5 scheduled games have no DRatings prediction; ignored
+WNBA drift report: docs\win\basketball\errors\99_validation\wnba_bias_drift.csv matched_games=325
+WNBA drift 25: games=25 margin=-4.5136 total=3.4676 warning=True
+WNBA drift 50: games=50 margin=-1.3764 total=1.1156 warning=False
+WNBA drift 100: games=100 margin=-1.7598 total=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+FATAL: stage failure: docs\win\basketball\errors\05_final_scores\01_basketball_results_grade.txt -> 2026-12-14T15:22:09.613368+00:00 | INFO  | STATUS: COMPLETED WITH ERRORS
+FATAL: NCAAM: 1 completed past-date locked bets are missing graded results: game_ids=['401925097']
+STATUS: FAILED
+[2026-12-14 10:22:11] === Show logs ===
+=== Current-run updated logs ===
+--- G:\basketball\docs\win\basketball\errors\daily_status.txt (last write UTC: 2026-12-14T15:22:11.2861698Z; appended logs may include earlier entries)
+BASKETBALL DAILY STATUS
+=======================
+generated_at_utc: 2026-12-14T15:22:11Z
+game_date_new_york: 2026_12_14
+local_run_log: G:\basketball\local_logs\pipeline_20261214_101840.log
+workflow_status: failure
+
+PIPELINE HEALTH
+=== basketball pipeline health 2026-12-14T15:22:10.666960+00:00 ===
+game_date_new_york: 2026_12_14
+season_config: docs\win\basketball\config\season_dates.yaml
+status: failed
+NBA: in_season=True scheduled=11 dratings=11 predictions=11 sportsbook=11 merged=11 selected=2
+NCAAM: in_season=True scheduled=16 dratings=11 predictions=11 sportsbook=16 merged=11 selected=0
+WARN: NCAAM: 5 ESPN games omitted (no DRatings prediction)
+WNBA: in_season=False scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WARN: NCAAM: 5 scheduled games have no DRatings prediction; ignored
+WNBA drift report: docs\win\basketball\errors\99_validation\wnba_bias_drift.csv matched_games=325
+WNBA drift 25: games=25 margin=-4.5136 total=3.4676 warning=True
+WNBA drift 50: games=50 margin=-1.3764 total=1.1156 warning=False
+WNBA drift 100: games=100 margin=-1.7598 total=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+FATAL: stage failure: docs\win\basketball\errors\05_final_scores\01_basketball_results_grade.txt -> 2026-12-14T15:22:09.613368+00:00 | INFO  | STATUS: COMPLETED WITH ERRORS
+FATAL: NCAAM: 1 completed past-date locked bets are missing graded results: game_ids=['401925097']
+STATUS: FAILED
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_daily_games.txt (last write UTC: 2026-12-14T15:20:26.1702212Z; appended logs may include earlier entries)
+2026-12-14T10:20:26.153038 | WROTE docs\win\basketball\daily_games\wnba\2026_08_17_WNBA.csv (1 rows)
+2026-12-14T10:20:26.153038 | WROTE docs\win\basketball\daily_games\wnba\2026_08_18_WNBA.csv (4 rows)
+2026-12-14T10:20:26.153038 | WROTE docs\win\basketball\daily_games\wnba\2026_08_19_WNBA.csv (2 rows)
+2026-12-14T10:20:26.155045 | WROTE docs\win\basketball\daily_games\wnba\2026_08_20_WNBA.csv (3 rows)
+2026-12-14T10:20:26.155045 | WROTE docs\win\basketball\daily_games\wnba\2026_08_21_WNBA.csv (3 rows)
+2026-12-14T10:20:26.155045 | WROTE docs\win\basketball\daily_games\wnba\2026_08_22_WNBA.csv (3 rows)
+2026-12-14T10:20:26.155045 | WROTE docs\win\basketball\daily_games\wnba\2026_08_23_WNBA.csv (4 rows)
+2026-12-14T10:20:26.155045 | WROTE docs\win\basketball\daily_games\wnba\2026_08_24_WNBA.csv (2 rows)
+2026-12-14T10:20:26.155045 | WROTE docs\win\basketball\daily_games\wnba\2026_08_25_WNBA.csv (3 rows)
+2026-12-14T10:20:26.157052 | WROTE docs\win\basketball\daily_games\wnba\2026_08_26_WNBA.csv (2 rows)
+2026-12-14T10:20:26.157052 | WROTE docs\win\basketball\daily_games\wnba\2026_08_27_WNBA.csv (2 rows)
+2026-12-14T10:20:26.157052 | WROTE docs\win\basketball\daily_games\wnba\2026_08_28_WNBA.csv (4 rows)
+2026-12-14T10:20:26.157052 | WROTE docs\win\basketball\daily_games\wnba\2026_08_29_WNBA.csv (2 rows)
+2026-12-14T10:20:26.157052 | WROTE docs\win\basketball\daily_games\wnba\2026_08_30_WNBA.csv (4 rows)
+2026-12-14T10:20:26.159059 | WROTE docs\win\basketball\daily_games\wnba\2026_09_17_WNBA.csv (5 rows)
+2026-12-14T10:20:26.159059 | WROTE docs\win\basketball\daily_games\wnba\2026_09_18_WNBA.csv (3 rows)
+2026-12-14T10:20:26.159059 | WROTE docs\win\basketball\daily_games\wnba\2026_09_19_WNBA.csv (3 rows)
+2026-12-14T10:20:26.159059 | WROTE docs\win\basketball\daily_games\wnba\2026_09_20_WNBA.csv (5 rows)
+2026-12-14T10:20:26.159059 | WROTE docs\win\basketball\daily_games\wnba\2026_09_21_WNBA.csv (2 rows)
+2026-12-14T10:20:26.159059 | WROTE docs\win\basketball\daily_games\wnba\2026_09_22_WNBA.csv (5 rows)
+2026-12-14T10:20:26.161066 | WROTE docs\win\basketball\daily_games\wnba\2026_09_23_WNBA.csv (2 rows)
+2026-12-14T10:20:26.161066 | WROTE docs\win\basketball\daily_games\wnba\2026_09_24_WNBA.csv (5 rows)
+2026-12-14T10:20:26.161066 | WROTE docs\win\basketball\daily_games\wnba\2026_09_27_WNBA.csv (4 rows)
+2026-12-14T10:20:26.162192 | WROTE docs\win\basketball\daily_games\wnba\2026_09_29_WNBA.csv (2 rows)
+2026-12-14T10:20:26.162192 | WROTE docs\win\basketball\daily_games\wnba\2026_09_30_WNBA.csv (2 rows)
+2026-12-14T10:20:26.162192 | WROTE docs\win\basketball\daily_games\wnba\2026_10_01_WNBA.csv (1 rows)
+2026-12-14T10:20:26.162192 | WROTE docs\win\basketball\daily_games\wnba\2026_10_02_WNBA.csv (1 rows)
+2026-12-14T10:20:26.162192 | WROTE docs\win\basketball\daily_games\wnba\2026_10_04_WNBA.csv (2 rows)
+2026-12-14T10:20:26.162192 | WROTE docs\win\basketball\daily_games\wnba\2026_10_07_WNBA.csv (2 rows)
+2026-12-14T10:20:26.164199 | WROTE docs\win\basketball\daily_games\wnba\2026_10_09_WNBA.csv (2 rows)
+2026-12-14T10:20:26.164199 | WROTE docs\win\basketball\daily_games\wnba\2026_10_11_WNBA.csv (2 rows)
+2026-12-14T10:20:26.164199 | WROTE docs\win\basketball\daily_games\wnba\2026_10_14_WNBA.csv (2 rows)
+2026-12-14T10:20:26.164199 | WROTE docs\win\basketball\daily_games\wnba\2026_10_17_WNBA.csv (1 rows)
+2026-12-14T10:20:26.164199 | WROTE docs\win\basketball\daily_games\wnba\2026_10_19_WNBA.csv (1 rows)
+2026-12-14T10:20:26.164199 | WROTE docs\win\basketball\daily_games\wnba\2026_10_21_WNBA.csv (1 rows)
+2026-12-14T10:20:26.166206 | WROTE docs\win\basketball\daily_games\wnba\2026_10_24_WNBA.csv (1 rows)
+2026-12-14T10:20:26.166206 | WROTE docs\win\basketball\daily_games\wnba\2026_10_26_WNBA.csv (1 rows)
+2026-12-14T10:20:26.166206 | WROTE docs\win\basketball\daily_games\wnba\2026_10_29_WNBA.csv (1 rows)
+2026-12-14T10:20:26.166206 | WROTE docs\win\basketball\daily_games\wnba\2026_10_31_WNBA.csv (1 rows)
+2026-12-14T10:20:26.168214 | --- SUMMARY ---
+2026-12-14T10:20:26.168214 | SDV season files read: 5
+2026-12-14T10:20:26.168214 | SDV rows read: 6954
+2026-12-14T10:20:26.170221 | Sportsbook files read: 219
+2026-12-14T10:20:26.170221 | Sportsbook rows read: 3012
+2026-12-14T10:20:26.170221 | Duplicate identities resolved: 2920
+2026-12-14T10:20:26.170221 | ID aliases recorded: 240
+2026-12-14T10:20:26.170221 | Rows written: 6958
+2026-12-14T10:20:26.170221 | Files written: 330
+2026-12-14T10:20:26.170221 | Errors: 0
+2026-12-14T10:20:26.170221 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_drat_scraper.txt (last write UTC: 2026-12-14T15:19:08.5640284Z; appended logs may include earlier entries)
+2026-12-14T10:19:05.342957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'queens royals', 'sacred heart pioneers')
+2026-12-14T10:19:05.342957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'towson tigers', 'howard bison')
+2026-12-14T10:19:05.343961-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'stetson hatters', 'cincinnati bearcats')
+2026-12-14T10:19:05.343961-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'northwestern state demons', 'tennessee-martin skyhawks')
+2026-12-14T10:19:05.343961-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'charleston cougars', 'belmont bruins')
+2026-12-14T10:19:05.344957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'winthrop eagles', 'wyoming cowboys')
+2026-12-14T10:19:05.344957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'california baptist lancers', 'uc davis aggies')
+2026-12-14T10:19:05.344957-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'denver pioneers', 'utah tech trailblazers')
+2026-12-14T10:19:05.345960-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'mcneese state cowboys', 'santa clara broncos')
+2026-12-14T10:19:05.345960-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'arizona state sun devils', 'oregon state beavers')
+2026-12-14T10:19:05.345960-05:00 | PREGAME PREDICTION UPDATED | sport=ncaa | game=('ncaa', '12/14/2026', 'northern colorado bears', 'stanford cardinal')
+2026-12-14T10:19:05.345960-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=UCLA Bruins
+Washington Huskies
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=McNeese State Cowboys
+Loyola Marymount Lions
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=North Carolina Central Eagles
+Iowa State Cyclones
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Western Illinois Leathernecks
+Iowa Hawkeyes
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Le Moyne Dolphins
+Fairfield Stags
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Central Connecticut Blue Devils
+Loyola Maryland Greyhounds
+2026-12-14T10:19:05.346908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Pepperdine Waves
+Sacramento State Hornets
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=North Dakota State Bison
+Illinois State Redbirds
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=UT Arlington Mavericks
+Arkansas Razorbacks
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Texas State Bobcats
+North Texas Mean Green
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Northeastern Huskies
+Vermont Catamounts
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Drexel Dragons
+NJIT Highlanders
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Lipscomb Bisons
+Eastern Kentucky Colonels
+2026-12-14T10:19:05.347948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Alabama State Hornets
+Auburn Tigers
+2026-12-14T10:19:05.348948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Eastern Washington Eagles
+Portland Pilots
+2026-12-14T10:19:05.348948-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=LSU Tigers
+Houston Cougars
+2026-12-14T10:19:05.350944-05:00 | WROTE docs\win\basketball\00_intake\drat_raw\ncaam\2026_12_14_ncaam_raw.json (11 games)
+2026-12-14T10:19:05.350944-05:00 | SCRAPE SUMMARY | sport=ncaa | existing=11 | final=11 | new=0 | updated=11 | unchanged=0 | protected_live=0 | protected_completed=16 | protected_unknown=0 | invalid=0
+2026-12-14T10:19:08.564028-05:00 | --- SUMMARY ---
+2026-12-14T10:19:08.564028-05:00 | Files processed: 2
+2026-12-14T10:19:08.564028-05:00 | FILE: docs\win\basketball\00_intake\drat_raw\nba\2026_12_14_nba_raw.json (11 games)
+2026-12-14T10:19:08.564028-05:00 | FILE: docs\win\basketball\00_intake\drat_raw\ncaam\2026_12_14_ncaam_raw.json (11 games)
+2026-12-14T10:19:08.564028-05:00 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_game_id.txt (last write UTC: 2026-12-14T15:20:32.8734468Z; appended logs may include earlier entries)
+2026-12-14T10:20:32.674919 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_17_final_scores_WNBA.csv
+2026-12-14T10:20:32.687217 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_18_final_scores_WNBA.csv
+2026-12-14T10:20:32.698861 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_19_final_scores_WNBA.csv
+2026-12-14T10:20:32.703911 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_20_final_scores_WNBA.csv
+2026-12-14T10:20:32.714188 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_21_final_scores_WNBA.csv
+2026-12-14T10:20:32.721835 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_22_final_scores_WNBA.csv
+2026-12-14T10:20:32.733326 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_23_final_scores_WNBA.csv
+2026-12-14T10:20:32.733326 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_24_final_scores_WNBA.csv
+2026-12-14T10:20:32.743703 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_27_final_scores_WNBA.csv
+2026-12-14T10:20:32.750380 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_29_final_scores_WNBA.csv
+2026-12-14T10:20:32.755032 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_09_30_final_scores_WNBA.csv
+2026-12-14T10:20:32.759404 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_01_final_scores_WNBA.csv
+2026-12-14T10:20:32.759404 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_02_final_scores_WNBA.csv
+2026-12-14T10:20:32.777426 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_04_final_scores_WNBA.csv
+2026-12-14T10:20:32.782981 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_07_final_scores_WNBA.csv
+2026-12-14T10:20:32.791655 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_09_final_scores_WNBA.csv
+2026-12-14T10:20:32.798653 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_17_final_scores_WNBA.csv
+2026-12-14T10:20:32.804603 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_19_final_scores_WNBA.csv
+2026-12-14T10:20:32.810604 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_21_final_scores_WNBA.csv
+2026-12-14T10:20:32.816161 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_24_final_scores_WNBA.csv
+2026-12-14T10:20:32.820157 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_26_final_scores_WNBA.csv
+2026-12-14T10:20:32.829462 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_29_final_scores_WNBA.csv
+2026-12-14T10:20:32.829462 | NO CHANGES FINAL SCORES: docs\win\basketball\05_final_scores\results\wnba\2026_10_31_final_scores_WNBA.csv
+2026-12-14T10:20:32.829462 | --- SUMMARY ---
+2026-12-14T10:20:32.829462 | Daily games files found: 330
+2026-12-14T10:20:32.829462 | Daily games rows loaded: 6958
+2026-12-14T10:20:32.829462 | Prediction files processed: 224
+2026-12-14T10:20:32.829462 | Prediction rows processed: 2524
+2026-12-14T10:20:32.829462 | Prediction field updates made: 45
+2026-12-14T10:20:32.829462 | Final score files processed: 269
+2026-12-14T10:20:32.829462 | Final score rows processed: 3137
+2026-12-14T10:20:32.829462 | Final score field updates made: 0
+2026-12-14T10:20:32.829462 | Current-date daily games with no prediction match: 5
+2026-12-14T10:20:32.829462 | Current-date prediction rows with no daily-game match: 0
+2026-12-14T10:20:32.829462 | Current-date ambiguous or duplicate key rows: 0
+2026-12-14T10:20:32.873446 | --- CURRENT-DATE MISMATCH REPORT ---
+2026-12-14T10:20:32.873446 | Operational mismatch date: 2026_12_14 (America/New_York)
+2026-12-14T10:20:32.873446 | Matching: canonical date/team aliases; unique game ID; verified NCAAM reversal aligned with all side-specific values
+2026-12-14T10:20:32.873446 | Current-date reversed NCAAM predictions aligned: 1
+2026-12-14T10:20:32.873446 | Current-date daily games with no prediction match:
+2026-12-14T10:20:32.873446 |   NCAAM | 2026_12_14 | Mercyhurst Lakers | Mount Aloysius Mounties | game_id=401919833
+2026-12-14T10:20:32.873446 |   NCAAM | 2026_12_14 | Northern Arizona Lumberjacks | Justice Lions | game_id=401927869
+2026-12-14T10:20:32.873446 |   NCAAM | 2026_12_14 | South Dakota State Jackrabbits | Buena Vista Beavers | game_id=401929435
+2026-12-14T10:20:32.873446 |   NCAAM | 2026_12_14 | Southern Miss Golden Eagles | Tuskegee Golden Tigers | game_id=401929443
+2026-12-14T10:20:32.873446 |   NCAAM | 2026_12_14 | Wichita State Shockers | Cameron Aggies | game_id=401919036
+2026-12-14T10:20:32.873446 | Current-date prediction rows with no daily-game match:
+2026-12-14T10:20:32.873446 |   none
+2026-12-14T10:20:32.873446 | Current-date ambiguous or duplicate key rows:
+2026-12-14T10:20:32.873446 |   none
+2026-12-14T10:20:32.845196 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_model_ensemble.txt (last write UTC: 2026-12-14T15:21:13.7634568Z; appended logs may include earlier entries)
+2026-12-14T15:21:13.284010+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_06_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_06_WNBA_predictions.csv
+2026-12-14T15:21:13.292839+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_07_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_07_WNBA_predictions.csv
+2026-12-14T15:21:13.294350+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_08_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_08_WNBA_predictions.csv
+2026-12-14T15:21:13.307834+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_09_WNBA_predictions.csv | rows=4 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_09_WNBA_predictions.csv
+2026-12-14T15:21:13.319501+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_10_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_10_WNBA_predictions.csv
+2026-12-14T15:21:13.329304+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_11_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_11_WNBA_predictions.csv
+2026-12-14T15:21:13.346811+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_12_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_12_WNBA_predictions.csv
+2026-12-14T15:21:13.359423+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_13_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_13_WNBA_predictions.csv
+2026-12-14T15:21:13.372094+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_14_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_14_WNBA_predictions.csv
+2026-12-14T15:21:13.383413+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_15_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_15_WNBA_predictions.csv
+2026-12-14T15:21:13.395113+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_16_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_16_WNBA_predictions.csv
+2026-12-14T15:21:13.405454+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_17_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_17_WNBA_predictions.csv
+2026-12-14T15:21:13.416715+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_18_WNBA_predictions.csv | rows=4 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_18_WNBA_predictions.csv
+2026-12-14T15:21:13.429624+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_19_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_19_WNBA_predictions.csv
+2026-12-14T15:21:13.444762+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_20_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_20_WNBA_predictions.csv
+2026-12-14T15:21:13.454772+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_21_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_21_WNBA_predictions.csv
+2026-12-14T15:21:13.469937+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_22_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_22_WNBA_predictions.csv
+2026-12-14T15:21:13.481962+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_23_WNBA_predictions.csv | rows=4 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_23_WNBA_predictions.csv
+2026-12-14T15:21:13.493677+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_24_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_24_WNBA_predictions.csv
+2026-12-14T15:21:13.505792+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_25_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_25_WNBA_predictions.csv
+2026-12-14T15:21:13.515525+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_26_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_26_WNBA_predictions.csv
+2026-12-14T15:21:13.525705+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_27_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_27_WNBA_predictions.csv
+2026-12-14T15:21:13.532887+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_28_WNBA_predictions.csv | rows=4 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_28_WNBA_predictions.csv
+2026-12-14T15:21:13.540539+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_29_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_29_WNBA_predictions.csv
+2026-12-14T15:21:13.550820+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_08_30_WNBA_predictions.csv | rows=4 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_08_30_WNBA_predictions.csv
+2026-12-14T15:21:13.559155+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_17_WNBA_predictions.csv | rows=5 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_17_WNBA_predictions.csv
+2026-12-14T15:21:13.562679+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_18_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_18_WNBA_predictions.csv
+2026-12-14T15:21:13.573635+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_19_WNBA_predictions.csv | rows=3 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_19_WNBA_predictions.csv
+2026-12-14T15:21:13.585661+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_20_WNBA_predictions.csv | rows=5 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_20_WNBA_predictions.csv
+2026-12-14T15:21:13.586039+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_21_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_21_WNBA_predictions.csv
+2026-12-14T15:21:13.599453+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_22_WNBA_predictions.csv | rows=5 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_22_WNBA_predictions.csv
+2026-12-14T15:21:13.606645+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_23_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_23_WNBA_predictions.csv
+2026-12-14T15:21:13.616846+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_24_WNBA_predictions.csv | rows=5 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_24_WNBA_predictions.csv
+2026-12-14T15:21:13.625763+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_27_WNBA_predictions.csv | rows=4 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_27_WNBA_predictions.csv
+2026-12-14T15:21:13.630271+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_29_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_29_WNBA_predictions.csv
+2026-12-14T15:21:13.642004+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_09_30_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_09_30_WNBA_predictions.csv
+2026-12-14T15:21:13.642004+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_01_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_01_WNBA_predictions.csv
+2026-12-14T15:21:13.656776+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_02_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_02_WNBA_predictions.csv
+2026-12-14T15:21:13.665779+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_04_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_04_WNBA_predictions.csv
+2026-12-14T15:21:13.667067+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_07_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_07_WNBA_predictions.csv
+2026-12-14T15:21:13.683646+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_09_WNBA_predictions.csv | rows=2 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_09_WNBA_predictions.csv
+2026-12-14T15:21:13.694802+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_17_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_17_WNBA_predictions.csv
+2026-12-14T15:21:13.706145+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_19_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_19_WNBA_predictions.csv
+2026-12-14T15:21:13.719457+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_21_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_21_WNBA_predictions.csv
+2026-12-14T15:21:13.730055+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_24_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_24_WNBA_predictions.csv
+2026-12-14T15:21:13.735567+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_26_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_26_WNBA_predictions.csv
+2026-12-14T15:21:13.752607+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_29_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_29_WNBA_predictions.csv
+2026-12-14T15:21:13.763456+00:00 | ENSEMBLE FILE WRITTEN | league=WNBA | file=2026_10_31_WNBA_predictions.csv | rows=1 | game_errors=0 | path=docs\win\basketball\00_intake\predictions_ensemble\wnba\2026_10_31_WNBA_predictions.csv
+2026-12-14T15:21:13.763456+00:00 | LEAGUE SUMMARY | league=WNBA | matching_files=127 | files_written=127 | rows_written=355 | dratings_only_files=0 | sdv_only_files=10 | file_errors=0 | game_errors=0
+2026-12-14T15:21:13.763456+00:00 | STATUS: SUCCESS | mode=predict | matching_files=222 | files_written=222 | rows_written=2497 | file_errors=0 | game_errors=0
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_odds.txt (last write UTC: 2026-12-14T15:18:48.3048769Z; appended logs may include earlier entries)
+=== basketball_odds RUN 2026-12-14T10:18:41.190929 ===
+2026-12-14T10:18:41.196996 | SEASON GATE | date=2026_12_14 | config=docs\win\basketball\config\season_dates.yaml | active=nba,ncaam | skipped=wnba | force_all=0
+2026-12-14T10:18:42.079234 | SCOREBOARD: NBA 20261214 events=11
+2026-12-14T10:18:44.023218 | WROTE docs\win\basketball\00_intake\sportsbook\nba\2026_12_14_NBA_odds.csv (11 rows)
+2026-12-14T10:18:44.023218 | WROTE IMMUTABLE SNAPSHOT docs\win\basketball\00_intake\sportsbook_snapshots\nba\20261214T151841196996Z_NBA_odds_snapshot.csv (11 observations)
+2026-12-14T10:18:44.814362 | SCOREBOARD: NCAAM 20261214 events=16
+2026-12-14T10:18:45.148454 | NO DRAFTKINGS PROVIDER: event_id=401927869 providers=[]
+2026-12-14T10:18:45.148454 | NO DRAFTKINGS ODDS: NCAAM 401927869 Justice Lions at Northern Arizona Lumberjacks
+2026-12-14T10:18:45.323320 | NO DRAFTKINGS PROVIDER: event_id=401919833 providers=[]
+2026-12-14T10:18:45.323320 | NO DRAFTKINGS ODDS: NCAAM 401919833 Mount Aloysius Mounties at Mercyhurst Lakers
+2026-12-14T10:18:46.173045 | NO DRAFTKINGS PROVIDER: event_id=401919036 providers=[]
+2026-12-14T10:18:46.173045 | NO DRAFTKINGS ODDS: NCAAM 401919036 Cameron Aggies at Wichita State Shockers
+2026-12-14T10:18:46.338683 | NO DRAFTKINGS PROVIDER: event_id=401929443 providers=[]
+2026-12-14T10:18:46.338683 | NO DRAFTKINGS ODDS: NCAAM 401929443 Tuskegee Golden Tigers at Southern Miss Golden Eagles
+2026-12-14T10:18:46.529115 | NO DRAFTKINGS PROVIDER: event_id=401929435 providers=[]
+2026-12-14T10:18:46.529115 | NO DRAFTKINGS ODDS: NCAAM 401929435 Buena Vista Beavers at South Dakota State Jackrabbits
+2026-12-14T10:18:47.542726 | WROTE docs\win\basketball\00_intake\sportsbook\ncaam\2026_12_14_NCAAM_odds.csv (16 rows)
+2026-12-14T10:18:47.542726 | WROTE IMMUTABLE SNAPSHOT docs\win\basketball\00_intake\sportsbook_snapshots\ncaam\20261214T151841196996Z_NCAAM_odds_snapshot.csv (11 observations)
+2026-12-14T10:18:47.542726 | Events found: 27 | priced: 22 | errors: 0
+2026-12-14T10:18:48.304876 | SPORTSBOOK ALIAS CLEANUP | changed_files=0 | removed_alias_rows=0 | removed_placeholder_rows=0 | aliases=0 | report=docs\win\basketball\errors\00_intake\basketball_sportsbook_alias_cleanup.csv
+2026-12-14T10:18:48.304876 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_select_bets.txt (last write UTC: 2026-12-14T15:22:02.7476031Z; appended logs may include earlier entries)
+=== basketball_select_bets launcher RUN 2026-12-14T10:21:47.156153 ===
+2026-12-14T10:21:47.157154 | INFO  | Mode: re-filter all historical and current dates
+2026-12-14T10:21:47.157154 | INFO  | INPUT : G:\basketball\docs\win\basketball\03_edges\ev_kelly
+2026-12-14T10:21:47.157154 | INFO  | OUTPUT: G:\basketball\docs\win\basketball\04_select
+2026-12-14T10:21:48.497380 | INFO  | VERIFIED: 615 EV/Kelly input files; 206 stored selected rows all have their input
+2026-12-14T10:21:49.609346 | INFO  | LOADED core: G:\basketball\docs\win\basketball\scripts\04_select\basketball_select_bets_core.py
+2026-12-14T10:22:02.693488 | INFO  | Core log: G:\basketball\docs\win\basketball\errors\04_select\select_bets.txt
+2026-12-14T10:22:02.714577 | INFO  | Core final status line: STATUS: SUCCESS
+2026-12-14T10:22:02.716583 | INFO  | PUBLISHED G:\basketball\docs\win\basketball\04_select\nba\daily_picks
+2026-12-14T10:22:02.720638 | INFO  | PUBLISHED G:\basketball\docs\win\basketball\04_select\ncaam\daily_picks
+2026-12-14T10:22:02.722644 | INFO  | PUBLISHED G:\basketball\docs\win\basketball\04_select\wnba\daily_picks
+2026-12-14T10:22:02.747603 | INFO  | Original locked_picks were not changed.
+2026-12-14T10:22:02.747603 | INFO  | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_sportsbook_alias_cleanup.txt (last write UTC: 2026-12-14T15:18:48.5115503Z; appended logs may include earlier entries)
+=== sportsbook alias cleanup 2026-12-14T15:18:48.416166+00:00 ===
+2026-12-14T15:18:48.432172+00:00 | NBA | files scanned=52 rows scanned=380
+2026-12-14T15:18:48.480021+00:00 | NCAAM | files scanned=42 rows scanned=2286
+2026-12-14T15:18:48.495687+00:00 | WNBA | files scanned=125 rows scanned=346
+2026-12-14T15:18:48.495687+00:00 | Files scanned: 219 | Rows scanned: 3012
+2026-12-14T15:18:48.511550+00:00 | Duplicate identities consolidated: 0
+2026-12-14T15:18:48.511550+00:00 | Alias IDs removed: 0
+2026-12-14T15:18:48.511550+00:00 | Duplicate rows removed (same or blank game_id): 0
+2026-12-14T15:18:48.511550+00:00 | Files rewritten: 0
+2026-12-14T15:18:48.511550+00:00 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\build_juice_files.txt (last write UTC: 2026-12-14T15:21:44.7589643Z; appended logs may include earlier entries)
+=== build_juice_files launcher RUN 2026-12-14T10:21:42.346076 ===
+2026-12-14T10:21:42.346076 | Mode: incremental_current_date
+2026-12-14T10:21:44.407013 | Incremental mode: 2026_12_14
+2026-12-14T10:21:44.469853 | NO MERGE INPUT | WNBA moneyline 2026_12_14
+2026-12-14T10:21:44.469853 | NO MERGE INPUT | WNBA spread 2026_12_14
+2026-12-14T10:21:44.469853 | NO MERGE INPUT | WNBA total 2026_12_14
+2026-12-14T10:21:44.615598 | COPIED 2026_12_14_NBA_moneyline.csv
+2026-12-14T10:21:44.630171 | COPIED 2026_12_14_NBA_spread.csv
+2026-12-14T10:21:44.640428 | COPIED 2026_12_14_NBA_total.csv
+2026-12-14T10:21:44.679664 | COPIED 2026_12_14_NCAAM_moneyline.csv
+2026-12-14T10:21:44.701528 | COPIED 2026_12_14_NCAAM_spread.csv
+2026-12-14T10:21:44.716285 | COPIED 2026_12_14_NCAAM_total.csv
+2026-12-14T10:21:44.758964 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\calculate_rolling_bias.txt (last write UTC: 2026-12-14T15:21:37.0097580Z; appended logs may include earlier entries)
+=== calculate_rolling_bias RUN 2026-12-14T15:21:27+00:00 ===
+REPO_ROOT=G:\basketball
+CONFIG_PATH=G:\basketball\docs\win\basketball\config\model_config.yaml
+STATE_PATH=G:\basketball\docs\win\basketball\config\rolling_bias_state.yaml
+LOCAL_DATE=2026-12-14
+2026-12-14T15:21:27+00:00 | INFO  | PRODUCTION PREDICTION SOURCE | source=ensemble | root=docs/win/basketball/00_intake/predictions_ensemble
+2026-12-14T15:21:28+00:00 | INFO  | NBA | HISTORICAL | 2025_NBA.csv | rows=1268
+2026-12-14T15:21:29+00:00 | INFO  | NBA | HISTORY | historical=1268 current=369 duplicate_completed=0 unique=1637 range=2025-10-21..2026-12-13
+2026-12-14T15:21:29+00:00 | INFO  | NBA | READY_WITH_WARNINGS | margin=-4.298 total=10.992 warnings=1
+2026-12-14T15:21:31+00:00 | INFO  | NCAAM | HISTORICAL | 2025_NCAAM.csv | rows=4031
+2026-12-14T15:21:35+00:00 | INFO  | NCAAM | HISTORY | historical=4031 current=1751 duplicate_completed=0 unique=5782 range=2025-11-04..2026-12-13
+2026-12-14T15:21:35+00:00 | INFO  | NCAAM | READY_WITH_WARNINGS | margin=3.178 total=0.0 warnings=304
+2026-12-14T15:21:35+00:00 | INFO  | WNBA | HISTORICAL | 2025_WNBA.csv | rows=262
+2026-12-14T15:21:36+00:00 | INFO  | WNBA | HISTORY | historical=262 current=351 duplicate_completed=0 unique=613 range=2025-05-16..2026-10-31
+2026-12-14T15:21:36+00:00 | INFO  | WNBA | READY | margin=-1.092 total=4.977 warnings=0
+2026-12-14T15:21:36+00:00 | INFO  | UNMATCHED FINAL DIAGNOSTIC | rows=305 | docs/win/basketball/errors/00_intake/rolling_bias_unmatched_finals.csv
+2026-12-14T15:21:37+00:00 | INFO  | STATE WRITTEN | docs/win/basketball/config/rolling_bias_state.yaml
+2026-12-14T15:21:37+00:00 | INFO  | RUN STATUS | success_with_warnings
+2026-12-14T15:21:37+00:00 | INFO  | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\cleanup_orphan_sportsbook.txt (last write UTC: 2026-12-14T15:21:41.8271309Z; appended logs may include earlier entries)
+=== cleanup_orphan_sportsbook 2026-12-14T15:21:41.805902+00:00 ===
+2026-12-14T15:21:41.810339+00:00 | START | date=2026_12_14 dry_run=False root=G:\basketball
+2026-12-14T15:21:41.823434+00:00 | NBA | file=docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_14_NBA_odds.csv input_rows=11 schedule_rows=11 removed=0 retained=11 retained_unmatched_priced=0
+2026-12-14T15:21:41.823434+00:00 | NCAAM | file=docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/ncaam/2026_12_14_NCAAM_odds.csv input_rows=16 schedule_rows=16 removed=0 retained=16 retained_unmatched_priced=0
+2026-12-14T15:21:41.823434+00:00 | WNBA | file=docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/wnba/2026_12_14_WNBA_odds.csv input_rows=0 schedule_rows=0 removed=0 retained=0 retained_unmatched_priced=0
+2026-12-14T15:21:41.827130+00:00 | REPORT NOT WRITTEN | GITHUB_RUN_ID missing or invalid
+2026-12-14T15:21:41.827130+00:00 | SPORTSBOOK PLACEHOLDER CLEANUP: removed=0 unmatched_priced_retained=0 date=2026_12_14; historical data unchanged
+2026-12-14T15:21:41.827130+00:00 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\clean_basketball_inputs.txt (last write UTC: 2026-12-14T15:21:41.5781692Z; appended logs may include earlier entries)
+2026-12-14T10:21:41.570832 | bad_total_market_rows_blanked        : 474
+2026-12-14T10:21:41.570832 | bad_spread_market_rows_blanked       : 477
+2026-12-14T10:21:41.570832 | bad_odds_market_rows_blanked_total   : 1624
+2026-12-14T10:21:41.570832 | bad_total_line_rows_blanked          : 0
+2026-12-14T10:21:41.570832 | bad_spread_line_rows_blanked         : 0
+2026-12-14T10:21:41.570832 | bad_line_rows_blanked_total          : 0
+2026-12-14T10:21:41.570832 | spread_outlier_events_found          : 2
+2026-12-14T10:21:41.570832 | total_outlier_events_found           : 0
+2026-12-14T10:21:41.570832 | sportsbook_outlier_market_rows_blanked: 2
+2026-12-14T10:21:41.574156 | historical_cleaned_files_preserved   : 39
+2026-12-14T10:21:41.574156 | historical_raw_missing_cleaned_skipped: 3
+2026-12-14T10:21:41.574156 | prediction_duplicate_keys_kept_last  : 0
+2026-12-14T10:21:41.574156 | prediction_rows_removed              : 101
+2026-12-14T10:21:41.574156 | sportsbook_rows_removed              : 0
+2026-12-14T10:21:41.574156 | bias_files_with_adjusted_rows        : 1
+2026-12-14T10:21:41.574156 | bias_rows_adjusted                   : 11
+2026-12-14T10:21:41.574156 | prediction_files_written             : 40
+2026-12-14T10:21:41.574156 | prediction_rows_written              : 1610
+2026-12-14T10:21:41.574156 | sportsbook_files_written             : 42
+2026-12-14T10:21:41.574156 | sportsbook_rows_written              : 2286
+2026-12-14T10:21:41.574156 | league_detail_log                    : docs\win\basketball\errors\00_intake\clean_basketball_inputs_ncaam.txt
+2026-12-14T10:21:41.574156 | 
+2026-12-14T10:21:41.574156 | --- WNBA ---
+2026-12-14T10:21:41.574156 | prediction_files_loaded              : 116
+2026-12-14T10:21:41.574156 | sportsbook_files_loaded              : 125
+2026-12-14T10:21:41.576162 | bad_ml_market_rows_blanked           : 32
+2026-12-14T10:21:41.576162 | bad_total_market_rows_blanked        : 31
+2026-12-14T10:21:41.576162 | bad_spread_market_rows_blanked       : 32
+2026-12-14T10:21:41.576162 | bad_odds_market_rows_blanked_total   : 95
+2026-12-14T10:21:41.576162 | bad_total_line_rows_blanked          : 0
+2026-12-14T10:21:41.576162 | bad_spread_line_rows_blanked         : 0
+2026-12-14T10:21:41.576162 | bad_line_rows_blanked_total          : 0
+2026-12-14T10:21:41.576162 | spread_outlier_events_found          : 0
+2026-12-14T10:21:41.576162 | total_outlier_events_found           : 0
+2026-12-14T10:21:41.576162 | sportsbook_outlier_market_rows_blanked: 0
+2026-12-14T10:21:41.576162 | historical_cleaned_files_preserved   : 116
+2026-12-14T10:21:41.576162 | historical_raw_missing_cleaned_skipped: 11
+2026-12-14T10:21:41.576162 | prediction_duplicate_keys_kept_last  : 0
+2026-12-14T10:21:41.576162 | prediction_rows_removed              : 2
+2026-12-14T10:21:41.576162 | sportsbook_rows_removed              : 0
+2026-12-14T10:21:41.576162 | bias_files_with_adjusted_rows        : 0
+2026-12-14T10:21:41.576162 | bias_rows_adjusted                   : 0
+2026-12-14T10:21:41.578169 | prediction_files_written             : 116
+2026-12-14T10:21:41.578169 | prediction_rows_written              : 326
+2026-12-14T10:21:41.578169 | sportsbook_files_written             : 125
+2026-12-14T10:21:41.578169 | sportsbook_rows_written              : 346
+2026-12-14T10:21:41.578169 | league_detail_log                    : docs\win\basketball\errors\00_intake\clean_basketball_inputs_wnba.txt
+2026-12-14T10:21:41.578169 | 
+2026-12-14T10:21:41.578169 | STATUS: SUCCESS
+2026-12-14T10:21:41.578169 | ============================================================
+--- G:\basketball\docs\win\basketball\errors\00_intake\clean_basketball_inputs_nba.txt (last write UTC: 2026-12-14T15:21:41.5600047Z; appended logs may include earlier entries)
+2026-12-14T10:21:41.320057 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_22_NBA_odds.csv | rows=7
+2026-12-14T10:21:41.324291 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_23_NBA_odds.csv | rows=10
+2026-12-14T10:21:41.324291 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_24_NBA_odds.csv | rows=3
+2026-12-14T10:21:41.326348 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_25_NBA_odds.csv | rows=9
+2026-12-14T10:21:41.328355 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_27_NBA_odds.csv | rows=11
+2026-12-14T10:21:41.328355 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_28_NBA_odds.csv | rows=5
+2026-12-14T10:21:41.328355 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_29_NBA_odds.csv | rows=10
+2026-12-14T10:21:41.331593 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_30_NBA_odds.csv | rows=7
+2026-12-14T10:21:41.331593 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_01_NBA_odds.csv | rows=8
+2026-12-14T10:21:41.331593 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_02_NBA_odds.csv | rows=11
+2026-12-14T10:21:41.334731 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_03_NBA_odds.csv | rows=3
+2026-12-14T10:21:41.335737 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_04_NBA_odds.csv | rows=2
+2026-12-14T10:21:41.335737 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_05_NBA_odds.csv | rows=2
+2026-12-14T10:21:41.338686 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_06_NBA_odds.csv | rows=7
+2026-12-14T10:21:41.338686 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_07_NBA_odds.csv | rows=4
+2026-12-14T10:21:41.338686 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_08_NBA_odds.csv | rows=2
+2026-12-14T10:21:41.341957 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_10_NBA_odds.csv | rows=13
+2026-12-14T10:21:41.341957 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_12_NBA_odds.csv | rows=8
+2026-12-14T10:21:41.343964 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_13_NBA_odds.csv | rows=6
+2026-12-14T10:21:41.343964 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_14_NBA_odds.csv | rows=11
+2026-12-14T10:21:41.558146 | 
+2026-12-14T10:21:41.558146 | ============================================================
+2026-12-14T10:21:41.558146 | SUMMARY
+2026-12-14T10:21:41.558146 | ============================================================
+2026-12-14T10:21:41.558146 | prediction_files_loaded              : 49
+2026-12-14T10:21:41.558146 | sportsbook_files_loaded              : 52
+2026-12-14T10:21:41.558146 | bad_ml_market_rows_blanked           : 31
+2026-12-14T10:21:41.558146 | bad_total_market_rows_blanked        : 33
+2026-12-14T10:21:41.558146 | bad_spread_market_rows_blanked       : 34
+2026-12-14T10:21:41.558146 | bad_odds_market_rows_blanked_total   : 98
+2026-12-14T10:21:41.558146 | bad_total_line_rows_blanked          : 0
+2026-12-14T10:21:41.558146 | bad_spread_line_rows_blanked         : 0
+2026-12-14T10:21:41.558146 | bad_line_rows_blanked_total          : 0
+2026-12-14T10:21:41.558146 | spread_outlier_events_found          : 0
+2026-12-14T10:21:41.560004 | total_outlier_events_found           : 0
+2026-12-14T10:21:41.560004 | sportsbook_outlier_market_rows_blanked: 0
+2026-12-14T10:21:41.560004 | historical_cleaned_files_preserved   : 48
+2026-12-14T10:21:41.560004 | historical_raw_missing_cleaned_skipped: 3
+2026-12-14T10:21:41.560004 | prediction_duplicate_keys_kept_last  : 0
+2026-12-14T10:21:41.560004 | prediction_rows_removed              : 0
+2026-12-14T10:21:41.560004 | sportsbook_rows_removed              : 0
+2026-12-14T10:21:41.560004 | bias_files_with_adjusted_rows        : 1
+2026-12-14T10:21:41.560004 | bias_rows_adjusted                   : 11
+2026-12-14T10:21:41.560004 | bias_rows_skipped_already_flagged    : 0
+2026-12-14T10:21:41.560004 | prediction_files_written             : 49
+2026-12-14T10:21:41.560004 | prediction_rows_written              : 361
+2026-12-14T10:21:41.560004 | sportsbook_files_written             : 52
+2026-12-14T10:21:41.560004 | sportsbook_rows_written              : 380
+2026-12-14T10:21:41.560004 | STATUS: SUCCESS
+2026-12-14T10:21:41.560004 | ============================================================
+--- G:\basketball\docs\win\basketball\errors\00_intake\clean_basketball_inputs_ncaam.txt (last write UTC: 2026-12-14T15:21:41.5645480Z; appended logs may include earlier entries)
+2026-12-14T10:21:41.383701 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_11_24_NCAAM_odds.csv | rows=86
+2026-12-14T10:21:41.385594 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_11_25_NCAAM_odds.csv | rows=68
+2026-12-14T10:21:41.386133 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_11_26_NCAAM_odds.csv | rows=21
+2026-12-14T10:21:41.388135 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_11_27_NCAAM_odds.csv | rows=55
+2026-12-14T10:21:41.390134 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_11_28_NCAAM_odds.csv | rows=76
+2026-12-14T10:21:41.392133 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_11_29_NCAAM_odds.csv | rows=50
+2026-12-14T10:21:41.393134 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_11_30_NCAAM_odds.csv | rows=15
+2026-12-14T10:21:41.394134 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_01_NCAAM_odds.csv | rows=66
+2026-12-14T10:21:41.396648 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_02_NCAAM_odds.csv | rows=71
+2026-12-14T10:21:41.398650 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_03_NCAAM_odds.csv | rows=29
+2026-12-14T10:21:41.400038 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_04_NCAAM_odds.csv | rows=21
+2026-12-14T10:21:41.402039 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_05_NCAAM_odds.csv | rows=121
+2026-12-14T10:21:41.403038 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_06_NCAAM_odds.csv | rows=41
+2026-12-14T10:21:41.404039 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_07_NCAAM_odds.csv | rows=20
+2026-12-14T10:21:41.406039 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_08_NCAAM_odds.csv | rows=56
+2026-12-14T10:21:41.407041 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_09_NCAAM_odds.csv | rows=54
+2026-12-14T10:21:41.408730 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_10_NCAAM_odds.csv | rows=19
+2026-12-14T10:21:41.410736 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_12_NCAAM_odds.csv | rows=102
+2026-12-14T10:21:41.412237 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_13_NCAAM_odds.csv | rows=36
+2026-12-14T10:21:41.412237 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\ncaam\2026_12_14_NCAAM_odds.csv | rows=16
+2026-12-14T10:21:41.560004 | 
+2026-12-14T10:21:41.560004 | ============================================================
+2026-12-14T10:21:41.560004 | SUMMARY
+2026-12-14T10:21:41.560004 | ============================================================
+2026-12-14T10:21:41.560004 | prediction_files_loaded              : 40
+2026-12-14T10:21:41.560004 | sportsbook_files_loaded              : 42
+2026-12-14T10:21:41.562541 | bad_ml_market_rows_blanked           : 673
+2026-12-14T10:21:41.562541 | bad_total_market_rows_blanked        : 474
+2026-12-14T10:21:41.562541 | bad_spread_market_rows_blanked       : 477
+2026-12-14T10:21:41.562541 | bad_odds_market_rows_blanked_total   : 1624
+2026-12-14T10:21:41.562541 | bad_total_line_rows_blanked          : 0
+2026-12-14T10:21:41.562541 | bad_spread_line_rows_blanked         : 0
+2026-12-14T10:21:41.562541 | bad_line_rows_blanked_total          : 0
+2026-12-14T10:21:41.562541 | spread_outlier_events_found          : 2
+2026-12-14T10:21:41.562541 | total_outlier_events_found           : 0
+2026-12-14T10:21:41.562541 | sportsbook_outlier_market_rows_blanked: 2
+2026-12-14T10:21:41.562541 | historical_cleaned_files_preserved   : 39
+2026-12-14T10:21:41.562541 | historical_raw_missing_cleaned_skipped: 3
+2026-12-14T10:21:41.562541 | prediction_duplicate_keys_kept_last  : 0
+2026-12-14T10:21:41.562541 | prediction_rows_removed              : 101
+2026-12-14T10:21:41.562541 | sportsbook_rows_removed              : 0
+2026-12-14T10:21:41.564548 | bias_files_with_adjusted_rows        : 1
+2026-12-14T10:21:41.564548 | bias_rows_adjusted                   : 11
+2026-12-14T10:21:41.564548 | bias_rows_skipped_already_flagged    : 0
+2026-12-14T10:21:41.564548 | prediction_files_written             : 40
+2026-12-14T10:21:41.564548 | prediction_rows_written              : 1610
+2026-12-14T10:21:41.564548 | sportsbook_files_written             : 42
+2026-12-14T10:21:41.564548 | sportsbook_rows_written              : 2286
+2026-12-14T10:21:41.564548 | STATUS: SUCCESS
+2026-12-14T10:21:41.564548 | ============================================================
+--- G:\basketball\docs\win\basketball\errors\00_intake\clean_basketball_inputs_wnba.txt (last write UTC: 2026-12-14T15:21:41.5683020Z; appended logs may include earlier entries)
+2026-12-14T10:21:41.533664 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_09_22_WNBA_odds.csv | rows=5
+2026-12-14T10:21:41.536683 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_09_23_WNBA_odds.csv | rows=2
+2026-12-14T10:21:41.536683 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_09_24_WNBA_odds.csv | rows=5
+2026-12-14T10:21:41.536683 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_09_27_WNBA_odds.csv | rows=4
+2026-12-14T10:21:41.536683 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_09_29_WNBA_odds.csv | rows=2
+2026-12-14T10:21:41.536683 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_09_30_WNBA_odds.csv | rows=2
+2026-12-14T10:21:41.536683 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_01_WNBA_odds.csv | rows=1
+2026-12-14T10:21:41.536683 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_02_WNBA_odds.csv | rows=1
+2026-12-14T10:21:41.536683 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_04_WNBA_odds.csv | rows=2
+2026-12-14T10:21:41.546981 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_07_WNBA_odds.csv | rows=2
+2026-12-14T10:21:41.547951 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_09_WNBA_odds.csv | rows=2
+2026-12-14T10:21:41.547951 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_11_WNBA_odds.csv | rows=2
+2026-12-14T10:21:41.547951 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_14_WNBA_odds.csv | rows=2
+2026-12-14T10:21:41.547951 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_17_WNBA_odds.csv | rows=1
+2026-12-14T10:21:41.552435 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_19_WNBA_odds.csv | rows=1
+2026-12-14T10:21:41.552435 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_21_WNBA_odds.csv | rows=1
+2026-12-14T10:21:41.552435 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_24_WNBA_odds.csv | rows=1
+2026-12-14T10:21:41.552435 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_26_WNBA_odds.csv | rows=1
+2026-12-14T10:21:41.552435 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_29_WNBA_odds.csv | rows=1
+2026-12-14T10:21:41.558146 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\wnba\2026_10_31_WNBA_odds.csv | rows=1
+2026-12-14T10:21:41.564548 | 
+2026-12-14T10:21:41.564548 | ============================================================
+2026-12-14T10:21:41.564548 | SUMMARY
+2026-12-14T10:21:41.564548 | ============================================================
+2026-12-14T10:21:41.564548 | prediction_files_loaded              : 116
+2026-12-14T10:21:41.564548 | sportsbook_files_loaded              : 125
+2026-12-14T10:21:41.564548 | bad_ml_market_rows_blanked           : 32
+2026-12-14T10:21:41.566554 | bad_total_market_rows_blanked        : 31
+2026-12-14T10:21:41.566554 | bad_spread_market_rows_blanked       : 32
+2026-12-14T10:21:41.566554 | bad_odds_market_rows_blanked_total   : 95
+2026-12-14T10:21:41.566554 | bad_total_line_rows_blanked          : 0
+2026-12-14T10:21:41.566554 | bad_spread_line_rows_blanked         : 0
+2026-12-14T10:21:41.566554 | bad_line_rows_blanked_total          : 0
+2026-12-14T10:21:41.566554 | spread_outlier_events_found          : 0
+2026-12-14T10:21:41.566554 | total_outlier_events_found           : 0
+2026-12-14T10:21:41.566554 | sportsbook_outlier_market_rows_blanked: 0
+2026-12-14T10:21:41.566554 | historical_cleaned_files_preserved   : 116
+2026-12-14T10:21:41.566554 | historical_raw_missing_cleaned_skipped: 11
+2026-12-14T10:21:41.566554 | prediction_duplicate_keys_kept_last  : 0
+2026-12-14T10:21:41.566554 | prediction_rows_removed              : 2
+2026-12-14T10:21:41.566554 | sportsbook_rows_removed              : 0
+2026-12-14T10:21:41.568302 | bias_files_with_adjusted_rows        : 0
+2026-12-14T10:21:41.568302 | bias_rows_adjusted                   : 0
+2026-12-14T10:21:41.568302 | bias_rows_skipped_already_flagged    : 0
+2026-12-14T10:21:41.568302 | prediction_files_written             : 116
+2026-12-14T10:21:41.568302 | prediction_rows_written              : 326
+2026-12-14T10:21:41.568302 | sportsbook_files_written             : 125
+2026-12-14T10:21:41.568302 | sportsbook_rows_written              : 346
+2026-12-14T10:21:41.568302 | STATUS: SUCCESS
+2026-12-14T10:21:41.568302 | ============================================================
+--- G:\basketball\docs\win\basketball\errors\00_intake\compute_ev_kelly.txt (last write UTC: 2026-12-14T15:21:46.8450382Z; appended logs may include earlier entries)
+=== compute_ev_kelly launcher RUN 2026-12-14T10:21:45.161719 ===
+2026-12-14T10:21:45.161719 | Mode: incremental_current_date
+2026-12-14T10:21:46.374625 | Incremental mode: 2026_12_14
+2026-12-14T10:21:46.392334 | NO INPUT | WNBA moneyline 2026_12_14
+2026-12-14T10:21:46.392334 | NO INPUT | WNBA spread 2026_12_14
+2026-12-14T10:21:46.392334 | NO INPUT | WNBA total 2026_12_14
+2026-12-14T10:21:46.754308 | COPIED 2026_12_14_NBA_moneyline.csv
+2026-12-14T10:21:46.760329 | COPIED 2026_12_14_NBA_spread.csv
+2026-12-14T10:21:46.770105 | COPIED 2026_12_14_NBA_total.csv
+2026-12-14T10:21:46.799994 | COPIED 2026_12_14_NCAAM_moneyline.csv
+2026-12-14T10:21:46.810505 | COPIED 2026_12_14_NCAAM_spread.csv
+2026-12-14T10:21:46.820472 | COPIED 2026_12_14_NCAAM_total.csv
+2026-12-14T10:21:46.844039 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\condensed_summary.txt (last write UTC: 2026-12-14T15:19:15.0611291Z; appended logs may include earlier entries)
+--- G:\basketball\docs\win\basketball\errors\00_intake\historical_input_sanitize.txt (last write UTC: 2026-12-14T15:21:19.2955345Z; appended logs may include earlier entries)
+=== historical input sanitizer 2026-12-14T15:21:18.974774+00:00 ===
+2026-12-14T15:21:19.293528+00:00 | Files scanned: 6
+2026-12-14T15:21:19.295534+00:00 | Files rewritten: 0
+2026-12-14T15:21:19.295534+00:00 | Corrupt rows excluded this run: 0
+2026-12-14T15:21:19.295534+00:00 | Non-numeric values kept (warnings): 0
+2026-12-14T15:21:19.295534+00:00 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\name_normalization.txt (last write UTC: 2026-12-14T15:19:23.1353318Z; appended logs may include earlier entries)
+basketball   WNBA 2026_10_19  08:00 PM Golden State Valkyries Atlanta Dream 401918306
+----------------------------------------
+
+[2026-12-14 10:19:23] [NORMALIZATION] SUCCESS
+  MSG: Processed docs/win/basketball/daily_games/wnba/2026_10_21_WNBA.csv | changed=False
+  STATS: 1 rows | 7 cols
+  NULLS: 0 total
+  SAMPLE:
+     sport league  game_date game_time     home_team              away_team   game_id
+basketball   WNBA 2026_10_21  08:00 PM Atlanta Dream Golden State Valkyries 401918307
+----------------------------------------
+
+[2026-12-14 10:19:23] [NORMALIZATION] SUCCESS
+  MSG: Processed docs/win/basketball/daily_games/wnba/2026_10_24_WNBA.csv | changed=False
+  STATS: 1 rows | 7 cols
+  NULLS: 0 total
+  SAMPLE:
+     sport league  game_date game_time     home_team              away_team   game_id
+basketball   WNBA 2026_10_24  01:00 PM Atlanta Dream Golden State Valkyries 401918308
+----------------------------------------
+
+[2026-12-14 10:19:23] [NORMALIZATION] SUCCESS
+  MSG: Processed docs/win/basketball/daily_games/wnba/2026_10_26_WNBA.csv | changed=False
+  STATS: 1 rows | 7 cols
+  NULLS: 0 total
+  SAMPLE:
+     sport league  game_date game_time              home_team     away_team   game_id
+basketball   WNBA 2026_10_26  08:00 PM Golden State Valkyries Atlanta Dream 401918309
+----------------------------------------
+
+[2026-12-14 10:19:23] [NORMALIZATION] SUCCESS
+  MSG: Processed docs/win/basketball/daily_games/wnba/2026_10_29_WNBA.csv | changed=False
+  STATS: 1 rows | 7 cols
+  NULLS: 0 total
+  SAMPLE:
+     sport league  game_date game_time     home_team              away_team   game_id
+basketball   WNBA 2026_10_29  12:30 PM Atlanta Dream Golden State Valkyries 401918310
+----------------------------------------
+
+[2026-12-14 10:19:23] [NORMALIZATION] SUCCESS
+  MSG: Processed docs/win/basketball/daily_games/wnba/2026_10_31_WNBA.csv | changed=False
+  STATS: 1 rows | 7 cols
+  NULLS: 0 total
+  SAMPLE:
+     sport league  game_date game_time              home_team     away_team   game_id
+basketball   WNBA 2026_10_31  08:00 PM Golden State Valkyries Atlanta Dream 401918311
+----------------------------------------
+2026-12-14T15:19:23.135331+00:00 | WARNING: UNMAPPED TEAM | league=ncaam | team=Bryant & Stratton-Syracuse Bobcats
+2026-12-14T15:19:23.135331+00:00 | SUMMARY: files_processed=773, rows_processed=12493, rows_updated=68, team_names_updated=69, unmapped_found=1, unmapped_new_added=0, no_map_removed_now_mapped=0, map_files_missing=0
+2026-12-14T15:19:23.135331+00:00 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\sdv_canonical_games.txt (last write UTC: 2026-12-14T15:20:25.3968808Z; appended logs may include earlier entries)
+2026-12-14T15:20:16.455465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940253
+2026-12-14T15:20:16.455465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940252
+2026-12-14T15:20:16.455465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940251
+2026-12-14T15:20:16.455465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940230
+2026-12-14T15:20:16.455465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940225
+2026-12-14T15:20:16.456466+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940224
+2026-12-14T15:20:16.456466+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940222
+2026-12-14T15:20:16.456466+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940221
+2026-12-14T15:20:16.456466+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940220
+2026-12-14T15:20:16.456466+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940219
+2026-12-14T15:20:16.457465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940218
+2026-12-14T15:20:16.457465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940217
+2026-12-14T15:20:16.457465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940273
+2026-12-14T15:20:16.457465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940271
+2026-12-14T15:20:16.457465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940270
+2026-12-14T15:20:16.457465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940269
+2026-12-14T15:20:16.457465+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940268
+2026-12-14T15:20:16.458969+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940266
+2026-12-14T15:20:16.458969+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940264
+2026-12-14T15:20:16.458969+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940263
+2026-12-14T15:20:16.458969+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940287
+2026-12-14T15:20:16.458969+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940286
+2026-12-14T15:20:16.459974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940284
+2026-12-14T15:20:16.459974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940282
+2026-12-14T15:20:16.459974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940280
+2026-12-14T15:20:16.459974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940279
+2026-12-14T15:20:16.460974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940277
+2026-12-14T15:20:16.460974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940276
+2026-12-14T15:20:16.460974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940300
+2026-12-14T15:20:16.460974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940299
+2026-12-14T15:20:16.460974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940298
+2026-12-14T15:20:16.461975+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940297
+2026-12-14T15:20:16.461975+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940311
+2026-12-14T15:20:16.461975+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940310
+2026-12-14T15:20:16.461975+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940309
+2026-12-14T15:20:16.461975+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940302
+2026-12-14T15:20:16.462974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940313
+2026-12-14T15:20:16.462974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940312
+2026-12-14T15:20:16.462974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940315
+2026-12-14T15:20:16.462974+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940314
+2026-12-14T15:20:16.463975+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940317
+2026-12-14T15:20:16.463975+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940316
+2026-12-14T15:20:16.463975+00:00 | NCAAM UNRESOLVED MATCHUP | game_id=401940318
+2026-12-14T15:20:16.630930+00:00 | NCAAM DAILY COVERAGE COMPLETE | dates=243 games=6072 unresolved=77
+2026-12-14T15:20:17.502527+00:00 | NCAAM DAILY COVERAGE VERIFIED | dates=243 scoreboard_games=6072 canonical_games=6075
+2026-12-14T15:20:17.682826+00:00 | FETCH SUCCESS | league=NCAAM rows=6075 previous=6074 fresh=6072 path=docs\win\basketball\00_intake\sdv\canonical_games\ncaam\2026_NCAAM_games.csv
+2026-12-14T15:20:17.728439+00:00 | FETCH START | league=WNBA internal_season=2026 sdv_season=2026
+2026-12-14T15:20:25.368434+00:00 | SDV SEASON RESULT | league=WNBA rows=25
+2026-12-14T15:20:25.396880+00:00 | FETCH SUCCESS | league=WNBA rows=372 previous=372 fresh=25 path=docs\win\basketball\00_intake\sdv\canonical_games\wnba\2026_WNBA_games.csv
+2026-12-14T15:20:25.396880+00:00 | STATUS: SUCCESS | files=3
+--- G:\basketball\docs\win\basketball\errors\00_intake\sdv_predict.txt (last write UTC: 2026-12-14T15:21:05.8623439Z; appended logs may include earlier entries)
+=== SDV PRODUCTION PREDICTION 2026-12-14T15:20:44.264935+00:00 ===
+2026-12-14T15:20:44.279177+00:00 | DAILY SLATE READY | league=NCAAM game_date=2026_12_14 rows=16 path=docs\win\basketball\daily_games\ncaam\2026_12_14_NCAAM.csv
+2026-12-14T15:20:44.286606+00:00 | SEASON READY | league=NCAAM game_date=2026_12_14 internal_season=2026 sdv_season=2027
+2026-12-14T15:21:00.257271+00:00 | CACHED CANONICAL LOADED | league=NCAAM internal_season=2026 rows=6075 path=docs\win\basketball\00_intake\sdv\canonical_games\ncaam\2026_NCAAM_games.csv
+2026-12-14T15:21:04.396920+00:00 | DATE SDV READY | league=NCAAM game_date=2026_12_14 rows=16
+2026-12-14T15:21:04.891279+00:00 | TEAM ID AMBIGUITIES | league=NCAAM count=117
+2026-12-14T15:21:04.891279+00:00 | FEATURE TARGETS READY | league=NCAAM game_date=2026_12_14 targets=16 fallback_context_rows=0
+2026-12-14T15:21:05.679832+00:00 | CURRENT FEATURES READY | league=NCAAM game_date=2026_12_14 rows=16 path=docs\win\basketball\00_intake\sdv\features\current\ncaam\2026_12_14_NCAAM_features.parquet
+2026-12-14T15:21:05.690929+00:00 | FEATURE COVERAGE PASS | league=NCAAM game_date=2026_12_14 rows=16
+2026-12-14T15:21:05.854612+00:00 | PREDICTIONS READY | league=NCAAM game_date=2026_12_14 rows=16 model_version=sdv_model_v1 feature_version=sdv_model_v1_pit_v2 path=docs\win\basketball\00_intake\predictions_sdv\ncaam\2026_12_14_NCAAM_predictions.csv
+2026-12-14T15:21:05.862343+00:00 | DATE SUCCESS | league=NCAAM game_date=2026_12_14 rows=16 path=docs\win\basketball\00_intake\predictions_sdv\ncaam\2026_12_14_NCAAM_predictions.csv
+2026-12-14T15:21:05.862343+00:00 | STATUS: SUCCESS | league=NCAAM dates_found=1 dates_written=1 rows_written=16 dates_skipped=0 date_errors=0
+--- G:\basketball\docs\win\basketball\errors\00_intake\transform_basketball.txt (last write UTC: 2026-12-14T15:19:14.2082356Z; appended logs may include earlier entries)
+=== TRANSFORM BASKETBALL LAUNCHER 2026-12-14T15:19:10.647673+00:00 ===
+2026-12-14T15:19:10.659292+00:00 | RUN | date_ny=2026_12_14 force_all=False
+2026-12-14T15:19:10.659292+00:00 | SEASON CONFIG VALID | config=docs\win\basketball\config\season_dates.yaml
+2026-12-14T15:19:10.659292+00:00 | LEAGUES | active=['nba', 'ncaam'] skipped=['wnba']
+2026-12-14T15:19:12.564292+00:00 | LEAGUE RESULT | league=nba STATUS: SUCCESS
+2026-12-14T15:19:14.206236+00:00 | LEAGUE RESULT | league=ncaam STATUS: SUCCESS
+2026-12-14T15:19:14.208235+00:00 | LEAGUE SKIPPED | league=wnba
+2026-12-14T15:19:14.208235+00:00 | STATUS: SUCCESS | active=['nba', 'ncaam'] skipped=['wnba']
+--- G:\basketball\docs\win\basketball\errors\00_intake\transform_basketball_nba.txt (last write UTC: 2026-12-14T15:19:12.5642920Z; appended logs may include earlier entries)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_05_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_08_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_10_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_13_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_18_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_19_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_20_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_21_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_22_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_23_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_24_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_25_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_26_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_28_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_30_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_03_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_05_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_08_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_10_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_13_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.558722 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_18_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_19_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_20_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_21_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_22_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_23_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_24_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_25_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_26_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_28_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_05_30_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_03_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_05_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_08_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_10_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_13_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_10_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_06_13_final_scores_NBA.csv (1 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_10_20_final_scores_NBA.csv (3 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_10_21_final_scores_NBA.csv (11 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_11_12_final_scores_NBA.csv (4 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_11_13_final_scores_NBA.csv (9 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_11_14_final_scores_NBA.csv (5 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_11_15_final_scores_NBA.csv (9 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_11_16_final_scores_NBA.csv (8 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_11_21_final_scores_NBA.csv (6 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_11_22_final_scores_NBA.csv (7 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs\win\basketball\05_final_scores\results\nba\2026_11_25_final_scores_NBA.csv (9 rows)
+2026-12-14T10:19:12.564292 |   FILE: docs/win/basketball/00_intake/predictions/nba/2026_12_14_NBA_predictions.csv (11 rows)
+2026-12-14T10:19:12.564292 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\transform_basketball_ncaam.txt (last write UTC: 2026-12-14T15:19:14.1975715Z; appended logs may include earlier entries)
+2026-12-14T10:19:14.172285 | PRESERVED HISTORICAL PREDICTIONS: docs/win/basketball/00_intake/predictions/ncaam/2026_12_13_NCAAM_predictions.csv
+2026-12-14T10:19:14.173929 | No completed NCAAM games found in this file.
+2026-12-14T10:19:14.174534 | Processing NCAAM: docs\win\basketball\00_intake\drat_raw\ncaam\2026_12_14_ncaam_raw.json
+2026-12-14T10:19:14.174534 | NCAAM games loaded from 2026_12_14_ncaam_raw.json: 11
+2026-12-14T10:19:14.191331 | WROTE docs/win/basketball/00_intake/predictions/ncaam/2026_12_14_NCAAM_predictions.csv (11 rows)
+2026-12-14T10:19:14.191331 | No completed NCAAM games found in this file.
+2026-12-14T10:19:14.191331 | --- SUMMARY ---
+2026-12-14T10:19:14.191331 | League: NCAAM
+2026-12-14T10:19:14.191331 | Input directory: docs\win\basketball\00_intake\drat_raw\ncaam
+2026-12-14T10:19:14.191331 | Input files found: 45
+2026-12-14T10:19:14.191331 | Input files processed: 45
+2026-12-14T10:19:14.191331 | Raw games loaded: 1815
+2026-12-14T10:19:14.191331 | Rows skipped (unparseable date): 12
+2026-12-14T10:19:14.191331 | Upcoming games found: 1535
+2026-12-14T10:19:14.191331 | Completed games found: 268
+2026-12-14T10:19:14.191331 | Prediction files written: 1
+2026-12-14T10:19:14.191331 | Prediction rows written: 11
+2026-12-14T10:19:14.191331 | Final score files written: 27
+2026-12-14T10:19:14.191331 | Final score rows written: 317
+2026-12-14T10:19:14.191331 | File-level errors: 0
+2026-12-14T10:19:14.191331 | Total files written: 28
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_03_28_final_scores_NCAAM.csv (1 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_03_29_final_scores_NCAAM.csv (2 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_01_final_scores_NCAAM.csv (2 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_02_final_scores_NCAAM.csv (4 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_04_final_scores_NCAAM.csv (4 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_05_final_scores_NCAAM.csv (2 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_06_final_scores_NCAAM.csv (1 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_03_28_final_scores_NCAAM.csv (1 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_03_29_final_scores_NCAAM.csv (2 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_01_final_scores_NCAAM.csv (2 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_02_final_scores_NCAAM.csv (4 rows)
+2026-12-14T10:19:14.191331 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_04_final_scores_NCAAM.csv (4 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_05_final_scores_NCAAM.csv (2 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_06_final_scores_NCAAM.csv (1 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_03_28_final_scores_NCAAM.csv (1 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_03_29_final_scores_NCAAM.csv (2 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_01_final_scores_NCAAM.csv (2 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_02_final_scores_NCAAM.csv (4 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_04_final_scores_NCAAM.csv (4 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_05_final_scores_NCAAM.csv (2 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_04_06_final_scores_NCAAM.csv (1 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_11_15_final_scores_NCAAM.csv (43 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_11_16_final_scores_NCAAM.csv (33 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_11_21_final_scores_NCAAM.csv (57 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_11_22_final_scores_NCAAM.csv (42 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_11_25_final_scores_NCAAM.csv (70 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs\win\basketball\05_final_scores\results\ncaam\2026_11_26_final_scores_NCAAM.csv (24 rows)
+2026-12-14T10:19:14.197571 |   FILE: docs/win/basketball/00_intake/predictions/ncaam/2026_12_14_NCAAM_predictions.csv (11 rows)
+2026-12-14T10:19:14.197571 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\transform_basketball_wnba.txt (last write UTC: 2026-12-14T15:19:14.2082356Z; appended logs may include earlier entries)
+=== transform_basketball WNBA RUN 2026-12-14T10:19:14.206236 ===
+2026-12-14T10:19:14.207235 | SEASON GATE: skipped on 2026_12_14 America/New_York; config=docs\win\basketball\config\season_dates.yaml; set BASKETBALL_FORCE_ALL_LEAGUES=1 to override
+2026-12-14T10:19:14.207235 | --- SUMMARY ---
+2026-12-14T10:19:14.207235 | League: WNBA
+2026-12-14T10:19:14.207235 | Input directory: docs\win\basketball\00_intake\drat_raw\wnba
+2026-12-14T10:19:14.207235 | Input files found: 0
+2026-12-14T10:19:14.207235 | Input files processed: 0
+2026-12-14T10:19:14.207235 | Raw games loaded: 0
+2026-12-14T10:19:14.207235 | Rows skipped (unparseable date): 0
+2026-12-14T10:19:14.207235 | Upcoming games found: 0
+2026-12-14T10:19:14.207235 | Completed games found: 0
+2026-12-14T10:19:14.207235 | Prediction files written: 0
+2026-12-14T10:19:14.208235 | Prediction rows written: 0
+2026-12-14T10:19:14.208235 | Final score files written: 0
+2026-12-14T10:19:14.208235 | Final score rows written: 0
+2026-12-14T10:19:14.208235 | File-level errors: 0
+2026-12-14T10:19:14.208235 | Total files written: 0
+2026-12-14T10:19:14.208235 | STATUS: SUCCESS (offseason skipped)
+--- G:\basketball\docs\win\basketball\errors\00_intake\wnba_sdv_current_refresh.txt (last write UTC: 2026-12-14T15:20:24.7312347Z; appended logs may include earlier entries)
+2026-12-03T17:15:24.984412+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-03T17:15:30.424821+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-03T17:15:30.432738+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-03T17:15:24.985412+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-04T08:02:13.321346+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-04T08:02:20.379786+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-04T08:02:20.387603+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-04T08:02:13.321346+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-04T09:27:09.972039+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-04T09:27:15.908652+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-04T09:27:15.957737+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-04T09:27:09.972039+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-04T10:18:36.764007+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-04T10:18:40.366325+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-04T10:18:40.387302+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-04T10:18:36.764163+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-04T11:01:27.985548+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-04T11:01:33.511524+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-04T11:01:33.516538+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-04T11:01:28.010822+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-05T08:02:58.973674+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-05T08:03:04.529296+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-05T08:03:04.539927+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-05T08:02:58.991806+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-06T08:02:35.344245+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-06T08:02:41.678123+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-06T08:02:41.684138+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-06T08:02:35.360043+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-07T08:04:05.312494+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-07T08:04:10.967164+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-07T08:04:10.967164+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-07T08:04:05.327261+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-08T14:27:16.197931+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-08T14:27:20.572952+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-08T14:27:20.576434+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-08T14:27:16.198073+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-09T08:03:17.778112+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-09T08:03:24.403490+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-09T08:03:24.410519+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-09T08:03:17.780117+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-10T08:02:29.119036+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-10T08:02:35.556512+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-10T08:02:35.562549+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-10T08:02:29.121042+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-12T08:03:14.490238+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-12T08:03:20.800233+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-12T08:03:20.800233+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-12T08:03:14.499050+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-13T08:02:38.994548+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-13T08:02:46.088788+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-13T08:02:46.095830+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-13T08:02:38.999109+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-13T09:01:16.732381+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-13T09:01:24.052861+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-13T09:01:24.052861+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-13T09:01:16.732381+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-14T08:32:29.767570+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-14T08:32:37.322621+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-14T08:32:37.332119+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-14T08:32:29.794425+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+2026-12-14T09:01:33.566125+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-14T09:01:33.579113+00:00 | REFRESH RESULT | {"status": "recently_refreshed"}
+2026-12-14T15:20:17.763687+00:00 | REFRESH START | dry_run=False lookback=21 lookahead=14
+2026-12-14T15:20:24.724191+00:00 | SCAN | lookback=21 lookahead=14 api_events=0
+2026-12-14T15:20:24.731234+00:00 | REFRESH RESULT | {"added_history": 0, "as_of_utc": "2026-12-14T15:20:17.773844+00:00", "canonical_games": 372, "completed_history": 354, "daily_events": 0, "lookahead_days": 14, "lookback_days": 21, "season_limit": "2026 ONLY", "status": "updated"}
+--- G:\basketball\docs\win\basketball\errors\01_merge\build_juice_files.txt (last write UTC: 2026-12-14T15:21:44.6032728Z; appended logs may include earlier entries)
+
+[2026-12-14 10:21:44] [MONEYLINE] SUCCESS
+  MSG: 2026_12_14_NBA_moneyline.csv
+  ROWS: 11
+----------------------------------------
+2026-12-14T10:21:44.529669 | WROTE 2026_12_14_NBA_spread.csv (11 rows)
+
+[2026-12-14 10:21:44] [SPREAD] SUCCESS
+  MSG: 2026_12_14_NBA_spread.csv
+  ROWS: 11
+----------------------------------------
+2026-12-14T10:21:44.547501 | WROTE 2026_12_14_NBA_total.csv (11 rows)
+
+[2026-12-14 10:21:44] [TOTAL] SUCCESS
+  MSG: 2026_12_14_NBA_total.csv
+  ROWS: 11
+----------------------------------------
+2026-12-14T10:21:44.547501 | NCAAM SETTINGS | ML_EDGE=-1.0 SPREAD_EDGE=-1.0 TOTAL_EDGE=-1.0 SPREAD_STD=11.3946 TOTAL_STD=17.7495
+2026-12-14T10:21:44.564693 | WROTE 2026_12_14_NCAAM_moneyline.csv (11 rows)
+
+[2026-12-14 10:21:44] [MONEYLINE] SUCCESS
+  MSG: 2026_12_14_NCAAM_moneyline.csv
+  ROWS: 11
+----------------------------------------
+2026-12-14T10:21:44.584936 | WROTE 2026_12_14_NCAAM_spread.csv (11 rows)
+
+[2026-12-14 10:21:44] [SPREAD] SUCCESS
+  MSG: 2026_12_14_NCAAM_spread.csv
+  ROWS: 11
+----------------------------------------
+2026-12-14T10:21:44.600016 | WROTE 2026_12_14_NCAAM_total.csv (11 rows)
+
+[2026-12-14 10:21:44] [TOTAL] SUCCESS
+  MSG: 2026_12_14_NCAAM_total.csv
+  ROWS: 11
+----------------------------------------
+2026-12-14T10:21:44.601272 | WNBA SETTINGS | ML_EDGE=0.0 SPREAD_EDGE=0.0 TOTAL_EDGE=0.0 SPREAD_STD=13.0424 TOTAL_STD=16.6675
+2026-12-14T10:21:44.601272 | INPUT FOLDER NOT FOUND: C:\Users\Mat\AppData\Local\Temp\basketball_juice__dfsbvx1\input\wnba\moneyline
+2026-12-14T10:21:44.601272 | INPUT FOLDER NOT FOUND: C:\Users\Mat\AppData\Local\Temp\basketball_juice__dfsbvx1\input\wnba\spread
+2026-12-14T10:21:44.601272 | INPUT FOLDER NOT FOUND: C:\Users\Mat\AppData\Local\Temp\basketball_juice__dfsbvx1\input\wnba\total
+2026-12-14T10:21:44.601272 | --- SUMMARY ---
+2026-12-14T10:21:44.602279 | Files written: 6
+2026-12-14T10:21:44.602279 | Files skipped: 0
+2026-12-14T10:21:44.602279 |   FILE: C:\Users\Mat\AppData\Local\Temp\basketball_juice__dfsbvx1\output\nba\moneyline\2026_12_14_NBA_moneyline.csv (11 rows)
+2026-12-14T10:21:44.602279 |   FILE: C:\Users\Mat\AppData\Local\Temp\basketball_juice__dfsbvx1\output\nba\spread\2026_12_14_NBA_spread.csv (11 rows)
+2026-12-14T10:21:44.602279 |   FILE: C:\Users\Mat\AppData\Local\Temp\basketball_juice__dfsbvx1\output\nba\total\2026_12_14_NBA_total.csv (11 rows)
+2026-12-14T10:21:44.602279 |   FILE: C:\Users\Mat\AppData\Local\Temp\basketball_juice__dfsbvx1\output\ncaam\moneyline\2026_12_14_NCAAM_moneyline.csv (11 rows)
+2026-12-14T10:21:44.602279 |   FILE: C:\Users\Mat\AppData\Local\Temp\basketball_juice__dfsbvx1\output\ncaam\spread\2026_12_14_NCAAM_spread.csv (11 rows)
+2026-12-14T10:21:44.603272 |   FILE: C:\Users\Mat\AppData\Local\Temp\basketball_juice__dfsbvx1\output\ncaam\total\2026_12_14_NCAAM_total.csv (11 rows)
+2026-12-14T10:21:44.603272 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\01_merge\merge_intake.txt (last write UTC: 2026-12-14T15:21:42.0904826Z; appended logs may include earlier entries)
+=== merge_intake RUN 2026-12-14T10:21:42.016782 ===
+2026-12-14T10:21:42.050477 | Incremental mode: rebuilding only 2026_12_14; historical merge outputs preserved.
+2026-12-14T10:21:42.067065 | WROTE NBA 2026_12_14: 11 eligible prediction rows, 11 sportsbook matches, 0 unpriced (no bet)
+2026-12-14T10:21:42.090482 | WROTE NCAAM 2026_12_14: 11 eligible prediction rows, 11 sportsbook matches, 0 unpriced (no bet)
+2026-12-14T10:21:42.090482 | Mode: incremental_current_date
+2026-12-14T10:21:42.090482 | Files written: 6 | predictions processed: 22 | unpriced: 0 | skipped: 0 | errors: 0
+2026-12-14T10:21:42.090482 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\03_edges\compute_ev_kelly.txt (last write UTC: 2026-12-14T15:21:46.7326324Z; appended logs may include earlier entries)
+=== compute_ev_kelly RUN 2026-12-14T15:21:46.392334+00:00 ===
+2026-12-14T15:21:46.392334+00:00 | INFO  | INPUT_DIR : C:\Users\Mat\AppData\Local\Temp\basketball_ev_bl44w8o0\input
+2026-12-14T15:21:46.392334+00:00 | INFO  | OUTPUT_DIR: C:\Users\Mat\AppData\Local\Temp\basketball_ev_bl44w8o0\output
+2026-12-14T15:21:46.443784+00:00 | INFO  | BUILT: 2026_12_14_NBA_moneyline.csv (11 rows)
+2026-12-14T15:21:46.482714+00:00 | INFO  | BUILT: 2026_12_14_NBA_spread.csv (11 rows)
+2026-12-14T15:21:46.517743+00:00 | INFO  | BUILT: 2026_12_14_NBA_total.csv (11 rows)
+2026-12-14T15:21:46.574548+00:00 | INFO  | BUILT: 2026_12_14_NCAAM_moneyline.csv (11 rows)
+2026-12-14T15:21:46.624092+00:00 | INFO  | BUILT: 2026_12_14_NCAAM_spread.csv (11 rows)
+2026-12-14T15:21:46.658773+00:00 | INFO  | BUILT: 2026_12_14_NCAAM_total.csv (11 rows)
+2026-12-14T15:21:46.658773+00:00 | WARN  | INPUT FOLDER MISSING: C:\Users\Mat\AppData\Local\Temp\basketball_ev_bl44w8o0\input\wnba\moneyline
+2026-12-14T15:21:46.658773+00:00 | WARN  | INPUT FOLDER MISSING: C:\Users\Mat\AppData\Local\Temp\basketball_ev_bl44w8o0\input\wnba\spread
+2026-12-14T15:21:46.658773+00:00 | WARN  | INPUT FOLDER MISSING: C:\Users\Mat\AppData\Local\Temp\basketball_ev_bl44w8o0\input\wnba\total
+2026-12-14T15:21:46.732632+00:00 | INFO  | Replaced old outputs with 6 new file(s).
+
+======================================================================
+SUMMARY  2026-12-14T15:21:46.732632+00:00
+======================================================================
+  files_processed   : 6
+  rows_processed    : 66
+  moneyline_files   : 2
+  spread_files      : 2
+  total_files       : 2
+  skipped           : 0
+  schema_errors     : 0
+  errors            : 0
+
+  file                                             league market       rows     status
+  2026_12_14_NBA_moneyline.csv                        NBA moneyline      11         ok
+  2026_12_14_NBA_spread.csv                           NBA spread         11         ok
+  2026_12_14_NBA_total.csv                            NBA total          11         ok
+  2026_12_14_NCAAM_moneyline.csv                    NCAAM moneyline      11         ok
+  2026_12_14_NCAAM_spread.csv                       NCAAM spread         11         ok
+  2026_12_14_NCAAM_total.csv                        NCAAM total          11         ok
+
+STATUS: SUCCESS
+======================================================================
+--- G:\basketball\docs\win\basketball\errors\04_select\daily_slate.txt (last write UTC: 2026-12-14T15:22:03.2032499Z; appended logs may include earlier entries)
+=== basketball daily_slate RUN 2026-12-14T15:22:03.194279+00:00 ===
+2026-12-14T15:22:03.194279+00:00 | INFO  | CURRENT GAME DATE: 2026_12_14 America/New_York
+2026-12-14T15:22:03.194279+00:00 | WARN  | [nba] extra input headers ignored: away_ml_adjusted_model_prob, away_ml_raw_ev, away_ml_raw_kelly, away_ml_signal_points, away_ml_uncertainty_adjusted_ev, away_ml_uncertainty_multiplier, away_ml_uncertainty_points, away_spread_adjusted_model_prob, away_spread_raw_ev, away_spread_raw_kelly, away_spread_signal_points, away_spread_uncertainty_adjusted_ev, away_spread_uncertainty_multiplier, away_spread_uncertainty_points, bet_probability_basis, bet_raw_edge_vs_market, bet_raw_model_prob, bet_stake_allocation, home_ml_adjusted_model_prob, home_ml_raw_ev, home_ml_raw_kelly, home_ml_signal_points, home_ml_uncertainty_adjusted_ev, home_ml_uncertainty_multiplier, home_ml_uncertainty_points, home_spread_adjusted_model_prob, home_spread_raw_ev, home_spread_raw_kelly, home_spread_signal_points, home_spread_uncertainty_adjusted_ev, home_spread_uncertainty_multiplier, home_spread_uncertainty_points, over_adjusted_model_prob, over_raw_ev, over_raw_kelly, over_signal_points, over_uncertainty_adjusted_ev, over_uncertainty_multiplier, over_uncertainty_points, provider_updated_at_utc, scraped_at_utc, sportsbook_provider, uncertainty_source, under_adjusted_model_prob, under_raw_ev, under_raw_kelly, under_signal_points, under_uncertainty_adjusted_ev, under_uncertainty_multiplier, under_uncertainty_points
+2026-12-14T15:22:03.194279+00:00 | INFO  | [nba] READ current daily picks: G:\basketball\docs\win\basketball\04_select\nba\daily_picks\2026_12_14_nba_selected.csv (2 rows)
+2026-12-14T15:22:03.194279+00:00 | INFO  | [nba] WROTE G:\basketball\docs\win\basketball\04_select\daily_slate\nba_selected.csv (2 rows)
+2026-12-14T15:22:03.194279+00:00 | INFO  | [wnba] no current daily picks: G:\basketball\docs\win\basketball\04_select\wnba\daily_picks\2026_12_14_wnba_selected.csv
+2026-12-14T15:22:03.194279+00:00 | INFO  | [wnba] WROTE G:\basketball\docs\win\basketball\04_select\daily_slate\wnba_selected.csv (0 rows)
+2026-12-14T15:22:03.203249+00:00 | INFO  | [ncaam] no current daily picks: G:\basketball\docs\win\basketball\04_select\ncaam\daily_picks\2026_12_14_ncaam_selected.csv
+2026-12-14T15:22:03.203249+00:00 | INFO  | [ncaam] WROTE G:\basketball\docs\win\basketball\04_select\daily_slate\ncaam_selected.csv (0 rows)
+2026-12-14T15:22:03.203249+00:00 | INFO  | --- SUMMARY ---
+2026-12-14T15:22:03.203249+00:00 | INFO  | Current game date: 2026_12_14
+2026-12-14T15:22:03.203249+00:00 | INFO  | Output rows: 2
+2026-12-14T15:22:03.203249+00:00 | INFO  | Errors: 0
+2026-12-14T15:22:03.203249+00:00 | INFO  | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\04_select\select_bets.txt (last write UTC: 2026-12-14T15:22:02.6831518Z; appended logs may include earlier entries)
+  2026_07_22_WNBA_total.csv                        total        WNBA         0         ok
+  2026_07_28_WNBA_total.csv                        total        WNBA         0         ok
+  2026_07_29_WNBA_total.csv                        total        WNBA         0         ok
+  2026_07_30_WNBA_total.csv                        total        WNBA         0         ok
+  2026_07_31_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_01_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_02_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_03_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_04_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_05_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_06_WNBA_total.csv                        total        WNBA         1         ok
+  2026_08_07_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_08_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_09_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_10_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_11_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_12_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_13_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_14_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_15_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_16_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_17_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_18_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_19_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_20_WNBA_total.csv                        total        WNBA         0         ok
+  2026_08_30_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_17_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_18_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_19_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_20_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_21_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_22_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_23_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_24_WNBA_total.csv                        total        WNBA         1         ok
+  2026_09_27_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_29_WNBA_total.csv                        total        WNBA         0         ok
+  2026_09_30_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_01_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_02_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_04_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_07_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_09_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_17_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_24_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_26_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_29_WNBA_total.csv                        total        WNBA         0         ok
+  2026_10_31_WNBA_total.csv                        total        WNBA         0         ok
+
+STATUS: SUCCESS
+======================================================================
+--- G:\basketball\docs\win\basketball\errors\05_final_scores\00_basketball_final_scores.txt (last write UTC: 2026-12-14T15:22:04.1556003Z; appended logs may include earlier entries)
+2026-12-14T15:21:20.830761+00:00 | INFO  | [NCAAM] 2026-12-07: fetched=20 stored=20 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_07_final_scores_NCAAM.csv
+2026-12-14T15:21:21.034487+00:00 | INFO  | [WNBA] 2026-12-07: scoreboard_events=0
+2026-12-14T15:21:21.053544+00:00 | INFO  | [WNBA] 2026-12-07: no completed games
+2026-12-14T15:21:21.287577+00:00 | INFO  | [NBA] 2026-12-08: scoreboard_events=2
+2026-12-14T15:21:21.326143+00:00 | INFO  | [NBA] 2026-12-08: fetched=2 stored=2 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_08_final_scores_NBA.csv
+2026-12-14T15:21:21.702502+00:00 | INFO  | [NCAAM] 2026-12-08: scoreboard_events=56
+2026-12-14T15:21:21.771197+00:00 | INFO  | [NCAAM] 2026-12-08: fetched=56 stored=56 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_08_final_scores_NCAAM.csv
+2026-12-14T15:21:21.971308+00:00 | INFO  | [WNBA] 2026-12-08: scoreboard_events=0
+2026-12-14T15:21:21.971308+00:00 | INFO  | [WNBA] 2026-12-08: no completed games
+2026-12-14T15:21:22.210074+00:00 | INFO  | [NBA] 2026-12-09: scoreboard_events=0
+2026-12-14T15:21:22.210074+00:00 | INFO  | [NBA] 2026-12-09: no completed games
+2026-12-14T15:21:22.603068+00:00 | INFO  | [NCAAM] 2026-12-09: scoreboard_events=54
+2026-12-14T15:21:22.684122+00:00 | INFO  | [NCAAM] 2026-12-09: fetched=54 stored=54 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_09_final_scores_NCAAM.csv
+2026-12-14T15:21:23.013349+00:00 | INFO  | [WNBA] 2026-12-09: scoreboard_events=0
+2026-12-14T15:21:23.013349+00:00 | INFO  | [WNBA] 2026-12-09: no completed games
+2026-12-14T15:21:23.271643+00:00 | INFO  | [NBA] 2026-12-10: scoreboard_events=13
+2026-12-14T15:21:23.308384+00:00 | INFO  | [NBA] 2026-12-10: fetched=13 stored=13 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_10_final_scores_NBA.csv
+2026-12-14T15:21:23.579467+00:00 | INFO  | [NCAAM] 2026-12-10: scoreboard_events=19
+2026-12-14T15:21:23.605262+00:00 | INFO  | [NCAAM] 2026-12-10: fetched=19 stored=19 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_10_final_scores_NCAAM.csv
+2026-12-14T15:21:23.783475+00:00 | INFO  | [WNBA] 2026-12-10: scoreboard_events=0
+2026-12-14T15:21:23.783475+00:00 | INFO  | [WNBA] 2026-12-10: no completed games
+2026-12-14T15:21:23.953566+00:00 | INFO  | [NBA] 2026-12-11: scoreboard_events=1
+2026-12-14T15:21:23.955606+00:00 | INFO  | [NBA] 2026-12-11: fetched=1 stored=1 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_11_final_scores_NBA.csv
+2026-12-14T15:21:24.262597+00:00 | INFO  | [NCAAM] 2026-12-11: scoreboard_events=17
+2026-12-14T15:21:24.284956+00:00 | INFO  | [NCAAM] 2026-12-11: fetched=17 stored=17 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_11_final_scores_NCAAM.csv
+2026-12-14T15:21:24.449395+00:00 | INFO  | [WNBA] 2026-12-11: scoreboard_events=0
+2026-12-14T15:21:24.449395+00:00 | INFO  | [WNBA] 2026-12-11: no completed games
+2026-12-14T15:21:24.785496+00:00 | INFO  | [NBA] 2026-12-12: scoreboard_events=8
+2026-12-14T15:21:24.791856+00:00 | INFO  | [NBA] 2026-12-12: fetched=8 stored=8 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_12_final_scores_NBA.csv
+2026-12-14T15:21:25.216021+00:00 | INFO  | [NCAAM] 2026-12-12: scoreboard_events=102
+2026-12-14T15:21:25.252908+00:00 | INFO  | [NCAAM] 2026-12-12: fetched=102 stored=102 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_12_final_scores_NCAAM.csv
+2026-12-14T15:21:25.434156+00:00 | INFO  | [WNBA] 2026-12-12: scoreboard_events=0
+2026-12-14T15:21:25.434156+00:00 | INFO  | [WNBA] 2026-12-12: no completed games
+2026-12-14T15:21:25.679000+00:00 | INFO  | [NBA] 2026-12-13: scoreboard_events=6
+2026-12-14T15:21:25.690897+00:00 | INFO  | [NBA] 2026-12-13: fetched=6 stored=6 -> G:\basketball\docs\win\basketball\05_final_scores\results\nba\2026_12_13_final_scores_NBA.csv
+2026-12-14T15:21:26.026544+00:00 | INFO  | [NCAAM] 2026-12-13: scoreboard_events=36
+2026-12-14T15:21:26.087488+00:00 | INFO  | [NCAAM] 2026-12-13: fetched=36 stored=36 -> G:\basketball\docs\win\basketball\05_final_scores\results\ncaam\2026_12_13_final_scores_NCAAM.csv
+2026-12-14T15:21:26.305945+00:00 | INFO  | [WNBA] 2026-12-13: scoreboard_events=0
+2026-12-14T15:21:26.305945+00:00 | INFO  | [WNBA] 2026-12-13: no completed games
+2026-12-14T15:21:26.522049+00:00 | INFO  | [NBA] 2026-12-14: scoreboard_events=11
+2026-12-14T15:21:26.524057+00:00 | INFO  | [NBA] 2026-12-14: no completed games
+2026-12-14T15:21:26.825605+00:00 | INFO  | [NCAAM] 2026-12-14: scoreboard_events=16
+2026-12-14T15:21:26.825941+00:00 | INFO  | [NCAAM] 2026-12-14: no completed games
+2026-12-14T15:21:27.094027+00:00 | INFO  | [WNBA] 2026-12-14: scoreboard_events=0
+2026-12-14T15:21:27.094027+00:00 | INFO  | [WNBA] 2026-12-14: no completed games
+2026-12-14T15:21:27.100966+00:00 | INFO  | completed_games_fetched=338 dates=8 leagues=3
+2026-12-14T15:21:27.100966+00:00 | INFO  | STATUS: SUCCESS
+2026-12-14T15:22:04.096525+00:00 | INFO  | NBA TEAM MAP VALIDATED | path=G:\basketball\docs\win\basketball\maps\team_map_nba.csv explicit_aliases=64 resolved_names=64
+2026-12-14T15:22:04.118100+00:00 | INFO  | NCAAM TEAM MAP VALIDATED | path=G:\basketball\docs\win\basketball\maps\team_map_ncaam.csv explicit_aliases=1331 resolved_names=1331
+2026-12-14T15:22:04.155600+00:00 | INFO  | WNBA TEAM MAP VALIDATED | path=G:\basketball\docs\win\basketball\maps\team_map_wnba.csv explicit_aliases=36 resolved_names=36
+--- G:\basketball\docs\win\basketball\errors\05_final_scores\01_basketball_results_grade.txt (last write UTC: 2026-12-14T15:22:09.6133681Z; appended logs may include earlier entries)
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_unmatched     : 2
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_nba_wins          : 44
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_ncaam_completed_ungraded : 1
+2026-12-14T15:22:09.600644+00:00 | INFO  |   locked_ncaam_graded      : 243
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_identity_blocked : 1
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_losses      : 120
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_pnl_kelly   : -0.5985
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_pnl_unit    : -18.7905
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_pushes      : 0
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_unknown     : 0
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_unmatched   : 1
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_ncaam_wins        : 123
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_wnba_completed_ungraded : 0
+2026-12-14T15:22:09.604108+00:00 | INFO  |   locked_wnba_graded       : 45
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_identity_blocked : 0
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_losses       : 25
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_pnl_kelly    : -0.0056
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_pnl_unit     : -7.6849
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_pushes       : 0
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_unknown      : 0
+2026-12-14T15:22:09.606616+00:00 | INFO  |   locked_wnba_wins         : 20
+2026-12-14T15:22:09.606616+00:00 | INFO  |   nba_graded               : 39
+2026-12-14T15:22:09.606616+00:00 | INFO  |   nba_identity_blocked     : 0
+2026-12-14T15:22:09.606616+00:00 | INFO  |   nba_locked_created       : 1
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_losses               : 5
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_pnl_kelly            : 0.4681
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_pnl_unit             : 20.9025
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_pushes               : 0
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_unknown              : 0
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_unmatched            : 2
+2026-12-14T15:22:09.608641+00:00 | INFO  |   nba_wins                 : 34
+2026-12-14T15:22:09.608641+00:00 | INFO  |   ncaam_graded             : 118
+2026-12-14T15:22:09.608641+00:00 | INFO  |   ncaam_identity_blocked   : 0
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_locked_created     : 0
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_losses             : 25
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_pnl_kelly          : 2.0138
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_pnl_unit           : 31.9406
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_pushes             : 0
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_unknown            : 0
+2026-12-14T15:22:09.610651+00:00 | INFO  |   ncaam_wins               : 93
+2026-12-14T15:22:09.610651+00:00 | INFO  |   wnba_graded              : 49
+2026-12-14T15:22:09.612658+00:00 | INFO  |   wnba_identity_blocked    : 0
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_locked_created      : 0
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_losses              : 6
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_pnl_kelly           : 3.1565
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_pnl_unit            : 26.3788
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_pushes              : 0
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_unknown             : 0
+2026-12-14T15:22:09.613368+00:00 | INFO  |   wnba_wins                : 43
+2026-12-14T15:22:09.613368+00:00 | INFO  | STATUS: COMPLETED WITH ERRORS
+--- G:\basketball\docs\win\basketball\errors\05_final_scores\01_basketball_results_grade_launcher.txt (last write UTC: 2026-12-14T15:22:09.6292814Z; appended logs may include earlier entries)
+=== 01_basketball_results_grade launcher | 2026-12-14T10:22:04 ===
+[10:22:04] [INFO] Clearing stale diagnostics
+[10:22:04] [INFO] Validating final scores
+[10:22:04] [INFO] Loading grading core
+[10:22:04] [INFO] Running grading core
+[10:22:09] [ERROR] Core reports errors (exit code 1): G:\basketball\docs\win\basketball\errors\05_final_scores\01_basketball_results_grade.txt
+[10:22:09] [INFO] STATUS: COMPLETED WITH ERRORS
+--- G:\basketball\docs\win\basketball\errors\99_validation\pipeline_health.txt (last write UTC: 2026-12-14T15:22:10.9580269Z; appended logs may include earlier entries)
+=== basketball pipeline health 2026-12-14T15:22:10.666960+00:00 ===
+game_date_new_york: 2026_12_14
+season_config: docs\win\basketball\config\season_dates.yaml
+status: failed
+NBA: in_season=True scheduled=11 dratings=11 predictions=11 sportsbook=11 merged=11 selected=2
+NCAAM: in_season=True scheduled=16 dratings=11 predictions=11 sportsbook=16 merged=11 selected=0
+WARN: NCAAM: 5 ESPN games omitted (no DRatings prediction)
+WNBA: in_season=False scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WARN: NCAAM: 5 scheduled games have no DRatings prediction; ignored
+WNBA drift report: docs\win\basketball\errors\99_validation\wnba_bias_drift.csv matched_games=325
+WNBA drift 25: games=25 margin=-4.5136 total=3.4676 warning=True
+WNBA drift 50: games=50 margin=-1.3764 total=1.1156 warning=False
+WNBA drift 100: games=100 margin=-1.7598 total=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+FATAL: stage failure: docs\win\basketball\errors\05_final_scores\01_basketball_results_grade.txt -> 2026-12-14T15:22:09.613368+00:00 | INFO  | STATUS: COMPLETED WITH ERRORS
+FATAL: NCAAM: 1 completed past-date locked bets are missing graded results: game_ids=['401925097']
+STATUS: FAILED
+--- G:\basketball\docs\win\basketball\errors\99_validation\pit_provenance.txt (last write UTC: 2026-12-14T15:22:03.0461366Z; appended logs may include earlier entries)
+=== pit_provenance capture RUN 2026-12-14T15:21:13.939990+00:00 ===
+2026-12-14T15:21:13.939990+00:00 | INFO  | ARGS | phase=capture | date=2026_12_14 | run_id=local_20261214T151840_1 | repository=G:\basketball
+2026-12-14T15:21:18.524623+00:00 | INFO  | PIT CAPTURE: active_forecasts=71 orphan_forecasts=0 active_quotes=57 orphan_quotes=9 file=G:\basketball\docs\win\basketball\pit_audit\runs\local_20261214T151840_1\capture.json
+2026-12-14T15:21:18.769804+00:00 | INFO  | PRUNED old run folder local_20261212T080051_1
+2026-12-14T15:21:18.769804+00:00 | INFO  | PRUNE kept=5 deleted=1
+2026-12-14T15:21:18.769804+00:00 | INFO  | STATUS: SUCCESS
+=== pit_provenance selection RUN 2026-12-14T15:22:03.007673+00:00 ===
+2026-12-14T15:22:03.010919+00:00 | INFO  | ARGS | phase=selection | date=2026_12_14 | run_id=local_20261214T151840_1 | repository=G:\basketball
+2026-12-14T15:22:03.033721+00:00 | INFO  | PIT SELECTION AUDIT: 2/2 provisional matches; no picks changed.
+2026-12-14T15:22:03.046136+00:00 | INFO  | PRUNE kept=5 deleted=0
+2026-12-14T15:22:03.046136+00:00 | INFO  | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\99_validation\write_wnba_bias_drift_warning.txt (last write UTC: 2026-12-14T15:22:11.1114963Z; appended logs may include earlier entries)
+=== WNBA bias drift 2026-12-14T15:22:11.111496+00:00 ===
+pipeline_health_generated_at_utc: 2026-12-14T15:22:10.666960+00:00
+definition: adjusted_projected_minus_actual
+warning_threshold_abs_points: 2.0
+matched_games: 325
+window_25: games=25 margin_mean_residual=-4.5136 total_mean_residual=3.4676 warning=True
+window_50: games=50 margin_mean_residual=-1.3764 total_mean_residual=1.1156 warning=False
+window_100: games=100 margin_mean_residual=-1.7598 total_mean_residual=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+STATUS: WARNING
+=== Older logs (not printed): 17 ===
+STALE G:\basketball\docs\win\basketball\errors\pipeline_health.txt | 2026-11-28T11:38:54.2271713Z
+STALE G:\basketball\docs\win\basketball\errors\wnba_bias_drift.txt | 2026-11-28T11:38:54.2968209Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\basketball_odds_parse_nba.txt | 2026-11-20T19:57:11.6337099Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\basketball_odds_parse_wnba.txt | 2026-11-20T19:57:11.6337099Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\name_normalization_log.txt | 2026-11-25T20:48:41.1228252Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\nba_odds_api.txt | 2026-11-20T19:57:11.6337099Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\output_checks.txt | 2026-11-20T19:57:11.6337099Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\sdv_feature_generation.txt | 2026-11-20T19:57:11.6490730Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\sdv_historical_storage.txt | 2026-11-20T19:57:11.6490730Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\sdv_ncaam_venue_context.txt | 2026-11-20T19:57:11.6490730Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\wnba_odds_api.txt | 2026-11-20T19:57:11.6490730Z
+STALE G:\basketball\docs\win\basketball\errors\05_final_scores\02_basketball_results_analyze.txt | 2026-12-14T09:03:34.7984096Z
+STALE G:\basketball\docs\win\basketball\errors\05_final_scores\03_basketball_results_reports.txt | 2026-12-14T09:03:38.2232344Z
+STALE G:\basketball\docs\win\basketball\errors\05_final_scores\04_basketball_results_dashboard.txt | 2026-12-14T09:03:40.8251017Z
+STALE G:\basketball\docs\win\basketball\errors\99_validation\frontend.txt | 2026-12-14T09:03:43.8690042Z
+STALE G:\basketball\docs\win\basketball\errors\99_validation\sdv_storage_validation.txt | 2026-11-20T19:57:11.6644784Z
+STALE G:\basketball\docs\win\basketball\errors\99_validation\staking_runtime.txt | 2026-12-01T11:58:52.4708269Z
+[2026-12-14 10:22:13] Finished. Result: FAILED

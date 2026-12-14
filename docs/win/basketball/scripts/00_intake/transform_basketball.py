@@ -535,6 +535,41 @@ def collapse_rows(
     )
 
 
+# VERIFIED_NCAAM_OFFDATE_DUPLICATES_20261214
+# Each bad row is matched against the existing authoritative prior-day final.
+_NCAAM_OFFDATE_DUPLICATES = {
+    ("2026_11_25", "stanfordcardinal", "coloradobuffaloes", 65, 70): ("2026_11_24", "401909763"),
+    ("2026_11_26", "coloradostaterams", "clemsontigers", 77, 75): ("2026_11_25", "401921714"),
+    ("2026_11_26", "hawaiirainbowwarriors", "incarnatewordcardinals", 83, 81): ("2026_11_25", "401929005"),
+    ("2026_11_26", "saintlouisbillikens", "stanfordcardinal", 66, 64): ("2026_11_25", "401921672"),
+}
+
+
+def _offdate_key(date, home, away, hs, aws):
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s).casefold())
+    return (str(date).replace("-", "_"), norm(home), norm(away), int(hs), int(aws))
+
+
+def _verified_offdate_duplicate(folder, date, home, away, hs, aws):
+    key = _offdate_key(date, home, away, hs, aws)
+    match = _NCAAM_OFFDATE_DUPLICATES.get(key)
+    if match is None:
+        return False
+    prior, game_id = match
+    path = Path(folder) / f"{prior}_final_scores_NCAAM.csv"
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        rows = [r for r in csv.DictReader(handle) if r.get("game_id", "").strip() == game_id]
+    if len(rows) != 1:
+        raise RuntimeError(f"Cannot verify authoritative duplicate counterpart: {path}, {game_id}")
+    r = rows[0]
+    actual = _offdate_key(r["game_date"], r["home_team"], r["away_team"], r["home_score"], r["away_score"])
+    expected = (prior, *key[1:])
+    reversed_expected = (prior, key[2], key[1], key[4], key[3])
+    if actual not in (expected, reversed_expected):
+        raise RuntimeError(f"Authoritative counterpart differs: {path}, {game_id}")
+    return True
+
+
 def make_process_final_scores(core):
     def process_final_scores(
         df,
@@ -608,6 +643,13 @@ def make_process_final_scores(core):
                     home_score
                     - away_score
                 )
+
+                if league_label.upper() == "NCAAM" and _verified_offdate_duplicate(
+                    cfg["final_scores_dir"], date_val, row["team2"], row["team1"],
+                    home_score, away_score,
+                ):
+                    core.log(league_key, f"SKIP VERIFIED OFF-DATE DUPLICATE | {context}")
+                    continue
 
                 incoming.append({
                     "sport": "Basketball",
