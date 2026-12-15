@@ -52,7 +52,6 @@ URLS = {
     ),
 }
 
-UTC = pytz.utc
 ET = pytz.timezone("America/New_York")
 
 BASE = Path("docs/win/basketball")
@@ -144,17 +143,15 @@ def normalize_cell(value) -> str:
     )
 
 
-def convert_utc_to_et(date_time_str: str) -> str:
+def parse_displayed_et(date_time_str: str) -> str:
+    """The browser is explicitly configured for Eastern Time."""
     try:
         dt = datetime.strptime(
             date_time_str.strip(),
             "%m/%d/%Y %I:%M %p",
         )
 
-        dt_utc = UTC.localize(dt)
-        dt_et = dt_utc.astimezone(ET)
-
-        return dt_et.strftime(
+        return dt.strftime(
             "%m/%d/%Y %I:%M %p"
         )
 
@@ -171,6 +168,19 @@ def convert_utc_to_et(date_time_str: str) -> str:
             "original text kept"
         )
         return date_time_str
+
+
+def is_future_displayed_time(value: str, as_of: datetime) -> bool:
+    """Reject stale or invalid displayed tipoffs, independently of section."""
+    try:
+        tipoff = ET.localize(
+            datetime.strptime(value.strip(), "%m/%d/%Y %I:%M %p"),
+            is_dst=None,
+        )
+        return tipoff > as_of
+    except (AttributeError, TypeError, ValueError, OverflowError,
+            pytz.AmbiguousTimeError, pytz.NonExistentTimeError):
+        return False
 
 
 def split_pair(value):
@@ -314,7 +324,7 @@ def parse_nba_ncaa(row, sport):
         return None
 
     try:
-        date_time = convert_utc_to_et(
+        date_time = parse_displayed_et(
             normalize_cell(row[0]).replace(
                 "\n", " "
             )
@@ -471,7 +481,7 @@ def parse_wnba(row):
         return None
 
     try:
-        date_time = convert_utc_to_et(
+        date_time = parse_displayed_et(
             normalize_cell(row[0]).replace(
                 "\n", " "
             )
@@ -691,13 +701,31 @@ def wait_for_dratings_table(page, url, sport):
             # Keep the existing NBA/NCAA safeguard: completed
             # game tables are not pregame prediction tables.
             if sport in ("nba", "ncaa"):
-                stage = "pregame_prediction_row"
+                stage = "fresh_pregame_prediction_row"
                 page.wait_for_function(
                     r"""() => Array.from(
                         document.querySelectorAll('table tbody tr')
                     ).some(row => {
                         const cells = Array.from(row.querySelectorAll('td'));
-                        return cells.length >= 10
+                        const text = (cells[0]?.innerText || '').trim()
+                            .replace(/\s+/g, ' ');
+                        const match = text.match(
+                            /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*(AM|PM)$/i
+                        );
+                        if (!match) return false;
+                        const [, month, day, year, hour, minute, meridiem] = match;
+                        const h = Number(hour);
+                        const m = Number(minute);
+                        if (h < 1 || h > 12 || m > 59) return false;
+                        const tipoff = new Date(
+                            Number(year), Number(month) - 1, Number(day),
+                            h % 12 + (meridiem.toUpperCase() === 'PM' ? 12 : 0), m
+                        );
+                        if (tipoff.getFullYear() !== Number(year)
+                            || tipoff.getMonth() !== Number(month) - 1
+                            || tipoff.getDate() !== Number(day)) return false;
+                        return tipoff.getTime() > Date.now()
+                            && cells.length >= 10
                             && /\d+(?:\.\d+)?%/.test(cells[2]?.innerText || '')
                             && /\d+\.\d+/.test(cells[5]?.innerText || '');
                     })""",
@@ -1153,6 +1181,7 @@ def merge_scraped_games(
     existing: list[dict],
     scraped: list[dict],
     sport: str,
+    as_of: datetime | None = None,
 ) -> tuple[list[dict], dict]:
     """
     Apply section-specific preservation rules.
@@ -1162,6 +1191,9 @@ def merge_scraped_games(
     cannot change any saved record.
     """
     validate_game_collection(existing)
+    as_of = datetime.now(ET) if as_of is None else as_of
+    if as_of.tzinfo is None or as_of.utcoffset() is None:
+        raise ValueError("Scrape cutoff must be timezone-aware")
 
     by_key = {
         game_identity(game): game.copy()
@@ -1176,6 +1208,7 @@ def merge_scraped_games(
         "protected_completed": 0,
         "protected_unknown": 0,
         "skipped_invalid": 0,
+        "skipped_stale": 0,
     }
 
     seen_current = set()
@@ -1219,6 +1252,15 @@ def merge_scraped_games(
                 "INVALID UPCOMING PREDICTION | "
                 f"sport={sport} | "
                 f"row={json.dumps(row)}"
+            )
+            continue
+
+        if not is_future_displayed_time(parsed["date_time"], as_of):
+            counters["skipped_stale"] += 1
+            log(
+                "STALE OR INVALID PREGAME TIME | "
+                f"sport={sport} | tipoff={parsed['date_time']} | "
+                f"cutoff={as_of.isoformat()} | teams={parsed['team1']} / {parsed['team2']}"
             )
             continue
 
@@ -1287,7 +1329,7 @@ def main():
 
             # Use the actual installed Chromium identity rather than
             # a stale Chrome 122 user-agent on the Linux runner.
-            page = browser.new_page()
+            page = browser.new_page(timezone_id="America/New_York")
 
             try:
                 for sport, url in URLS.items():
@@ -1340,8 +1382,17 @@ def main():
                                 existing,
                                 scraped,
                                 sport,
+                                as_of=datetime.now(ET),
                             )
                         )
+
+                        if counts["skipped_stale"] and not (
+                            counts["new"] + counts["updated"] + counts["unchanged"]
+                        ):
+                            raise RuntimeError(
+                                f"{sport.upper()} returned only stale or invalid "
+                                "pregame times; saved snapshot preserved"
+                            )
 
                         if not games:
                             raise RuntimeError(
@@ -1391,7 +1442,8 @@ def main():
                             f"protected_unknown="
                             f"{counts['protected_unknown']} | "
                             f"invalid="
-                            f"{counts['skipped_invalid']}"
+                            f"{counts['skipped_invalid']} | "
+                            f"stale={counts['skipped_stale']}"
                         )
 
                     except Exception as exc:
