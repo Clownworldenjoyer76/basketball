@@ -44,11 +44,16 @@ def clean(v):
     return '' if v is None else str(v).strip()
 
 
+def team_key(value):
+    """Compare team names consistently across apostrophe variants."""
+    return clean(value).casefold().translate(str.maketrans('', '', "'\u2018\u2019\u02bc"))
+
+
 def key(row):
     return (clean(row.get('game_date')).replace('-', '_'),
             clean(row.get('game_id')),
-            clean(row.get('home_team')).casefold(),
-            clean(row.get('away_team')).casefold())
+            team_key(row.get('home_team')),
+            team_key(row.get('away_team')))
 
 
 def has_market_information(row):
