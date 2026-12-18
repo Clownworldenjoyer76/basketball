@@ -1,366 +1,370 @@
-=== clean_basketball_inputs RUN 2026-12-17T15:01:51.768232 ===
+=== clean_basketball_inputs RUN 2026-12-18T06:54:47.068401 ===
 === LEAGUE LOG: NBA ===
-2026-12-17T15:01:51.769328 | INFO | Starting league cleanup
-2026-12-17T15:01:51.769347 | INFO | Odds cleanup active: blanks only the affected market; does not drop entire games
-2026-12-17T15:01:51.769365 | INFO | Missing market odds are treated as unavailable market, not bad game
-2026-12-17T15:01:51.769382 | INFO | Hold-based odds filtering removed
-2026-12-17T15:01:51.769399 | INFO | Spread outlier fix active: compare model home-away margin to -book_home_spread
-2026-12-17T15:01:51.769417 | INFO | Outlier cleanup active: blanks only affected sportsbook market fields; prediction rows are retained
-2026-12-17T15:01:51.798943 | BIAS CONFIG | margin_method=rolling margin_value=-5.009 total_method=rolling total_value=10.229
-2026-12-17T15:01:51.811354 | LOADED | folder=docs/win/basketball/00_intake/predictions_ensemble/nba files=56
-2026-12-17T15:01:51.869563 | LOADED | folder=docs/win/basketball/00_intake/sportsbook/nba files=55
-2026-12-17T15:01:51.908823 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909861 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.908854 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909861 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.908880 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909861 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.908904 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909862 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.908946 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909862 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.908971 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909862 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.908994 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909863 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909016 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909863 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909038 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909863 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909061 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909864 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909082 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909864 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909104 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909864 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909132 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909865 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909155 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909865 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909177 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909865 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909200 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909866 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909224 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909866 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909259 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909866 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909282 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909867 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909302 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909867 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909322 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | 401909867 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909341 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_25_NBA_odds.csv | bad_market_odds_blank_events=21
-2026-12-17T15:01:51.909443 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | 401909893 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909468 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | 401909893 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909489 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | 401909893 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909511 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | 401909894 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909532 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | 401909894 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909553 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | 401909894 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909581 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | 401909895 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909602 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | 401909895 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909622 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | 401909895 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909640 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_29_NBA_odds.csv | bad_market_odds_blank_events=9
-2026-12-17T15:01:51.909668 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909277 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909691 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909277 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909712 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909277 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909734 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909278 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909754 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909278 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909775 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909278 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909796 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909279 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909816 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909279 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909843 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909279 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909865 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909280 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909886 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909280 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909906 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909280 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909945 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909281 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909969 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909281 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.909989 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909281 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910010 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909282 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910030 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909282 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910050 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909282 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910071 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909283 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910092 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909283 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910112 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909283 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910133 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909284 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910153 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909284 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910173 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909284 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910194 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909285 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910215 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909285 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910236 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909285 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910256 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909286 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910279 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909286 | reason=BOTH_BLANK a='' b='' blanked_cols=['total']
-2026-12-17T15:01:51.910300 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | 401909286 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910326 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_30_NBA_odds.csv | bad_market_odds_blank_events=30
-2026-12-17T15:01:51.910355 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909896 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910380 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909896 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910402 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909896 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910424 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909897 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910444 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909897 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910465 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909897 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910486 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909898 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910507 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909898 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910528 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909898 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910550 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909899 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910571 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909899 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910592 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909899 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910613 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909900 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910634 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909900 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910654 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909900 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910676 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909901 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910696 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909901 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910717 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909901 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910738 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909902 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910758 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909902 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910780 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | 401909902 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910798 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_10_31_NBA_odds.csv | bad_market_odds_blank_events=21
-2026-12-17T15:01:51.910831 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909903 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910854 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909903 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910875 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909903 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910896 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909904 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910933 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909904 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910958 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909904 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.910981 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909905 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.911001 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909905 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.911022 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909905 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.911044 | BLANK_BAD_ML_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909906 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.911064 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909906 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.911085 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | 401909906 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
-2026-12-17T15:01:51.911103 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_01_NBA_odds.csv | bad_market_odds_blank_events=12
-2026-12-17T15:01:51.911322 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_11_NBA_odds.csv | 401909970 | reason=MISSING_PAIRED_ODDS a='1.94' b='' blanked_cols=['home_spread', 'away_spread', 'home_dk_spread_american', 'home_dk_spread_decimal']
-2026-12-17T15:01:51.911359 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_11_NBA_odds.csv | bad_market_odds_blank_events=1
-2026-12-17T15:01:51.911396 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_12_NBA_odds.csv | 401909978 | reason=MISSING_PAIRED_ODDS a='1.9' b='' blanked_cols=['total', 'dk_total_over_american', 'dk_total_over_decimal']
-2026-12-17T15:01:51.911422 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_12_NBA_odds.csv | bad_market_odds_blank_events=1
-2026-12-17T15:01:51.911472 | BLANK_BAD_TOTAL_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_13_NBA_odds.csv | 401909304 | reason=MISSING_PAIRED_ODDS a='1.89' b='' blanked_cols=['total', 'dk_total_over_american', 'dk_total_over_decimal']
-2026-12-17T15:01:51.911495 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_13_NBA_odds.csv | bad_market_odds_blank_events=1
-2026-12-17T15:01:51.911529 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_14_NBA_odds.csv | 401909981 | reason=MISSING_PAIRED_ODDS a='' b='1.95' blanked_cols=['home_spread', 'away_spread', 'away_dk_spread_american', 'away_dk_spread_decimal']
-2026-12-17T15:01:51.911560 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_14_NBA_odds.csv | bad_market_odds_blank_events=1
-2026-12-17T15:01:51.911604 | BLANK_BAD_SPREAD_MALFORMED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_15_NBA_odds.csv | 401909988 | reason=MISSING_PAIRED_ODDS a='' b='1.88' blanked_cols=['home_spread', 'away_spread', 'away_dk_spread_american', 'away_dk_spread_decimal']
-2026-12-17T15:01:51.911639 | MARKET_BLANKED | docs/win/basketball/00_intake/sportsbook/nba/2026_11_15_NBA_odds.csv | bad_market_odds_blank_events=1
-2026-12-17T15:01:51.975188 | OUTLIER SUMMARY | spread_outliers=0 total_outliers=0
-2026-12-17T15:01:51.976008 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_20_NBA_predictions.csv
-2026-12-17T15:01:51.976355 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_21_NBA_predictions.csv
-2026-12-17T15:01:51.976575 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_22_NBA_predictions.csv
-2026-12-17T15:01:51.976886 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_23_NBA_predictions.csv
-2026-12-17T15:01:51.977175 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_24_NBA_predictions.csv
-2026-12-17T15:01:51.977251 | WARN | Historical raw prediction has no existing cleaned copy; not applying current bias retroactively: docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_25_NBA_predictions.csv
-2026-12-17T15:01:51.977528 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_26_NBA_predictions.csv
-2026-12-17T15:01:51.977749 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_27_NBA_predictions.csv
-2026-12-17T15:01:51.978069 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_28_NBA_predictions.csv
-2026-12-17T15:01:51.978280 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_29_NBA_predictions.csv
-2026-12-17T15:01:51.978553 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_30_NBA_predictions.csv
-2026-12-17T15:01:51.978804 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_31_NBA_predictions.csv
-2026-12-17T15:01:51.978865 | WARN | Historical raw prediction has no existing cleaned copy; not applying current bias retroactively: docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_01_NBA_predictions.csv
-2026-12-17T15:01:51.979228 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_02_NBA_predictions.csv
-2026-12-17T15:01:51.979589 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_04_NBA_predictions.csv
-2026-12-17T15:01:51.979787 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_05_NBA_predictions.csv
-2026-12-17T15:01:51.980110 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_06_NBA_predictions.csv
-2026-12-17T15:01:51.980374 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_07_NBA_predictions.csv
-2026-12-17T15:01:51.980622 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_08_NBA_predictions.csv
-2026-12-17T15:01:51.980886 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_09_NBA_predictions.csv
-2026-12-17T15:01:51.981150 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_10_NBA_predictions.csv
-2026-12-17T15:01:51.981453 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_11_NBA_predictions.csv
-2026-12-17T15:01:51.981679 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_12_NBA_predictions.csv
-2026-12-17T15:01:51.981970 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_13_NBA_predictions.csv
-2026-12-17T15:01:51.982196 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_14_NBA_predictions.csv
-2026-12-17T15:01:51.982478 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_15_NBA_predictions.csv
-2026-12-17T15:01:51.982732 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_16_NBA_predictions.csv
-2026-12-17T15:01:51.983028 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_17_NBA_predictions.csv
-2026-12-17T15:01:51.983331 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_18_NBA_predictions.csv
-2026-12-17T15:01:51.983548 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_19_NBA_predictions.csv
-2026-12-17T15:01:51.983822 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_20_NBA_predictions.csv
-2026-12-17T15:01:51.984080 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_21_NBA_predictions.csv
-2026-12-17T15:01:51.984329 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_22_NBA_predictions.csv
-2026-12-17T15:01:51.984644 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_23_NBA_predictions.csv
-2026-12-17T15:01:51.984851 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_24_NBA_predictions.csv
-2026-12-17T15:01:51.985143 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_25_NBA_predictions.csv
-2026-12-17T15:01:51.985437 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_27_NBA_predictions.csv
-2026-12-17T15:01:51.985660 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_28_NBA_predictions.csv
-2026-12-17T15:01:51.985970 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_29_NBA_predictions.csv
-2026-12-17T15:01:51.986231 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_30_NBA_predictions.csv
-2026-12-17T15:01:51.986488 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_01_NBA_predictions.csv
-2026-12-17T15:01:51.986786 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_02_NBA_predictions.csv
-2026-12-17T15:01:51.987006 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_03_NBA_predictions.csv
-2026-12-17T15:01:51.987199 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_04_NBA_predictions.csv
-2026-12-17T15:01:51.987396 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_05_NBA_predictions.csv
-2026-12-17T15:01:51.987645 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_06_NBA_predictions.csv
-2026-12-17T15:01:51.987873 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_07_NBA_predictions.csv
-2026-12-17T15:01:51.988089 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_08_NBA_predictions.csv
-2026-12-17T15:01:51.988401 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_10_NBA_predictions.csv
-2026-12-17T15:01:51.988581 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_11_NBA_predictions.csv
-2026-12-17T15:01:51.988646 | WARN | Historical raw prediction has no existing cleaned copy; not applying current bias retroactively: docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_12_NBA_predictions.csv
-2026-12-17T15:01:51.988877 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_13_NBA_predictions.csv
-2026-12-17T15:01:51.989191 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_14_NBA_predictions.csv
-2026-12-17T15:01:51.989387 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_15_NBA_predictions.csv
-2026-12-17T15:01:51.989725 | PRESERVED HISTORICAL CLEANED PREDICTION | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_16_NBA_predictions.csv
-2026-12-17T15:01:52.039908 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_20_NBA_predictions.csv
-2026-12-17T15:01:52.039953 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_21_NBA_predictions.csv
-2026-12-17T15:01:52.039978 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_22_NBA_predictions.csv
-2026-12-17T15:01:52.040000 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_23_NBA_predictions.csv
-2026-12-17T15:01:52.040023 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_24_NBA_predictions.csv
-2026-12-17T15:01:52.040045 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_26_NBA_predictions.csv
-2026-12-17T15:01:52.040067 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_27_NBA_predictions.csv
-2026-12-17T15:01:52.040093 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_28_NBA_predictions.csv
-2026-12-17T15:01:52.040115 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_29_NBA_predictions.csv
-2026-12-17T15:01:52.040136 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_30_NBA_predictions.csv
-2026-12-17T15:01:52.040157 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_10_31_NBA_predictions.csv
-2026-12-17T15:01:52.040178 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_02_NBA_predictions.csv
-2026-12-17T15:01:52.040199 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_04_NBA_predictions.csv
-2026-12-17T15:01:52.040222 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_05_NBA_predictions.csv
-2026-12-17T15:01:52.040242 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_06_NBA_predictions.csv
-2026-12-17T15:01:52.040270 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_07_NBA_predictions.csv
-2026-12-17T15:01:52.040292 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_08_NBA_predictions.csv
-2026-12-17T15:01:52.040312 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_09_NBA_predictions.csv
-2026-12-17T15:01:52.040331 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_10_NBA_predictions.csv
-2026-12-17T15:01:52.040351 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_11_NBA_predictions.csv
-2026-12-17T15:01:52.040370 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_12_NBA_predictions.csv
-2026-12-17T15:01:52.040391 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_13_NBA_predictions.csv
-2026-12-17T15:01:52.040410 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_14_NBA_predictions.csv
-2026-12-17T15:01:52.040430 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_15_NBA_predictions.csv
-2026-12-17T15:01:52.040450 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_16_NBA_predictions.csv
-2026-12-17T15:01:52.040470 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_17_NBA_predictions.csv
-2026-12-17T15:01:52.040490 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_18_NBA_predictions.csv
-2026-12-17T15:01:52.040510 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_19_NBA_predictions.csv
-2026-12-17T15:01:52.040530 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_20_NBA_predictions.csv
-2026-12-17T15:01:52.040550 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_21_NBA_predictions.csv
-2026-12-17T15:01:52.040569 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_22_NBA_predictions.csv
-2026-12-17T15:01:52.040589 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_23_NBA_predictions.csv
-2026-12-17T15:01:52.040609 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_24_NBA_predictions.csv
-2026-12-17T15:01:52.040628 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_25_NBA_predictions.csv
-2026-12-17T15:01:52.040648 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_27_NBA_predictions.csv
-2026-12-17T15:01:52.040668 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_28_NBA_predictions.csv
-2026-12-17T15:01:52.040687 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_29_NBA_predictions.csv
-2026-12-17T15:01:52.040707 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_11_30_NBA_predictions.csv
-2026-12-17T15:01:52.040726 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_01_NBA_predictions.csv
-2026-12-17T15:01:52.040746 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_02_NBA_predictions.csv
-2026-12-17T15:01:52.040772 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_03_NBA_predictions.csv
-2026-12-17T15:01:52.040793 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_04_NBA_predictions.csv
-2026-12-17T15:01:52.040813 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_05_NBA_predictions.csv
-2026-12-17T15:01:52.040833 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_06_NBA_predictions.csv
-2026-12-17T15:01:52.040852 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_07_NBA_predictions.csv
-2026-12-17T15:01:52.040872 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_08_NBA_predictions.csv
-2026-12-17T15:01:52.040891 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_10_NBA_predictions.csv
-2026-12-17T15:01:52.040911 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_11_NBA_predictions.csv
-2026-12-17T15:01:52.040949 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_13_NBA_predictions.csv
-2026-12-17T15:01:52.040970 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_14_NBA_predictions.csv
-2026-12-17T15:01:52.040990 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_15_NBA_predictions.csv
-2026-12-17T15:01:52.041010 | BIAS SKIPPED | preserved historical cleaned file | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_16_NBA_predictions.csv
-2026-12-17T15:01:52.041080 | BIASED | docs/win/basketball/00_intake/predictions_ensemble/nba/2026_12_17_NBA_predictions.csv | league=NBA margin_method=rolling margin_bias=-5.009 total_method=rolling total_bias=10.229 adjusted=3 skipped_already_flagged=0
-2026-12-17T15:01:52.045182 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_20_NBA_predictions.csv | rows=3
-2026-12-17T15:01:52.045863 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_21_NBA_predictions.csv | rows=11
-2026-12-17T15:01:52.046415 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_22_NBA_predictions.csv | rows=2
-2026-12-17T15:01:52.047271 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_23_NBA_predictions.csv | rows=12
-2026-12-17T15:01:52.047949 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_24_NBA_predictions.csv | rows=8
-2026-12-17T15:01:52.048518 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_26_NBA_predictions.csv | rows=9
-2026-12-17T15:01:52.049078 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_27_NBA_predictions.csv | rows=4
-2026-12-17T15:01:52.049664 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_28_NBA_predictions.csv | rows=12
-2026-12-17T15:01:52.050245 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_29_NBA_predictions.csv | rows=3
-2026-12-17T15:01:52.050804 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_30_NBA_predictions.csv | rows=10
-2026-12-17T15:01:52.051354 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_10_31_NBA_predictions.csv | rows=7
-2026-12-17T15:01:52.051979 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_02_NBA_predictions.csv | rows=15
-2026-12-17T15:01:52.052557 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_04_NBA_predictions.csv | rows=14
-2026-12-17T15:01:52.053021 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_05_NBA_predictions.csv | rows=2
-2026-12-17T15:01:52.053554 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_06_NBA_predictions.csv | rows=9
-2026-12-17T15:01:52.054072 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_07_NBA_predictions.csv | rows=7
-2026-12-17T15:01:52.054582 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_08_NBA_predictions.csv | rows=7
-2026-12-17T15:01:52.055112 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_09_NBA_predictions.csv | rows=8
-2026-12-17T15:01:52.055591 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_10_NBA_predictions.csv | rows=6
-2026-12-17T15:01:52.056179 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_11_NBA_predictions.csv | rows=10
-2026-12-17T15:01:52.056669 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_12_NBA_predictions.csv | rows=4
-2026-12-17T15:01:52.057249 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_13_NBA_predictions.csv | rows=9
-2026-12-17T15:01:52.057714 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_14_NBA_predictions.csv | rows=5
-2026-12-17T15:01:52.058279 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_15_NBA_predictions.csv | rows=9
-2026-12-17T15:01:52.058807 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_16_NBA_predictions.csv | rows=8
-2026-12-17T15:01:52.059351 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_17_NBA_predictions.csv | rows=5
-2026-12-17T15:01:52.059907 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_18_NBA_predictions.csv | rows=12
-2026-12-17T15:01:52.060409 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_19_NBA_predictions.csv | rows=4
-2026-12-17T15:01:52.060952 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_20_NBA_predictions.csv | rows=9
-2026-12-17T15:01:52.061437 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_21_NBA_predictions.csv | rows=6
-2026-12-17T15:01:52.061971 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_22_NBA_predictions.csv | rows=7
-2026-12-17T15:01:52.062508 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_23_NBA_predictions.csv | rows=10
-2026-12-17T15:01:52.062981 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_24_NBA_predictions.csv | rows=3
-2026-12-17T15:01:52.063505 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_25_NBA_predictions.csv | rows=9
-2026-12-17T15:01:52.064083 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_27_NBA_predictions.csv | rows=11
-2026-12-17T15:01:52.064544 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_28_NBA_predictions.csv | rows=5
-2026-12-17T15:01:52.065105 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_29_NBA_predictions.csv | rows=10
-2026-12-17T15:01:52.065757 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_11_30_NBA_predictions.csv | rows=7
-2026-12-17T15:01:52.066405 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_01_NBA_predictions.csv | rows=8
-2026-12-17T15:01:52.067104 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_02_NBA_predictions.csv | rows=11
-2026-12-17T15:01:52.067574 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_03_NBA_predictions.csv | rows=3
-2026-12-17T15:01:52.068026 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_04_NBA_predictions.csv | rows=2
-2026-12-17T15:01:52.068476 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_05_NBA_predictions.csv | rows=2
-2026-12-17T15:01:52.068986 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_06_NBA_predictions.csv | rows=7
-2026-12-17T15:01:52.069492 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_07_NBA_predictions.csv | rows=4
-2026-12-17T15:01:52.070034 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_08_NBA_predictions.csv | rows=2
-2026-12-17T15:01:52.070632 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_10_NBA_predictions.csv | rows=13
-2026-12-17T15:01:52.071097 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_11_NBA_predictions.csv | rows=1
-2026-12-17T15:01:52.071585 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_13_NBA_predictions.csv | rows=6
-2026-12-17T15:01:52.072178 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_14_NBA_predictions.csv | rows=11
-2026-12-17T15:01:52.072624 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_15_NBA_predictions.csv | rows=2
-2026-12-17T15:01:52.073229 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_16_NBA_predictions.csv | rows=13
-2026-12-17T15:01:52.073688 | WROTE | PREDICTIONS | docs/win/basketball/00_intake/predictions/predictions_cleaned/nba/2026_12_17_NBA_predictions.csv | rows=3
-2026-12-17T15:01:52.167891 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_20_NBA_odds.csv | rows=3
-2026-12-17T15:01:52.168384 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_21_NBA_odds.csv | rows=11
-2026-12-17T15:01:52.168803 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_22_NBA_odds.csv | rows=2
-2026-12-17T15:01:52.169295 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_23_NBA_odds.csv | rows=12
-2026-12-17T15:01:52.169750 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_24_NBA_odds.csv | rows=8
-2026-12-17T15:01:52.170198 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_25_NBA_odds.csv | rows=7
-2026-12-17T15:01:52.170644 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_26_NBA_odds.csv | rows=9
-2026-12-17T15:01:52.171087 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_27_NBA_odds.csv | rows=4
-2026-12-17T15:01:52.171556 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_28_NBA_odds.csv | rows=12
-2026-12-17T15:01:52.171998 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_29_NBA_odds.csv | rows=3
-2026-12-17T15:01:52.172447 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_30_NBA_odds.csv | rows=10
-2026-12-17T15:01:52.172881 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_10_31_NBA_odds.csv | rows=7
-2026-12-17T15:01:52.173317 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_01_NBA_odds.csv | rows=4
-2026-12-17T15:01:52.173813 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_02_NBA_odds.csv | rows=15
-2026-12-17T15:01:52.174394 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_04_NBA_odds.csv | rows=14
-2026-12-17T15:01:52.174819 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_05_NBA_odds.csv | rows=2
-2026-12-17T15:01:52.175335 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_06_NBA_odds.csv | rows=9
-2026-12-17T15:01:52.175773 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_07_NBA_odds.csv | rows=7
-2026-12-17T15:01:52.176258 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_08_NBA_odds.csv | rows=7
-2026-12-17T15:01:52.176719 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_09_NBA_odds.csv | rows=8
-2026-12-17T15:01:52.177179 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_10_NBA_odds.csv | rows=6
-2026-12-17T15:01:52.177646 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_11_NBA_odds.csv | rows=10
-2026-12-17T15:01:52.178086 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_12_NBA_odds.csv | rows=4
-2026-12-17T15:01:52.178548 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_13_NBA_odds.csv | rows=9
-2026-12-17T15:01:52.178992 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_14_NBA_odds.csv | rows=5
-2026-12-17T15:01:52.179449 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_15_NBA_odds.csv | rows=9
-2026-12-17T15:01:52.179902 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_16_NBA_odds.csv | rows=8
-2026-12-17T15:01:52.180369 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_17_NBA_odds.csv | rows=5
-2026-12-17T15:01:52.180848 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_18_NBA_odds.csv | rows=12
-2026-12-17T15:01:52.181312 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_19_NBA_odds.csv | rows=4
-2026-12-17T15:01:52.181759 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_20_NBA_odds.csv | rows=9
-2026-12-17T15:01:52.182216 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_21_NBA_odds.csv | rows=6
-2026-12-17T15:01:52.182652 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_22_NBA_odds.csv | rows=7
-2026-12-17T15:01:52.183131 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_23_NBA_odds.csv | rows=10
-2026-12-17T15:01:52.183549 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_24_NBA_odds.csv | rows=3
-2026-12-17T15:01:52.184017 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_25_NBA_odds.csv | rows=9
-2026-12-17T15:01:52.184487 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_27_NBA_odds.csv | rows=11
-2026-12-17T15:01:52.184959 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_28_NBA_odds.csv | rows=5
-2026-12-17T15:01:52.185424 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_29_NBA_odds.csv | rows=10
-2026-12-17T15:01:52.185882 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_11_30_NBA_odds.csv | rows=7
-2026-12-17T15:01:52.186360 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_01_NBA_odds.csv | rows=8
-2026-12-17T15:01:52.186823 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_02_NBA_odds.csv | rows=11
-2026-12-17T15:01:52.187281 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_03_NBA_odds.csv | rows=3
-2026-12-17T15:01:52.187697 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_04_NBA_odds.csv | rows=2
-2026-12-17T15:01:52.188134 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_05_NBA_odds.csv | rows=2
-2026-12-17T15:01:52.188571 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_06_NBA_odds.csv | rows=7
-2026-12-17T15:01:52.189004 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_07_NBA_odds.csv | rows=4
-2026-12-17T15:01:52.189416 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_08_NBA_odds.csv | rows=2
-2026-12-17T15:01:52.189885 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_10_NBA_odds.csv | rows=13
-2026-12-17T15:01:52.190355 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_12_NBA_odds.csv | rows=8
-2026-12-17T15:01:52.190786 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_13_NBA_odds.csv | rows=6
-2026-12-17T15:01:52.191284 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_14_NBA_odds.csv | rows=11
-2026-12-17T15:01:52.191856 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_15_NBA_odds.csv | rows=2
-2026-12-17T15:01:52.192390 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_16_NBA_odds.csv | rows=13
-2026-12-17T15:01:52.192713 | WROTE | SPORTSBOOK | docs/win/basketball/00_intake/sportsbook/sportsbook_cleaned/nba/2026_12_17_NBA_odds.csv | rows=3
-2026-12-17T15:01:52.282334 | 
-2026-12-17T15:01:52.282355 | ============================================================
-2026-12-17T15:01:52.282373 | SUMMARY
-2026-12-17T15:01:52.282390 | ============================================================
-2026-12-17T15:01:52.282409 | prediction_files_loaded              : 53
-2026-12-17T15:01:52.282427 | sportsbook_files_loaded              : 55
-2026-12-17T15:01:52.282444 | bad_ml_market_rows_blanked           : 31
-2026-12-17T15:01:52.282460 | bad_total_market_rows_blanked        : 33
-2026-12-17T15:01:52.282477 | bad_spread_market_rows_blanked       : 34
-2026-12-17T15:01:52.282493 | bad_odds_market_rows_blanked_total   : 98
-2026-12-17T15:01:52.282510 | bad_total_line_rows_blanked          : 0
-2026-12-17T15:01:52.282526 | bad_spread_line_rows_blanked         : 0
-2026-12-17T15:01:52.282542 | bad_line_rows_blanked_total          : 0
-2026-12-17T15:01:52.282559 | spread_outlier_events_found          : 0
-2026-12-17T15:01:52.282575 | total_outlier_events_found           : 0
-2026-12-17T15:01:52.282592 | sportsbook_outlier_market_rows_blanked: 0
-2026-12-17T15:01:52.282609 | historical_cleaned_files_preserved   : 52
-2026-12-17T15:01:52.282625 | historical_raw_missing_cleaned_skipped: 3
-2026-12-17T15:01:52.282641 | prediction_duplicate_keys_kept_last  : 0
-2026-12-17T15:01:52.282659 | prediction_rows_removed              : 0
-2026-12-17T15:01:52.282676 | sportsbook_rows_removed              : 0
-2026-12-17T15:01:52.282693 | bias_files_with_adjusted_rows        : 1
-2026-12-17T15:01:52.282710 | bias_rows_adjusted                   : 3
-2026-12-17T15:01:52.282726 | bias_rows_skipped_already_flagged    : 0
-2026-12-17T15:01:52.282751 | prediction_files_written             : 53
-2026-12-17T15:01:52.282769 | prediction_rows_written              : 380
-2026-12-17T15:01:52.282787 | sportsbook_files_written             : 55
-2026-12-17T15:01:52.282804 | sportsbook_rows_written              : 398
-2026-12-17T15:01:52.282820 | STATUS: SUCCESS
-2026-12-17T15:01:52.282836 | ============================================================
+2026-12-18T06:54:47.091534 | INFO | Starting league cleanup
+2026-12-18T06:54:47.091534 | INFO | Odds cleanup active: blanks only the affected market; does not drop entire games
+2026-12-18T06:54:47.091534 | INFO | Missing market odds are treated as unavailable market, not bad game
+2026-12-18T06:54:47.091534 | INFO | Hold-based odds filtering removed
+2026-12-18T06:54:47.091534 | INFO | Spread outlier fix active: compare model home-away margin to -book_home_spread
+2026-12-18T06:54:47.091534 | INFO | Outlier cleanup active: blanks only affected sportsbook market fields; prediction rows are retained
+2026-12-18T06:54:47.126627 | BIAS CONFIG | margin_method=rolling margin_value=-4.696 total_method=rolling total_value=9.614
+2026-12-18T06:54:47.154354 | LOADED | folder=docs\win\basketball\00_intake\predictions_ensemble\nba files=57
+2026-12-18T06:54:47.821830 | LOADED | folder=docs\win\basketball\00_intake\sportsbook\nba files=56
+2026-12-18T06:54:49.110669 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909861 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.110669 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909861 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.110669 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909861 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.110669 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909862 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.110669 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909862 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.110669 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909862 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.110669 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909863 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.110669 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909863 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.110669 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909863 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.110669 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909864 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909864 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909864 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909865 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909865 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909865 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909866 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909866 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909866 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909867 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909867 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | 401909867 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_25_NBA_odds.csv | bad_market_odds_blank_events=21
+2026-12-18T06:54:49.126742 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | 401909893 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | 401909893 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | 401909893 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | 401909894 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | 401909894 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | 401909894 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | 401909895 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | 401909895 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | 401909895 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_29_NBA_odds.csv | bad_market_odds_blank_events=9
+2026-12-18T06:54:49.126742 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909277 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909277 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909277 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909278 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909278 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909278 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909279 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909279 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.126742 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909279 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909280 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909280 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909280 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909281 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909281 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909281 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909282 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909282 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909282 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909283 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909283 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909283 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909284 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909284 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909284 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909285 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909285 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909285 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909286 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909286 | reason=BOTH_BLANK a='' b='' blanked_cols=['total']
+2026-12-18T06:54:49.130395 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | 401909286 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.130395 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_30_NBA_odds.csv | bad_market_odds_blank_events=30
+2026-12-18T06:54:49.130395 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909896 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909896 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909896 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909897 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909897 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909897 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909898 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909898 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909898 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909899 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909899 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909899 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909900 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909900 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909900 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909901 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909901 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909901 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909902 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909902 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | 401909902 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_10_31_NBA_odds.csv | bad_market_odds_blank_events=21
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909903 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909903 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909903 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909904 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909904 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909904 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909905 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909905 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909905 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_ML_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909906 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909906 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | 401909906 | reason=BOTH_BLANK a='' b='' blanked_cols=[]
+2026-12-18T06:54:49.132402 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_01_NBA_odds.csv | bad_market_odds_blank_events=12
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_11_NBA_odds.csv | 401909970 | reason=MISSING_PAIRED_ODDS a='1.94' b='' blanked_cols=['home_spread', 'away_spread', 'home_dk_spread_american', 'home_dk_spread_decimal']
+2026-12-18T06:54:49.132402 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_11_NBA_odds.csv | bad_market_odds_blank_events=1
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_12_NBA_odds.csv | 401909978 | reason=MISSING_PAIRED_ODDS a='1.9' b='' blanked_cols=['total', 'dk_total_over_american', 'dk_total_over_decimal']
+2026-12-18T06:54:49.132402 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_12_NBA_odds.csv | bad_market_odds_blank_events=1
+2026-12-18T06:54:49.132402 | BLANK_BAD_TOTAL_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_13_NBA_odds.csv | 401909304 | reason=MISSING_PAIRED_ODDS a='1.89' b='' blanked_cols=['total', 'dk_total_over_american', 'dk_total_over_decimal']
+2026-12-18T06:54:49.132402 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_13_NBA_odds.csv | bad_market_odds_blank_events=1
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_14_NBA_odds.csv | 401909981 | reason=MISSING_PAIRED_ODDS a='' b='1.95' blanked_cols=['home_spread', 'away_spread', 'away_dk_spread_american', 'away_dk_spread_decimal']
+2026-12-18T06:54:49.132402 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_14_NBA_odds.csv | bad_market_odds_blank_events=1
+2026-12-18T06:54:49.132402 | BLANK_BAD_SPREAD_MALFORMED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_15_NBA_odds.csv | 401909988 | reason=MISSING_PAIRED_ODDS a='' b='1.88' blanked_cols=['home_spread', 'away_spread', 'away_dk_spread_american', 'away_dk_spread_decimal']
+2026-12-18T06:54:49.132402 | MARKET_BLANKED | docs\win\basketball\00_intake\sportsbook\nba\2026_11_15_NBA_odds.csv | bad_market_odds_blank_events=1
+2026-12-18T06:54:49.384613 | OUTLIER SUMMARY | spread_outliers=0 total_outliers=0
+2026-12-18T06:54:49.437112 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_20_NBA_predictions.csv
+2026-12-18T06:54:49.492975 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_21_NBA_predictions.csv
+2026-12-18T06:54:49.524307 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_22_NBA_predictions.csv
+2026-12-18T06:54:49.603791 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_23_NBA_predictions.csv
+2026-12-18T06:54:49.653501 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_24_NBA_predictions.csv
+2026-12-18T06:54:49.653501 | WARN | Historical raw prediction has no existing cleaned copy; not applying current bias retroactively: docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_25_NBA_predictions.csv
+2026-12-18T06:54:49.704821 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_26_NBA_predictions.csv
+2026-12-18T06:54:49.756467 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_27_NBA_predictions.csv
+2026-12-18T06:54:49.843058 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_28_NBA_predictions.csv
+2026-12-18T06:54:49.904149 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_29_NBA_predictions.csv
+2026-12-18T06:54:49.970312 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_30_NBA_predictions.csv
+2026-12-18T06:54:50.032763 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_31_NBA_predictions.csv
+2026-12-18T06:54:50.032763 | WARN | Historical raw prediction has no existing cleaned copy; not applying current bias retroactively: docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_01_NBA_predictions.csv
+2026-12-18T06:54:50.134007 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_02_NBA_predictions.csv
+2026-12-18T06:54:50.181582 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_04_NBA_predictions.csv
+2026-12-18T06:54:50.197307 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_05_NBA_predictions.csv
+2026-12-18T06:54:50.245075 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_06_NBA_predictions.csv
+2026-12-18T06:54:50.320422 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_07_NBA_predictions.csv
+2026-12-18T06:54:50.337266 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_08_NBA_predictions.csv
+2026-12-18T06:54:50.395850 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_09_NBA_predictions.csv
+2026-12-18T06:54:50.474915 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_10_NBA_predictions.csv
+2026-12-18T06:54:50.504125 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_11_NBA_predictions.csv
+2026-12-18T06:54:50.536185 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_12_NBA_predictions.csv
+2026-12-18T06:54:50.536185 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_13_NBA_predictions.csv
+2026-12-18T06:54:50.619580 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_14_NBA_predictions.csv
+2026-12-18T06:54:50.694508 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_15_NBA_predictions.csv
+2026-12-18T06:54:50.757911 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_16_NBA_predictions.csv
+2026-12-18T06:54:50.773618 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_17_NBA_predictions.csv
+2026-12-18T06:54:50.807925 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_18_NBA_predictions.csv
+2026-12-18T06:54:50.857660 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_19_NBA_predictions.csv
+2026-12-18T06:54:50.901193 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_20_NBA_predictions.csv
+2026-12-18T06:54:50.967857 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_21_NBA_predictions.csv
+2026-12-18T06:54:50.983731 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_22_NBA_predictions.csv
+2026-12-18T06:54:51.015853 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_23_NBA_predictions.csv
+2026-12-18T06:54:51.015853 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_24_NBA_predictions.csv
+2026-12-18T06:54:51.031868 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_25_NBA_predictions.csv
+2026-12-18T06:54:51.098915 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_27_NBA_predictions.csv
+2026-12-18T06:54:51.098915 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_28_NBA_predictions.csv
+2026-12-18T06:54:51.122020 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_29_NBA_predictions.csv
+2026-12-18T06:54:51.142575 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_30_NBA_predictions.csv
+2026-12-18T06:54:51.209255 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_01_NBA_predictions.csv
+2026-12-18T06:54:51.237480 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_02_NBA_predictions.csv
+2026-12-18T06:54:51.255786 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_03_NBA_predictions.csv
+2026-12-18T06:54:51.285767 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_04_NBA_predictions.csv
+2026-12-18T06:54:51.350876 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_05_NBA_predictions.csv
+2026-12-18T06:54:51.350876 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_06_NBA_predictions.csv
+2026-12-18T06:54:51.414616 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_07_NBA_predictions.csv
+2026-12-18T06:54:51.477584 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_08_NBA_predictions.csv
+2026-12-18T06:54:51.541076 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_10_NBA_predictions.csv
+2026-12-18T06:54:51.556746 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_11_NBA_predictions.csv
+2026-12-18T06:54:51.556746 | WARN | Historical raw prediction has no existing cleaned copy; not applying current bias retroactively: docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_12_NBA_predictions.csv
+2026-12-18T06:54:51.587608 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_13_NBA_predictions.csv
+2026-12-18T06:54:51.631557 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_14_NBA_predictions.csv
+2026-12-18T06:54:51.673949 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_15_NBA_predictions.csv
+2026-12-18T06:54:51.706902 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_16_NBA_predictions.csv
+2026-12-18T06:54:51.743625 | PRESERVED HISTORICAL CLEANED PREDICTION | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_17_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_20_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_21_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_22_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_23_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_24_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_26_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_27_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_28_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_29_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_30_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_10_31_NBA_predictions.csv
+2026-12-18T06:54:55.540930 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_02_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_04_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_05_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_06_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_07_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_08_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_09_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_10_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_11_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_12_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_13_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_14_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_15_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_16_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_17_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_18_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_19_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_20_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_21_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_22_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_23_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_24_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_25_NBA_predictions.csv
+2026-12-18T06:54:55.545008 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_27_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_28_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_29_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_11_30_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_01_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_02_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_03_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_04_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_05_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_06_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_07_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_08_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_10_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_11_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_13_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_14_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_15_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_16_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIAS SKIPPED | preserved historical cleaned file | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_17_NBA_predictions.csv
+2026-12-18T06:54:55.547014 | BIASED | docs\win\basketball\00_intake\predictions_ensemble\nba\2026_12_18_NBA_predictions.csv | league=NBA margin_method=rolling margin_bias=-4.696 total_method=rolling total_bias=9.614 adjusted=12 skipped_already_flagged=0
+2026-12-18T06:54:55.588940 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_20_NBA_predictions.csv | rows=3
+2026-12-18T06:54:55.588940 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_21_NBA_predictions.csv | rows=11
+2026-12-18T06:54:55.588940 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_22_NBA_predictions.csv | rows=2
+2026-12-18T06:54:55.588940 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_23_NBA_predictions.csv | rows=12
+2026-12-18T06:54:55.588940 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_24_NBA_predictions.csv | rows=8
+2026-12-18T06:54:55.588940 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_26_NBA_predictions.csv | rows=9
+2026-12-18T06:54:55.598838 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_27_NBA_predictions.csv | rows=4
+2026-12-18T06:54:55.598838 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_28_NBA_predictions.csv | rows=12
+2026-12-18T06:54:55.600845 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_29_NBA_predictions.csv | rows=3
+2026-12-18T06:54:55.600845 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_30_NBA_predictions.csv | rows=10
+2026-12-18T06:54:55.602852 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_10_31_NBA_predictions.csv | rows=7
+2026-12-18T06:54:55.604604 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_02_NBA_predictions.csv | rows=15
+2026-12-18T06:54:55.604604 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_04_NBA_predictions.csv | rows=14
+2026-12-18T06:54:55.604604 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_05_NBA_predictions.csv | rows=2
+2026-12-18T06:54:55.604604 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_06_NBA_predictions.csv | rows=9
+2026-12-18T06:54:55.604604 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_07_NBA_predictions.csv | rows=7
+2026-12-18T06:54:55.604604 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_08_NBA_predictions.csv | rows=7
+2026-12-18T06:54:55.604604 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_09_NBA_predictions.csv | rows=8
+2026-12-18T06:54:55.604604 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_10_NBA_predictions.csv | rows=6
+2026-12-18T06:54:55.612692 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_11_NBA_predictions.csv | rows=10
+2026-12-18T06:54:55.612692 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_12_NBA_predictions.csv | rows=4
+2026-12-18T06:54:55.612692 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_13_NBA_predictions.csv | rows=9
+2026-12-18T06:54:55.612692 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_14_NBA_predictions.csv | rows=5
+2026-12-18T06:54:55.612692 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_15_NBA_predictions.csv | rows=9
+2026-12-18T06:54:55.612692 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_16_NBA_predictions.csv | rows=8
+2026-12-18T06:54:55.612692 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_17_NBA_predictions.csv | rows=5
+2026-12-18T06:54:55.612692 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_18_NBA_predictions.csv | rows=12
+2026-12-18T06:54:55.620609 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_19_NBA_predictions.csv | rows=4
+2026-12-18T06:54:55.620609 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_20_NBA_predictions.csv | rows=9
+2026-12-18T06:54:55.620609 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_21_NBA_predictions.csv | rows=6
+2026-12-18T06:54:55.620609 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_22_NBA_predictions.csv | rows=7
+2026-12-18T06:54:55.625009 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_23_NBA_predictions.csv | rows=10
+2026-12-18T06:54:55.625009 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_24_NBA_predictions.csv | rows=3
+2026-12-18T06:54:55.625009 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_25_NBA_predictions.csv | rows=9
+2026-12-18T06:54:55.627015 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_27_NBA_predictions.csv | rows=11
+2026-12-18T06:54:55.629021 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_28_NBA_predictions.csv | rows=5
+2026-12-18T06:54:55.629021 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_29_NBA_predictions.csv | rows=10
+2026-12-18T06:54:55.629021 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_11_30_NBA_predictions.csv | rows=7
+2026-12-18T06:54:55.629021 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_01_NBA_predictions.csv | rows=8
+2026-12-18T06:54:55.629021 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_02_NBA_predictions.csv | rows=11
+2026-12-18T06:54:55.629021 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_03_NBA_predictions.csv | rows=3
+2026-12-18T06:54:55.629021 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_04_NBA_predictions.csv | rows=2
+2026-12-18T06:54:55.629021 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_05_NBA_predictions.csv | rows=2
+2026-12-18T06:54:55.636578 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_06_NBA_predictions.csv | rows=7
+2026-12-18T06:54:55.636578 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_07_NBA_predictions.csv | rows=4
+2026-12-18T06:54:55.636578 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_08_NBA_predictions.csv | rows=2
+2026-12-18T06:54:55.636578 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_10_NBA_predictions.csv | rows=13
+2026-12-18T06:54:55.636578 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_11_NBA_predictions.csv | rows=1
+2026-12-18T06:54:55.636578 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_13_NBA_predictions.csv | rows=6
+2026-12-18T06:54:55.675394 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_14_NBA_predictions.csv | rows=11
+2026-12-18T06:54:55.675394 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_15_NBA_predictions.csv | rows=2
+2026-12-18T06:54:55.684188 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_16_NBA_predictions.csv | rows=13
+2026-12-18T06:54:55.685487 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_17_NBA_predictions.csv | rows=3
+2026-12-18T06:54:55.685977 | WROTE | PREDICTIONS | docs\win\basketball\00_intake\predictions\predictions_cleaned\nba\2026_12_18_NBA_predictions.csv | rows=12
+2026-12-18T06:54:56.058397 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_20_NBA_odds.csv | rows=3
+2026-12-18T06:54:56.080135 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_21_NBA_odds.csv | rows=11
+2026-12-18T06:54:56.104760 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_22_NBA_odds.csv | rows=2
+2026-12-18T06:54:56.176046 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_23_NBA_odds.csv | rows=12
+2026-12-18T06:54:56.176046 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_24_NBA_odds.csv | rows=8
+2026-12-18T06:54:56.179949 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_25_NBA_odds.csv | rows=7
+2026-12-18T06:54:56.179949 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_26_NBA_odds.csv | rows=9
+2026-12-18T06:54:56.216127 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_27_NBA_odds.csv | rows=4
+2026-12-18T06:54:56.216127 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_28_NBA_odds.csv | rows=12
+2026-12-18T06:54:56.216127 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_29_NBA_odds.csv | rows=3
+2026-12-18T06:54:56.216127 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_30_NBA_odds.csv | rows=10
+2026-12-18T06:54:56.241751 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_10_31_NBA_odds.csv | rows=7
+2026-12-18T06:54:56.241751 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_01_NBA_odds.csv | rows=4
+2026-12-18T06:54:56.248531 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_02_NBA_odds.csv | rows=15
+2026-12-18T06:54:56.248531 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_04_NBA_odds.csv | rows=14
+2026-12-18T06:54:56.279507 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_05_NBA_odds.csv | rows=2
+2026-12-18T06:54:56.281561 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_06_NBA_odds.csv | rows=9
+2026-12-18T06:54:56.281561 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_07_NBA_odds.csv | rows=7
+2026-12-18T06:54:56.283569 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_08_NBA_odds.csv | rows=7
+2026-12-18T06:54:56.286567 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_09_NBA_odds.csv | rows=8
+2026-12-18T06:54:56.286567 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_10_NBA_odds.csv | rows=6
+2026-12-18T06:54:56.286567 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_11_NBA_odds.csv | rows=10
+2026-12-18T06:54:56.286567 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_12_NBA_odds.csv | rows=4
+2026-12-18T06:54:56.286567 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_13_NBA_odds.csv | rows=9
+2026-12-18T06:54:56.286567 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_14_NBA_odds.csv | rows=5
+2026-12-18T06:54:56.286567 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_15_NBA_odds.csv | rows=9
+2026-12-18T06:54:56.295637 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_16_NBA_odds.csv | rows=8
+2026-12-18T06:54:56.297602 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_17_NBA_odds.csv | rows=5
+2026-12-18T06:54:56.380173 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_18_NBA_odds.csv | rows=12
+2026-12-18T06:54:56.380173 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_19_NBA_odds.csv | rows=4
+2026-12-18T06:54:56.383420 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_20_NBA_odds.csv | rows=9
+2026-12-18T06:54:56.383420 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_21_NBA_odds.csv | rows=6
+2026-12-18T06:54:56.383420 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_22_NBA_odds.csv | rows=7
+2026-12-18T06:54:56.427453 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_23_NBA_odds.csv | rows=10
+2026-12-18T06:54:56.476196 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_24_NBA_odds.csv | rows=3
+2026-12-18T06:54:56.476196 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_25_NBA_odds.csv | rows=9
+2026-12-18T06:54:56.490843 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_27_NBA_odds.csv | rows=11
+2026-12-18T06:54:56.491181 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_28_NBA_odds.csv | rows=5
+2026-12-18T06:54:56.535014 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_29_NBA_odds.csv | rows=10
+2026-12-18T06:54:56.545901 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_11_30_NBA_odds.csv | rows=7
+2026-12-18T06:54:56.545901 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_01_NBA_odds.csv | rows=8
+2026-12-18T06:54:56.545901 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_02_NBA_odds.csv | rows=11
+2026-12-18T06:54:56.545901 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_03_NBA_odds.csv | rows=3
+2026-12-18T06:54:56.545901 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_04_NBA_odds.csv | rows=2
+2026-12-18T06:54:56.551071 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_05_NBA_odds.csv | rows=2
+2026-12-18T06:54:56.551071 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_06_NBA_odds.csv | rows=7
+2026-12-18T06:54:56.553082 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_07_NBA_odds.csv | rows=4
+2026-12-18T06:54:56.553082 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_08_NBA_odds.csv | rows=2
+2026-12-18T06:54:56.553082 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_10_NBA_odds.csv | rows=13
+2026-12-18T06:54:56.576218 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_12_NBA_odds.csv | rows=8
+2026-12-18T06:54:56.576218 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_13_NBA_odds.csv | rows=6
+2026-12-18T06:54:56.576218 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_14_NBA_odds.csv | rows=11
+2026-12-18T06:54:56.582767 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_15_NBA_odds.csv | rows=2
+2026-12-18T06:54:56.582767 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_16_NBA_odds.csv | rows=13
+2026-12-18T06:54:56.582767 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_17_NBA_odds.csv | rows=3
+2026-12-18T06:54:56.582767 | WROTE | SPORTSBOOK | docs\win\basketball\00_intake\sportsbook\sportsbook_cleaned\nba\2026_12_18_NBA_odds.csv | rows=12
+2026-12-18T06:54:58.062932 | 
+2026-12-18T06:54:58.062932 | ============================================================
+2026-12-18T06:54:58.062932 | SUMMARY
+2026-12-18T06:54:58.062932 | ============================================================
+2026-12-18T06:54:58.062932 | prediction_files_loaded              : 54
+2026-12-18T06:54:58.062932 | sportsbook_files_loaded              : 56
+2026-12-18T06:54:58.062932 | bad_ml_market_rows_blanked           : 31
+2026-12-18T06:54:58.062932 | bad_total_market_rows_blanked        : 33
+2026-12-18T06:54:58.062932 | bad_spread_market_rows_blanked       : 34
+2026-12-18T06:54:58.062932 | bad_odds_market_rows_blanked_total   : 98
+2026-12-18T06:54:58.062932 | bad_total_line_rows_blanked          : 0
+2026-12-18T06:54:58.062932 | bad_spread_line_rows_blanked         : 0
+2026-12-18T06:54:58.062932 | bad_line_rows_blanked_total          : 0
+2026-12-18T06:54:58.062932 | spread_outlier_events_found          : 0
+2026-12-18T06:54:58.062932 | total_outlier_events_found           : 0
+2026-12-18T06:54:58.062932 | sportsbook_outlier_market_rows_blanked: 0
+2026-12-18T06:54:58.062932 | historical_cleaned_files_preserved   : 53
+2026-12-18T06:54:58.062932 | historical_raw_missing_cleaned_skipped: 3
+2026-12-18T06:54:58.062932 | prediction_duplicate_keys_kept_last  : 0
+2026-12-18T06:54:58.062932 | prediction_rows_removed              : 0
+2026-12-18T06:54:58.062932 | sportsbook_rows_removed              : 0
+2026-12-18T06:54:58.076997 | bias_files_with_adjusted_rows        : 1
+2026-12-18T06:54:58.076997 | bias_rows_adjusted                   : 12
+2026-12-18T06:54:58.076997 | bias_rows_skipped_already_flagged    : 0
+2026-12-18T06:54:58.076997 | prediction_files_written             : 54
+2026-12-18T06:54:58.076997 | prediction_rows_written              : 392
+2026-12-18T06:54:58.076997 | sportsbook_files_written             : 56
+2026-12-18T06:54:58.076997 | sportsbook_rows_written              : 410
+2026-12-18T06:54:58.076997 | STATUS: SUCCESS
+2026-12-18T06:54:58.076997 | ============================================================
