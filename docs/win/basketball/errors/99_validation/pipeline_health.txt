@@ -1,16 +1,19 @@
-=== basketball pipeline health 2026-12-18T11:55:31.729368+00:00 ===
-game_date_new_york: 2026_12_18
+=== basketball pipeline health 2026-12-19T08:02:01.461099+00:00 ===
+game_date_new_york: 2026_12_19
 season_config: docs\win\basketball\config\season_dates.yaml
-status: healthy
-NBA: in_season=True scheduled=12 dratings=12 predictions=12 sportsbook=12 merged=12 selected=3
-NCAAM: in_season=True scheduled=42 dratings=32 predictions=32 sportsbook=41 merged=32 selected=2
-WARN: NCAAM: 10 ESPN games omitted (no DRatings prediction)
+status: failed
+NBA: in_season=True scheduled=4 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WARN: NBA: 4 ESPN games omitted (no DRatings prediction)
+NCAAM: in_season=True scheduled=89 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WARN: NCAAM: 89 ESPN games omitted (no DRatings prediction)
 WNBA: in_season=False scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
-WARN: NCAAM: 10 scheduled games have no DRatings prediction; ignored
+WARN: NBA: 4 scheduled games have no DRatings prediction; ignored
+WARN: NCAAM: 89 scheduled games have no DRatings prediction; ignored
 WNBA drift report: docs\win\basketball\errors\99_validation\wnba_bias_drift.csv matched_games=325
 WNBA drift 25: games=25 margin=-4.5136 total=3.4676 warning=True
 WNBA drift 50: games=50 margin=-1.3764 total=1.1156 warning=False
 WNBA drift 100: games=100 margin=-1.7598 total=2.1687 warning=True
 WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
 WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
-STATUS: SUCCESS
+FATAL: stage failure: docs\win\basketball\errors\00_intake\basketball_drat_scraper.txt -> 2026-12-19T03:01:58.023993-05:00 | STATUS: FAILED
+STATUS: FAILED
