@@ -192,8 +192,9 @@ def cleanup(root, game_date, *, dry_run=False, now_date=None):
             _, scheduled = read_rows(scheduled_path)
             scheduled_keys = {key(r) for r in scheduled if clean(r.get('game_date')).replace('-', '_') == game_date}
             scheduled_pairs = {(k[0], k[2], k[3]) for k in scheduled_keys}
+            scheduled_ids = {(k[0], k[1]) for k in scheduled_keys if k[1]}
         else:
-            scheduled_keys, scheduled_pairs = set(), set()
+            scheduled_keys, scheduled_pairs, scheduled_ids = set(), set(), set()
         info = {'active_schedule_rows': len(scheduled_keys), 'input_rows': 0,
                 'removed_rows': 0, 'retained_rows': 0,
                 'retained_unmatched_priced_rows': 0,
@@ -210,6 +211,8 @@ def cleanup(root, game_date, *, dry_run=False, now_date=None):
             row_key = key(row)
             on_schedule = (row_key in scheduled_keys or
                            (row_key[0], row_key[2], row_key[3]) in scheduled_pairs)
+            if row_key[1] and (row_key[0], row_key[1]) in scheduled_ids:
+                on_schedule = True
             priced = has_market_information(row)
             if same_date and not on_schedule and not priced:
                 info['removed_rows'] += 1

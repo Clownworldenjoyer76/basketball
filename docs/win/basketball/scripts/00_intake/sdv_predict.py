@@ -459,6 +459,11 @@ def build_team_id_map(
             f'league={LEAGUE_LABELS[league]} '
             f'count={len(ambiguous)}'
         )
+        for name, ids in sorted(ambiguous.items()):
+            log(
+                f'TEAM ID AMBIGUITY | league={LEAGUE_LABELS[league]} '
+                f'name={name!r} ids={ids}'
+            )
     return {
         name: next(iter(values))
         for name, values in candidates.items()

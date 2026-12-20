@@ -169,10 +169,15 @@ def add_uncertainty_adjusted_ev(
     else:
         missing_signal = int((~signal_valid).sum())
         if missing_signal:
+            missing_ids = (
+                out.loc[~signal_valid, 'game_id'].astype(str).tolist()[:10]
+                if 'game_id' in out.columns else []
+            )
             _log_error(
                 f'{league_key}.{market}: {missing_signal} of {len(out)} rows have a '
                 'missing/non-finite projection signal; uncertainty multiplier and '
-                'adjusted probability set to NaN (candidate invalid)',
+                'adjusted probability set to NaN (candidate invalid)'
+                f' | game_ids={missing_ids}',
                 'WARN',
             )
 

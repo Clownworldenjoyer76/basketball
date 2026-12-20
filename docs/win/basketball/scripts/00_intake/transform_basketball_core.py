@@ -156,10 +156,12 @@ def drop_bad_dates(
 ) -> pd.DataFrame:
     valid = df["game_date"].apply(is_valid_game_date)
     for _, row in df[~valid].iterrows():
+        is_postponed = "postponed" in str(row.get("date_time")).casefold()
         log(
             league_key,
-            "ERROR unparseable date, game skipped: "
-            f"file={source_name} date_time={row.get('date_time')!r} "
+            ("INFO postponed game skipped: " if is_postponed
+             else "ERROR unparseable date, game skipped: ")
+            + f"file={source_name} date_time={row.get('date_time')!r} "
             f"home={row.get('team2')!r} away={row.get('team1')!r}",
         )
     stats["date_rows_skipped"] = stats.get("date_rows_skipped", 0) + int((~valid).sum())

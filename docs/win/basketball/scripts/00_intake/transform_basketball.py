@@ -397,6 +397,8 @@ def collapse_rows(
     """One row per date/home/away, preserving the strongest known game_id."""
     by_comp: dict[tuple[str, str, str], dict] = {}
 
+    skipped_no_game_id = 0
+
     def note(message: str) -> None:
         if merge_log is not None:
             merge_log.append(message)
@@ -479,7 +481,7 @@ def collapse_rows(
             # ESPN's identified final is authoritative. A DRatings row with
             # no game ID must never overwrite it or create an alias duplicate.
             if old_gid.isdigit() and not new_gid:
-                note(f"MERGE skipped incoming row without game_id | key={key}")
+                skipped_no_game_id += 1
                 continue
 
         # New score values are authoritative; preserve/prefer canonical ID.
@@ -529,6 +531,12 @@ def collapse_rows(
 
         merged["game_id"] = chosen_gid
         by_comp[key] = merged
+
+    if skipped_no_game_id:
+        note(
+            "MERGE skipped incoming rows without game_id | "
+            f"count={skipped_no_game_id}"
+        )
 
     return list(
         by_comp.values()
