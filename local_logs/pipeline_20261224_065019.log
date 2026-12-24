@@ -1,0 +1,338 @@
+﻿[2026-12-24 06:50:19] Start. DATE=2026_12_24 Log=G:\basketball\local_logs\pipeline_20261224_065019.log
+[2026-12-24 06:50:19] === Git pull ===
+> git pull
+Already up to date.
+[2026-12-24 06:51:15] === Ensure output directories ===
+[2026-12-24 06:51:15] === Install dependencies if missing ===
+[2026-12-24 06:51:15] requirements.txt unchanged and already installed
+[2026-12-24 06:51:15] === Run basketball odds ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/basketball_odds.py
+basketball_odds complete.
+[2026-12-24 06:53:03] === Consolidate sportsbook aliases ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/consolidate_sportsbook_aliases.py
+[2026-12-24 06:53:37] === Basketball Drat Scraper ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/00_intake/basketball_drat_scraper.py
+2026-12-24T06:53:39.654649-05:00 | SEASON GATE | date=2026_12_24 | config=docs\win\basketball\config\season_dates.yaml | active=nba,ncaa | skipped=wnba | force_all=0
+2026-12-24T06:53:42.381935-05:00 | Scraping NBA
+2026-12-24T06:53:43.367059-05:00 | EXISTING SNAPSHOT | path=docs\win\basketball\00_intake\drat_raw\nba\2026_12_24_nba_raw.json | games=5
+2026-12-24T06:53:43.980563-05:00 | DRATINGS RESPONSE | sport=nba | attempt=1 | status=403 | url=https://www.dratings.com/predictor/nba-basketball-predictions/
+2026-12-24T06:53:44.675511-05:00 | DRATINGS PAGE FAILURE | sport=nba | attempt=1/3 | stage=navigate | status=403 | error=DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
+2026-12-24T06:53:44.743677-05:00 | DRATINGS DIAGNOSTICS | metadata=docs\win\basketball\errors\00_intake\dratings_2026_12_24_065344_nba_attempt1.json | {'sport': 'nba', 'attempt': 1, 'stage': 'navigate', 'http_status': 403, 'url': 'https://www.dratings.com/predictor/nba-basketball-predictions/', 'title': 'Attention Required! | Cloudflare', 'table_count': 0, 'visible_table_count': 0}
+2026-12-24T06:53:44.749675-05:00 | DRATINGS DIAGNOSTICS | html=docs\win\basketball\errors\00_intake\dratings_2026_12_24_065344_nba_attempt1.html
+2026-12-24T06:53:44.842339-05:00 | DRATINGS DIAGNOSTICS | screenshot=docs\win\basketball\errors\00_intake\dratings_2026_12_24_065344_nba_attempt1.png
+2026-12-24T06:53:44.845341-05:00 | ERROR scraping nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 678, in wait_for_dratings_table
+    raise DRatingsNavigationError(
+basketball_drat_scraper_core.DRatingsNavigationError: DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1362, in main
+    scraped = scrape_page(
+              ^^^^^^^^^^^^
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 779, in scrape_page
+    wait_for_dratings_table(page, url, sport)
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 753, in wait_for_dratings_table
+    raise RuntimeError(
+RuntimeError: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
+
+2026-12-24T06:53:46.894872-05:00 | Scraping NCAA
+2026-12-24T06:53:47.006279-05:00 | EXISTING SNAPSHOT | path=docs\win\basketball\00_intake\drat_raw\ncaam\2026_12_24_ncaam_raw.json | games=11
+2026-12-24T06:53:47.203672-05:00 | DRATINGS RESPONSE | sport=ncaa | attempt=1 | status=403 | url=https://www.dratings.com/predictor/ncaa-basketball-predictions/
+2026-12-24T06:53:47.204673-05:00 | DRATINGS PAGE FAILURE | sport=ncaa | attempt=1/3 | stage=navigate | status=403 | error=DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+2026-12-24T06:53:47.228292-05:00 | DRATINGS DIAGNOSTICS | metadata=docs\win\basketball\errors\00_intake\dratings_2026_12_24_065347_ncaa_attempt1.json | {'sport': 'ncaa', 'attempt': 1, 'stage': 'navigate', 'http_status': 403, 'url': 'https://www.dratings.com/predictor/ncaa-basketball-predictions/', 'title': 'Attention Required! | Cloudflare', 'table_count': 0, 'visible_table_count': 0}
+2026-12-24T06:53:47.232075-05:00 | DRATINGS DIAGNOSTICS | html=docs\win\basketball\errors\00_intake\dratings_2026_12_24_065347_ncaa_attempt1.html
+2026-12-24T06:53:47.269929-05:00 | DRATINGS DIAGNOSTICS | screenshot=docs\win\basketball\errors\00_intake\dratings_2026_12_24_065347_ncaa_attempt1.png
+2026-12-24T06:53:47.270931-05:00 | ERROR scraping ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 678, in wait_for_dratings_table
+    raise DRatingsNavigationError(
+basketball_drat_scraper_core.DRatingsNavigationError: DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1362, in main
+    scraped = scrape_page(
+              ^^^^^^^^^^^^
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 779, in scrape_page
+    wait_for_dratings_table(page, url, sport)
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 753, in wait_for_dratings_table
+    raise RuntimeError(
+RuntimeError: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+
+2026-12-24T06:53:50.934391-05:00 | --- SUMMARY ---
+2026-12-24T06:53:50.935446-05:00 | Files processed: 0
+2026-12-24T06:53:50.935446-05:00 | STATUS: FAILED | nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+2026-12-24T06:53:50.936443-05:00 | FATAL ERROR: DRatings scrape failed for: nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1486, in main
+    raise RuntimeError(
+RuntimeError: DRatings scrape failed for: nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+
+2026-12-24T06:53:50.936443-05:00 | STATUS: FAILED
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper.py", line 324, in <module>
+    main()
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper.py", line 309, in main
+    core.main()
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1486, in main
+    raise RuntimeError(
+RuntimeError: DRatings scrape failed for: nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+[2026-12-24 06:53:54] FAILED: Basketball Drat Scraper
+[2026-12-24 06:53:54] SKIP (earlier failure): Basketball Transform
+[2026-12-24 06:53:54] SKIP (earlier failure): Basketball Name Normalization
+[2026-12-24 06:53:54] SKIP (earlier failure): Basketball Daily Games
+[2026-12-24 06:53:54] SKIP (earlier failure): Basketball Game ID
+[2026-12-24 06:53:54] SKIP (earlier failure): SDV Predictions
+[2026-12-24 06:53:54] SKIP (earlier failure): DRatings + SDV Ensemble
+[2026-12-24 06:53:54] SKIP (earlier failure): Capture PIT source evidence
+[2026-12-24 06:53:54] SKIP (earlier failure): Sanitize historical inputs
+[2026-12-24 06:53:54] SKIP (earlier failure): Fetch final scores
+[2026-12-24 06:53:54] SKIP (earlier failure): Calculate Rolling Bias
+[2026-12-24 06:53:54] SKIP (earlier failure): Basketball Clean Inputs
+[2026-12-24 06:53:54] SKIP (earlier failure): Remove orphan sportsbook placeholders
+[2026-12-24 06:53:54] SKIP (earlier failure): Run merge intake
+[2026-12-24 06:53:54] SKIP (earlier failure): Run build juice files
+[2026-12-24 06:53:54] SKIP (earlier failure): Run EV and Kelly
+[2026-12-24 06:53:54] SKIP (earlier failure): Run bet selection
+[2026-12-24 06:53:54] SKIP (earlier failure): Audit PIT selection evidence
+[2026-12-24 06:53:55] SKIP (earlier failure): Run daily slate
+[2026-12-24 06:53:55] SKIP (earlier failure): Grade results
+[2026-12-24 06:53:55] === Validate pipeline health ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/pipeline_health.py
+=== basketball pipeline health 2026-12-24T11:53:59.668851+00:00 ===
+game_date_new_york: 2026_12_24
+season_config: docs\win\basketball\config\season_dates.yaml
+status: failed
+NBA: in_season=True scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+NCAAM: in_season=True scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WNBA: in_season=False scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WNBA drift report: docs\win\basketball\errors\99_validation\wnba_bias_drift.csv matched_games=325
+WNBA drift 25: games=25 margin=-4.5136 total=3.4676 warning=True
+WNBA drift 50: games=50 margin=-1.3764 total=1.1156 warning=False
+WNBA drift 100: games=100 margin=-1.7598 total=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+FATAL: stage failure: docs\win\basketball\errors\00_intake\basketball_drat_scraper.txt -> 2026-12-24T06:53:50.936443-05:00 | STATUS: FAILED
+STATUS: FAILED
+[2026-12-24 06:54:01] FAILED: Validate pipeline health
+[2026-12-24 06:54:01] === Write WNBA bias drift warning ===
+> C:\Users\Mat\AppData\Local\Programs\Python\Python311\python.exe docs/win/basketball/scripts/write_wnba_bias_drift_warning.py
+=== WNBA bias drift 2026-12-24T11:54:01.763160+00:00 ===
+pipeline_health_generated_at_utc: 2026-12-24T11:53:59.668851+00:00
+definition: adjusted_projected_minus_actual
+warning_threshold_abs_points: 2.0
+matched_games: 325
+window_25: games=25 margin_mean_residual=-4.5136 total_mean_residual=3.4676 warning=True
+window_50: games=50 margin_mean_residual=-1.3764 total_mean_residual=1.1156 warning=False
+window_100: games=100 margin_mean_residual=-1.7598 total_mean_residual=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+STATUS: WARNING
+[2026-12-24 06:54:01] === Publish pipeline health data ===
+[2026-12-24 06:54:01] SKIP (earlier failure): Analyze results
+[2026-12-24 06:54:01] SKIP (earlier failure): Build reports
+[2026-12-24 06:54:01] SKIP (earlier failure): Build dashboard
+[2026-12-24 06:54:01] SKIP (earlier failure): Build frontend
+[2026-12-24 06:54:01] === Write daily status ===
+BASKETBALL DAILY STATUS
+=======================
+generated_at_utc: 2026-12-24T11:54:01Z
+game_date_new_york: 2026_12_24
+local_run_log: G:\basketball\local_logs\pipeline_20261224_065019.log
+workflow_status: failure
+
+PIPELINE HEALTH
+=== basketball pipeline health 2026-12-24T11:53:59.668851+00:00 ===
+game_date_new_york: 2026_12_24
+season_config: docs\win\basketball\config\season_dates.yaml
+status: failed
+NBA: in_season=True scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+NCAAM: in_season=True scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WNBA: in_season=False scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WNBA drift report: docs\win\basketball\errors\99_validation\wnba_bias_drift.csv matched_games=325
+WNBA drift 25: games=25 margin=-4.5136 total=3.4676 warning=True
+WNBA drift 50: games=50 margin=-1.3764 total=1.1156 warning=False
+WNBA drift 100: games=100 margin=-1.7598 total=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+FATAL: stage failure: docs\win\basketball\errors\00_intake\basketball_drat_scraper.txt -> 2026-12-24T06:53:50.936443-05:00 | STATUS: FAILED
+STATUS: FAILED
+[2026-12-24 06:54:02] === Show logs ===
+=== Current-run updated logs ===
+--- G:\basketball\docs\win\basketball\errors\daily_status.txt (last write UTC: 2026-12-24T11:54:02.0141150Z; appended logs may include earlier entries)
+BASKETBALL DAILY STATUS
+=======================
+generated_at_utc: 2026-12-24T11:54:01Z
+game_date_new_york: 2026_12_24
+local_run_log: G:\basketball\local_logs\pipeline_20261224_065019.log
+workflow_status: failure
+
+PIPELINE HEALTH
+=== basketball pipeline health 2026-12-24T11:53:59.668851+00:00 ===
+game_date_new_york: 2026_12_24
+season_config: docs\win\basketball\config\season_dates.yaml
+status: failed
+NBA: in_season=True scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+NCAAM: in_season=True scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WNBA: in_season=False scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WNBA drift report: docs\win\basketball\errors\99_validation\wnba_bias_drift.csv matched_games=325
+WNBA drift 25: games=25 margin=-4.5136 total=3.4676 warning=True
+WNBA drift 50: games=50 margin=-1.3764 total=1.1156 warning=False
+WNBA drift 100: games=100 margin=-1.7598 total=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+FATAL: stage failure: docs\win\basketball\errors\00_intake\basketball_drat_scraper.txt -> 2026-12-24T06:53:50.936443-05:00 | STATUS: FAILED
+STATUS: FAILED
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_drat_scraper.txt (last write UTC: 2026-12-24T11:53:50.9364437Z; appended logs may include earlier entries)
+    raise DRatingsNavigationError(
+basketball_drat_scraper_core.DRatingsNavigationError: DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1362, in main
+    scraped = scrape_page(
+              ^^^^^^^^^^^^
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 779, in scrape_page
+    wait_for_dratings_table(page, url, sport)
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 753, in wait_for_dratings_table
+    raise RuntimeError(
+RuntimeError: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
+
+2026-12-24T06:53:46.894872-05:00 | Scraping NCAA
+2026-12-24T06:53:47.006279-05:00 | EXISTING SNAPSHOT | path=docs\win\basketball\00_intake\drat_raw\ncaam\2026_12_24_ncaam_raw.json | games=11
+2026-12-24T06:53:47.203672-05:00 | DRATINGS RESPONSE | sport=ncaa | attempt=1 | status=403 | url=https://www.dratings.com/predictor/ncaa-basketball-predictions/
+2026-12-24T06:53:47.204673-05:00 | DRATINGS PAGE FAILURE | sport=ncaa | attempt=1/3 | stage=navigate | status=403 | error=DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+2026-12-24T06:53:47.228292-05:00 | DRATINGS DIAGNOSTICS | metadata=docs\win\basketball\errors\00_intake\dratings_2026_12_24_065347_ncaa_attempt1.json | {'sport': 'ncaa', 'attempt': 1, 'stage': 'navigate', 'http_status': 403, 'url': 'https://www.dratings.com/predictor/ncaa-basketball-predictions/', 'title': 'Attention Required! | Cloudflare', 'table_count': 0, 'visible_table_count': 0}
+2026-12-24T06:53:47.232075-05:00 | DRATINGS DIAGNOSTICS | html=docs\win\basketball\errors\00_intake\dratings_2026_12_24_065347_ncaa_attempt1.html
+2026-12-24T06:53:47.269929-05:00 | DRATINGS DIAGNOSTICS | screenshot=docs\win\basketball\errors\00_intake\dratings_2026_12_24_065347_ncaa_attempt1.png
+2026-12-24T06:53:47.270931-05:00 | ERROR scraping ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 678, in wait_for_dratings_table
+    raise DRatingsNavigationError(
+basketball_drat_scraper_core.DRatingsNavigationError: DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1362, in main
+    scraped = scrape_page(
+              ^^^^^^^^^^^^
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 779, in scrape_page
+    wait_for_dratings_table(page, url, sport)
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 753, in wait_for_dratings_table
+    raise RuntimeError(
+RuntimeError: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+
+2026-12-24T06:53:50.934391-05:00 | --- SUMMARY ---
+2026-12-24T06:53:50.935446-05:00 | Files processed: 0
+2026-12-24T06:53:50.935446-05:00 | STATUS: FAILED | nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+2026-12-24T06:53:50.936443-05:00 | FATAL ERROR: DRatings scrape failed for: nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+Traceback (most recent call last):
+  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1486, in main
+    raise RuntimeError(
+RuntimeError: DRatings scrape failed for: nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
+
+2026-12-24T06:53:50.936443-05:00 | STATUS: FAILED
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_odds.txt (last write UTC: 2026-12-24T11:53:03.0238574Z; appended logs may include earlier entries)
+=== basketball_odds RUN 2026-12-24T06:51:18.622878 ===
+2026-12-24T06:51:18.642146 | SEASON GATE | date=2026_12_24 | config=docs\win\basketball\config\season_dates.yaml | active=nba,ncaam | skipped=wnba | force_all=0
+2026-12-24T06:51:23.901524 | SCOREBOARD: NBA 20261224 events=0
+2026-12-24T06:51:32.135246 | SCOREBOARD: NCAAM 20261224 events=0
+2026-12-24T06:51:32.135246 | Events found: 0 | priced: 0 | errors: 0
+2026-12-24T06:53:02.975683 | SPORTSBOOK ALIAS CLEANUP | changed_files=0 | removed_alias_rows=0 | removed_placeholder_rows=0 | aliases=0 | report=docs\win\basketball\errors\00_intake\basketball_sportsbook_alias_cleanup.csv
+2026-12-24T06:53:03.023857 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\00_intake\basketball_sportsbook_alias_cleanup.txt (last write UTC: 2026-12-24T11:53:37.4370461Z; appended logs may include earlier entries)
+=== sportsbook alias cleanup 2026-12-24T11:53:04.508383+00:00 ===
+2026-12-24T11:53:10.708643+00:00 | NBA | files scanned=61 rows scanned=452
+2026-12-24T11:53:31.139311+00:00 | NCAAM | files scanned=51 rows scanned=2731
+2026-12-24T11:53:37.273085+00:00 | WNBA | files scanned=125 rows scanned=346
+2026-12-24T11:53:37.432046+00:00 | Files scanned: 237 | Rows scanned: 3529
+2026-12-24T11:53:37.437046+00:00 | Duplicate identities consolidated: 0
+2026-12-24T11:53:37.437046+00:00 | Alias IDs removed: 0
+2026-12-24T11:53:37.437046+00:00 | Duplicate rows removed (same or blank game_id): 0
+2026-12-24T11:53:37.437046+00:00 | Files rewritten: 0
+2026-12-24T11:53:37.437046+00:00 | STATUS: SUCCESS
+--- G:\basketball\docs\win\basketball\errors\99_validation\pipeline_health.txt (last write UTC: 2026-12-24T11:54:01.5921547Z; appended logs may include earlier entries)
+=== basketball pipeline health 2026-12-24T11:53:59.668851+00:00 ===
+game_date_new_york: 2026_12_24
+season_config: docs\win\basketball\config\season_dates.yaml
+status: failed
+NBA: in_season=True scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+NCAAM: in_season=True scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WNBA: in_season=False scheduled=0 dratings=0 predictions=0 sportsbook=0 merged=0 selected=0
+WNBA drift report: docs\win\basketball\errors\99_validation\wnba_bias_drift.csv matched_games=325
+WNBA drift 25: games=25 margin=-4.5136 total=3.4676 warning=True
+WNBA drift 50: games=50 margin=-1.3764 total=1.1156 warning=False
+WNBA drift 100: games=100 margin=-1.7598 total=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+FATAL: stage failure: docs\win\basketball\errors\00_intake\basketball_drat_scraper.txt -> 2026-12-24T06:53:50.936443-05:00 | STATUS: FAILED
+STATUS: FAILED
+--- G:\basketball\docs\win\basketball\errors\99_validation\write_wnba_bias_drift_warning.txt (last write UTC: 2026-12-24T11:54:01.7631606Z; appended logs may include earlier entries)
+=== WNBA bias drift 2026-12-24T11:54:01.763160+00:00 ===
+pipeline_health_generated_at_utc: 2026-12-24T11:53:59.668851+00:00
+definition: adjusted_projected_minus_actual
+warning_threshold_abs_points: 2.0
+matched_games: 325
+window_25: games=25 margin_mean_residual=-4.5136 total_mean_residual=3.4676 warning=True
+window_50: games=50 margin_mean_residual=-1.3764 total_mean_residual=1.1156 warning=False
+window_100: games=100 margin_mean_residual=-1.7598 total_mean_residual=2.1687 warning=True
+WARN: WNBA 25-game residual drift exceeds 2.0: margin=-4.514, total=3.468
+WARN: WNBA 100-game residual drift exceeds 2.0: margin=-1.760, total=2.169
+STATUS: WARNING
+=== Older logs (not printed): 49 ===
+STALE G:\basketball\docs\win\basketball\errors\pipeline_health.txt | 2026-11-28T11:38:54.2271713Z
+STALE G:\basketball\docs\win\basketball\errors\wnba_bias_drift.txt | 2026-11-28T11:38:54.2968209Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\basketball_daily_games.txt | 2026-12-24T08:01:42.2218683Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\basketball_game_id.txt | 2026-12-24T08:01:47.0438147Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\basketball_model_ensemble.txt | 2026-12-24T08:01:50.3468962Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\basketball_odds_parse_nba.txt | 2026-11-20T19:57:11.6337099Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\basketball_odds_parse_wnba.txt | 2026-11-20T19:57:11.6337099Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\basketball_select_bets.txt | 2026-12-24T08:02:23.2573697Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\build_juice_files.txt | 2026-12-24T08:02:11.1511713Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\calculate_rolling_bias.txt | 2026-12-24T08:02:06.7801889Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\cleanup_orphan_sportsbook.txt | 2026-12-24T08:02:09.3996954Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\clean_basketball_inputs.txt | 2026-12-24T08:02:09.2362420Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\clean_basketball_inputs_nba.txt | 2026-12-24T08:02:09.2206061Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\clean_basketball_inputs_ncaam.txt | 2026-12-24T08:02:09.2206061Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\clean_basketball_inputs_wnba.txt | 2026-12-24T08:02:09.2206061Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\compute_ev_kelly.txt | 2026-12-24T08:02:11.9992571Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\condensed_summary.txt | 2026-12-24T08:00:33.3793506Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\historical_input_sanitize.txt | 2026-12-24T08:01:54.4209273Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\name_normalization.txt | 2026-12-24T08:00:40.7024558Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\name_normalization_log.txt | 2026-11-25T20:48:41.1228252Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\name_normalization_OLD.txt | 2026-12-14T15:19:23.1353318Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\nba_odds_api.txt | 2026-11-20T19:57:11.6337099Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\output_checks.txt | 2026-11-20T19:57:11.6337099Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\sdv_canonical_games.txt | 2026-12-24T08:01:40.6843853Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\sdv_feature_generation.txt | 2026-11-20T19:57:11.6490730Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\sdv_historical_storage.txt | 2026-11-20T19:57:11.6490730Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\sdv_ncaam_venue_context.txt | 2026-11-20T19:57:11.6490730Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\sdv_predict.txt | 2026-12-24T08:00:04.4111511Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\transform_basketball.txt | 2026-12-24T08:00:32.6961537Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\transform_basketball_nba.txt | 2026-12-24T08:00:31.0519111Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\transform_basketball_ncaam.txt | 2026-12-24T08:00:32.6885655Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\transform_basketball_wnba.txt | 2026-12-24T08:00:32.6961537Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\wnba_odds_api.txt | 2026-11-20T19:57:11.6490730Z
+STALE G:\basketball\docs\win\basketball\errors\00_intake\wnba_sdv_current_refresh.txt | 2026-12-24T08:01:39.4287184Z
+STALE G:\basketball\docs\win\basketball\errors\01_merge\build_juice_files.txt | 2026-12-24T08:02:11.1351109Z
+STALE G:\basketball\docs\win\basketball\errors\01_merge\merge_intake.txt | 2026-12-24T08:02:09.5371403Z
+STALE G:\basketball\docs\win\basketball\errors\03_edges\compute_ev_kelly.txt | 2026-12-24T08:02:11.9918243Z
+STALE G:\basketball\docs\win\basketball\errors\04_select\daily_slate.txt | 2026-12-24T08:02:23.5910574Z
+STALE G:\basketball\docs\win\basketball\errors\04_select\select_bets.txt | 2026-12-24T08:02:23.2256551Z
+STALE G:\basketball\docs\win\basketball\errors\05_final_scores\00_basketball_final_scores.txt | 2026-12-24T08:02:24.3356316Z
+STALE G:\basketball\docs\win\basketball\errors\05_final_scores\01_basketball_results_grade.txt | 2026-12-24T08:02:29.3364625Z
+STALE G:\basketball\docs\win\basketball\errors\05_final_scores\01_basketball_results_grade_launcher.txt | 2026-12-24T08:02:29.3544387Z
+STALE G:\basketball\docs\win\basketball\errors\05_final_scores\02_basketball_results_analyze.txt | 2026-12-24T08:02:31.9109841Z
+STALE G:\basketball\docs\win\basketball\errors\05_final_scores\03_basketball_results_reports.txt | 2026-12-24T08:02:33.3971646Z
+STALE G:\basketball\docs\win\basketball\errors\05_final_scores\04_basketball_results_dashboard.txt | 2026-12-24T08:02:35.0618093Z
+STALE G:\basketball\docs\win\basketball\errors\99_validation\frontend.txt | 2026-12-24T08:02:37.1887721Z
+STALE G:\basketball\docs\win\basketball\errors\99_validation\pit_provenance.txt | 2026-12-24T08:02:23.4483373Z
+STALE G:\basketball\docs\win\basketball\errors\99_validation\sdv_storage_validation.txt | 2026-11-20T19:57:11.6644784Z
+STALE G:\basketball\docs\win\basketball\errors\99_validation\staking_runtime.txt | 2026-12-24T08:00:04.4111511Z
+[2026-12-24 06:54:02] Finished. Result: FAILED
