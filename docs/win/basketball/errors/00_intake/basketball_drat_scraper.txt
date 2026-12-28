@@ -1,60 +1,151 @@
-=== basketball_drat_scraper RUN 2026-12-28T03:01:05.776190-05:00 ===
-2026-12-28T03:01:05.776825-05:00 | SEASON GATE | date=2026_12_28 | config=docs\win\basketball\config\season_dates.yaml | active=nba,ncaa | skipped=wnba | force_all=0
-2026-12-28T03:01:09.836965-05:00 | Scraping NBA
-2026-12-28T03:01:10.274393-05:00 | DRATINGS RESPONSE | sport=nba | attempt=1 | status=403 | url=https://www.dratings.com/predictor/nba-basketball-predictions/
-2026-12-28T03:01:10.610793-05:00 | DRATINGS PAGE FAILURE | sport=nba | attempt=1/3 | stage=navigate | status=403 | error=DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
-2026-12-28T03:01:10.678618-05:00 | DRATINGS DIAGNOSTICS | metadata=docs\win\basketball\errors\00_intake\dratings_2026_12_28_030110_nba_attempt1.json | {'sport': 'nba', 'attempt': 1, 'stage': 'navigate', 'http_status': 403, 'url': 'https://www.dratings.com/predictor/nba-basketball-predictions/', 'title': 'Attention Required! | Cloudflare', 'table_count': 0, 'visible_table_count': 0}
-2026-12-28T03:01:10.686157-05:00 | DRATINGS DIAGNOSTICS | html=docs\win\basketball\errors\00_intake\dratings_2026_12_28_030110_nba_attempt1.html
-2026-12-28T03:01:10.750670-05:00 | DRATINGS DIAGNOSTICS | screenshot=docs\win\basketball\errors\00_intake\dratings_2026_12_28_030110_nba_attempt1.png
-2026-12-28T03:01:10.751671-05:00 | ERROR scraping nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
-Traceback (most recent call last):
-  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 678, in wait_for_dratings_table
-    raise DRatingsNavigationError(
-basketball_drat_scraper_core.DRatingsNavigationError: DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1362, in main
-    scraped = scrape_page(
-              ^^^^^^^^^^^^
-  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 779, in scrape_page
-    wait_for_dratings_table(page, url, sport)
-  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 753, in wait_for_dratings_table
-    raise RuntimeError(
-RuntimeError: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner
-
-2026-12-28T03:01:14.279892-05:00 | Scraping NCAA
-2026-12-28T03:01:14.411818-05:00 | DRATINGS RESPONSE | sport=ncaa | attempt=1 | status=403 | url=https://www.dratings.com/predictor/ncaa-basketball-predictions/
-2026-12-28T03:01:14.411818-05:00 | DRATINGS PAGE FAILURE | sport=ncaa | attempt=1/3 | stage=navigate | status=403 | error=DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
-2026-12-28T03:01:14.433368-05:00 | DRATINGS DIAGNOSTICS | metadata=docs\win\basketball\errors\00_intake\dratings_2026_12_28_030114_ncaa_attempt1.json | {'sport': 'ncaa', 'attempt': 1, 'stage': 'navigate', 'http_status': 403, 'url': 'https://www.dratings.com/predictor/ncaa-basketball-predictions/', 'title': 'Attention Required! | Cloudflare', 'table_count': 0, 'visible_table_count': 0}
-2026-12-28T03:01:14.436367-05:00 | DRATINGS DIAGNOSTICS | html=docs\win\basketball\errors\00_intake\dratings_2026_12_28_030114_ncaa_attempt1.html
-2026-12-28T03:01:14.466519-05:00 | DRATINGS DIAGNOSTICS | screenshot=docs\win\basketball\errors\00_intake\dratings_2026_12_28_030114_ncaa_attempt1.png
-2026-12-28T03:01:14.467526-05:00 | ERROR scraping ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
-Traceback (most recent call last):
-  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 678, in wait_for_dratings_table
-    raise DRatingsNavigationError(
-basketball_drat_scraper_core.DRatingsNavigationError: DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1362, in main
-    scraped = scrape_page(
-              ^^^^^^^^^^^^
-  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 779, in scrape_page
-    wait_for_dratings_table(page, url, sport)
-  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 753, in wait_for_dratings_table
-    raise RuntimeError(
-RuntimeError: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
-
-2026-12-28T03:01:17.599796-05:00 | --- SUMMARY ---
-2026-12-28T03:01:17.599796-05:00 | Files processed: 0
-2026-12-28T03:01:17.599796-05:00 | STATUS: FAILED | nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
-2026-12-28T03:01:17.599796-05:00 | FATAL ERROR: DRatings scrape failed for: nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
-Traceback (most recent call last):
-  File "G:\basketball\docs\win\basketball\scripts\00_intake\basketball_drat_scraper_core.py", line 1486, in main
-    raise RuntimeError(
-RuntimeError: DRatings scrape failed for: nba: DRatings nba failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/nba-basketball-predictions/; verify access from the GitHub Actions runner; ncaa: DRatings ncaa failed at navigate (HTTP 403, attempt 1): DRatings denied access (HTTP 403) to https://www.dratings.com/predictor/ncaa-basketball-predictions/; verify access from the GitHub Actions runner
-
-2026-12-28T03:01:17.599796-05:00 | STATUS: FAILED
+=== basketball_drat_scraper RUN 2026-12-28T08:14:27.523554-05:00 ===
+2026-12-28T08:14:27.524908-05:00 | SEASON GATE | date=2026_12_28 | config=docs/win/basketball/config/season_dates.yaml | active=nba,ncaa | skipped=wnba | force_all=0
+2026-12-28T08:14:27.964355-05:00 | Scraping NBA
+2026-12-28T08:14:28.860846-05:00 | DRATINGS RESPONSE | sport=nba | attempt=1 | status=200 | url=https://www.dratings.com/predictor/nba-basketball-predictions/
+2026-12-28T08:14:29.004828-05:00 | DRATINGS TABLE READY | sport=nba | attempt=1 | status=200
+2026-12-28T08:14:29.010564-05:00 | RAW TABLE ROW | idx=0 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n07:40 PM", "New Orleans Pelicans (8-25)\nToronto Raptors (12-19)", "37.2%\n62.8%", "+158\n-170", "+4\u00bd-108\n-4-110", "111.3\n115.4", "226.7", "o223\u00bd-109\nu224-110", "", ""]
+2026-12-28T08:14:29.010696-05:00 | RAW TABLE ROW | idx=1 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n08:10 PM", "Cleveland Cavaliers (14-17)\nBoston Celtics (23-8)", "21.0%\n79.0%", "+330\n-400", "+10\u00bd-110\n-10\u00bd-107", "107.5\n116.2", "223.7", "o222\u00bd-110\nu222\u00bd-106", "", ""]
+2026-12-28T08:14:29.010777-05:00 | RAW TABLE ROW | idx=2 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n09:10 PM", "Golden State Warriors (15-16)\nPhoenix Suns (15-16)", "25.5%\n74.5%", "+320\n-360", "+9\u00bd-110\n-9\u00bd-108", "108.2\n115.8", "224.0", "o218\u00bd-110\nu219\u00bd-114", "", ""]
+2026-12-28T08:14:29.010847-05:00 | RAW TABLE ROW | idx=3 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n10:40 PM", "Minnesota Timberwolves (21-11)\nDenver Nuggets (17-12)", "51.3%\n48.7%", "+185\n-209", "+5\u00bd-110\n-5\u00bd-104", "114.6\n114.0", "228.6", "o231-110\nu231\u00bd-112", "", ""]
+2026-12-28T08:14:29.010919-05:00 | RAW TABLE ROW | idx=4 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n09:10 PM", "Memphis Grizzlies\nLos Angeles Lakers", "45.8%\n54.2%", "+105\n-120", "+2-110\n-1\u00bd-110", "98\n110", "-0.63885", "-0.61170"]
+2026-12-28T08:14:29.010988-05:00 | RAW TABLE ROW | idx=5 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n09:10 PM", "Philadelphia 76ers\nLos Angeles Clippers", "73.9%\n26.1%", "-500\n+450", "-11\u00bd-102\n+11\u00bd-105", "119\n117", "-0.19737", "-0.30312"]
+2026-12-28T08:14:29.011047-05:00 | RAW TABLE ROW | idx=6 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n08:40 PM", "Minnesota Timberwolves\nGolden State Warriors", "54.2%\n45.8%", "+100\n-110", "+1\u00bd-110\n+0-110", "104\n105", "-0.67015", "-0.78021"]
+2026-12-28T08:14:29.011112-05:00 | RAW TABLE ROW | idx=7 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n08:10 PM", "Indiana Pacers\nDenver Nuggets", "19.5%\n80.5%", "+400\n-500", "+12-110\n-11\u00bd-110", "102\n125", "-0.21511", "-0.21680"]
+2026-12-28T08:14:29.011177-05:00 | RAW TABLE ROW | idx=8 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n07:10 PM", "Portland Trail Blazers\nDetroit Pistons", "45.6%\n54.4%", "+110\n-120", "+2-110\n-1\u00bd-110", "97\n104", "-0.62755", "-0.60816"]
+2026-12-28T08:14:29.011258-05:00 | RAW TABLE ROW | idx=9 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n07:10 PM", "Atlanta Hawks\nSan Antonio Spurs", "32.6%\n67.4%", "+165\n-180", "+5-110\n-5-105", "96\n132", "-0.46185", "-0.39500"]
+2026-12-28T08:14:29.011329-05:00 | RAW TABLE ROW | idx=10 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n06:10 PM", "Brooklyn Nets\nNew York Knicks", "20.2%\n79.8%", "+350\n-420", "+11\u00bd-117\n-10\u00bd-110", "106\n115", "-0.24305", "-0.22580"]
+2026-12-28T08:14:29.011398-05:00 | RAW TABLE ROW | idx=11 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n06:10 PM", "Washington Wizards\nCleveland Cavaliers", "24.1%\n75.9%", "+310\n-370", "+10\u00bd-105\n-10-110", "104\n123", "-0.26989", "-0.27577"]
+2026-12-28T08:14:29.011466-05:00 | RAW TABLE ROW | idx=12 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n06:10 PM", "Utah Jazz\nSacramento Kings", "53.5%\n46.5%", "-150\n+130", "-2\u00bd-110\n+3-110", "122\n117", "-0.54502", "-0.62562"]
+2026-12-28T08:14:29.011593-05:00 | RAW TABLE ROW | idx=13 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n06:10 PM", "Milwaukee Bucks\nOrlando Magic", "27.7%\n72.3%", "+270\n-310", "+8\u00bd-105\n-8\u00bd-110", "92\n113", "-0.30562", "-0.32490"]
+2026-12-28T08:14:29.011651-05:00 | RAW TABLE ROW | idx=14 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n06:10 PM", "Charlotte Hornets\nMiami Heat", "23.3%\n76.7%", "+360\n-400", "+11-105\n-10\u00bd-106", "129\n123", "-1.54332", "-1.45676"]
+2026-12-28T08:14:29.011706-05:00 | RAW TABLE ROW | idx=15 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/27/2026\n03:40 PM", "Oklahoma City Thunder\nHouston Rockets", "13.7%\n86.3%", "+850\n-1350", "+17\u00bd-102\n-17\u00bd-109", "119\n102", "-2.28701", "-1.98479"]
+2026-12-28T08:14:29.011757-05:00 | RAW TABLE ROW | idx=16 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/26/2026\n10:40 PM", "Memphis Grizzlies\nLos Angeles Clippers", "72.2%\n27.8%", "-400\n+330", "-9\u00bd-110\n+9\u00bd-102", "122\n100", "-0.25519", "-0.32630"]
+2026-12-28T08:14:29.011810-05:00 | RAW TABLE ROW | idx=17 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/26/2026\n08:10 PM", "Detroit Pistons\nChicago Bulls", "57.6%\n42.4%", "-180\n+160", "-4\u00bd-110\n+4\u00bd-105", "115\n106", "-0.46893", "-0.55146"]
+2026-12-28T08:14:29.011861-05:00 | RAW TABLE ROW | idx=18 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/26/2026\n08:10 PM", "Phoenix Suns\nDallas Mavericks", "42.2%\n57.8%", "+130\n-140", "+3-110\n-2\u00bd-110", "109\n117", "-0.55696", "-0.54849"]
+2026-12-28T08:14:29.011910-05:00 | RAW TABLE ROW | idx=19 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/26/2026\n07:10 PM", "Toronto Raptors\nOrlando Magic", "42.0%\n58.0%", "+155\n-165", "+4-110\n-4-110", "84\n94", "-0.48848", "-0.54540"]
+2026-12-28T08:14:29.011967-05:00 | RAW TABLE ROW | idx=20 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["Sportsbooks", "12", "10-2 (0.833)", "0", "-0.67113", ""]
+2026-12-28T08:14:29.012016-05:00 | RAW TABLE ROW | idx=21 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["Sportsbooks", "12", "10-2 (0.833)", "0", "-0.66707", ""]
+2026-12-28T08:14:29.012069-05:00 | RAW TABLE ROW | idx=22 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["DRatings", "12", "9-3 (0.750)", "0", "-0.65072", "0.01635"]
+2026-12-28T08:14:29.012115-05:00 | RAW ROWS | sport=nba | count=23
+2026-12-28T08:14:29.027347-05:00 | NEW PREGAME PREDICTION | sport=nba | game=('nba', '12/28/2026', 'new orleans pelicans', 'toronto raptors')
+2026-12-28T08:14:29.027603-05:00 | NEW PREGAME PREDICTION | sport=nba | game=('nba', '12/28/2026', 'cleveland cavaliers', 'boston celtics')
+2026-12-28T08:14:29.027805-05:00 | NEW PREGAME PREDICTION | sport=nba | game=('nba', '12/28/2026', 'golden state warriors', 'phoenix suns')
+2026-12-28T08:14:29.027993-05:00 | NEW PREGAME PREDICTION | sport=nba | game=('nba', '12/28/2026', 'minnesota timberwolves', 'denver nuggets')
+2026-12-28T08:14:29.028066-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Memphis Grizzlies
+Los Angeles Lakers
+2026-12-28T08:14:29.028116-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Philadelphia 76ers
+Los Angeles Clippers
+2026-12-28T08:14:29.028155-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Minnesota Timberwolves
+Golden State Warriors
+2026-12-28T08:14:29.028198-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Indiana Pacers
+Denver Nuggets
+2026-12-28T08:14:29.028235-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Portland Trail Blazers
+Detroit Pistons
+2026-12-28T08:14:29.028271-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Atlanta Hawks
+San Antonio Spurs
+2026-12-28T08:14:29.028306-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Brooklyn Nets
+New York Knicks
+2026-12-28T08:14:29.028342-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Washington Wizards
+Cleveland Cavaliers
+2026-12-28T08:14:29.028377-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Utah Jazz
+Sacramento Kings
+2026-12-28T08:14:29.028411-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Milwaukee Bucks
+Orlando Magic
+2026-12-28T08:14:29.028446-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Charlotte Hornets
+Miami Heat
+2026-12-28T08:14:29.028498-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Oklahoma City Thunder
+Houston Rockets
+2026-12-28T08:14:29.028538-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Memphis Grizzlies
+Los Angeles Clippers
+2026-12-28T08:14:29.028573-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Detroit Pistons
+Chicago Bulls
+2026-12-28T08:14:29.028608-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Phoenix Suns
+Dallas Mavericks
+2026-12-28T08:14:29.028643-05:00 | PREGAME PREDICTION PROTECTED | sport=nba | section=completed | teams=Toronto Raptors
+Orlando Magic
+2026-12-28T08:14:29.029118-05:00 | WROTE docs/win/basketball/00_intake/drat_raw/nba/2026_12_28_nba_raw.json (4 games)
+2026-12-28T08:14:29.029183-05:00 | SCRAPE SUMMARY | sport=nba | existing=0 | final=4 | new=4 | updated=0 | unchanged=0 | protected_live=0 | protected_completed=16 | protected_unknown=0 | invalid=0 | stale=0
+2026-12-28T08:14:32.177399-05:00 | Scraping NCAA
+2026-12-28T08:14:33.065566-05:00 | DRATINGS RESPONSE | sport=ncaa | attempt=1 | status=200 | url=https://www.dratings.com/predictor/ncaa-basketball-predictions/
+2026-12-28T08:14:33.195530-05:00 | DRATINGS TABLE READY | sport=ncaa | attempt=1 | status=200
+2026-12-28T08:14:33.203764-05:00 | RAW TABLE ROW | idx=0 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n05:00 PM", "Charleston Southern Buccaneers (7-8)\nOld Dominion Monarchs (10-4)", "12.9%\n87.1%", "+600\n-900", "+12\u00bd-110\n-12\u00bd-110", "68.5\n79.8", "148.3", "o144\u00bd-110\nu144\u00bd-110", "", ""]
+2026-12-28T08:14:33.203897-05:00 | RAW TABLE ROW | idx=1 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n07:00 PM", "Gardner Webb Runnin' Bulldogs (4-10)\nKentucky Wildcats (10-3)", "0.2%\n99.8%", "", "+30\u00bd-110\n-30\u00bd-110", "57.4\n95.2", "152.6", "o146\u00bd-110\nu146\u00bd-110", "", ""]
+2026-12-28T08:14:33.203975-05:00 | RAW TABLE ROW | idx=2 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n07:00 PM", "Jackson State Tigers (2-11)\nOle Miss Rebels (12-1)", "0.4%\n99.6%", "", "+34\u00bd-110\n-34\u00bd-110", "58.7\n92.6", "151.3", "o141\u00bd-110\nu141\u00bd-110", "", ""]
+2026-12-28T08:14:33.204042-05:00 | RAW TABLE ROW | idx=3 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n07:30 PM", "Campbell Fighting Camels (6-7)\nMississippi State Bulldogs (9-4)", "4.4%\n95.6%", "+1600\n-2800", "+18\u00bd-110\n-18-110", "67.8\n85.8", "153.6", "o153-110\nu153\u00bd-110", "", ""]
+2026-12-28T08:14:33.204100-05:00 | RAW TABLE ROW | idx=4 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n07:30 PM", "MS Valley State Delta Devils (0-12)\nTexas Tech Red Raiders (9-3)", "0.1%\n99.9%", "", "+37\u00bd-110\n-37\u00bd-110", "51.5\n93.7", "145.2", "o133\u00bd-110\nu133\u00bd-110", "", ""]
+2026-12-28T08:14:33.204156-05:00 | RAW TABLE ROW | idx=5 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n07:30 PM", "Stetson Hatters (4-10)\nCentral Arkansas Bears (10-4)", "7.3%\n92.7%", "+700\n-1100", "+14\u00bd-110\n-14\u00bd-110", "69.4\n84.4", "153.8", "o156\u00bd-110\nu156\u00bd-110", "", ""]
+2026-12-28T08:14:33.204213-05:00 | RAW TABLE ROW | idx=6 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n08:00 PM", "Washington State Cougars (6-9)\nLSU Tigers (13-0)", "0.6%\n99.4%", "+1700\n-4200", "+20\u00bd-110\n-20-110", "62.8\n93.4", "156.2", "o152\u00bd-110\nu152\u00bd-110", "", ""]
+2026-12-28T08:14:33.204267-05:00 | RAW TABLE ROW | idx=7 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n08:00 PM", "Louisiana Monroe Warhawks (3-11)\nOklahoma Sooners (8-5)", "1.4%\n98.6%", "", "+28-110\n-27\u00bd-110", "62.9\n89.0", "151.9", "o142-110\nu143-110", "", ""]
+2026-12-28T08:14:33.204321-05:00 | RAW TABLE ROW | idx=8 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n08:00 PM", "West Florida Argonauts (4-11)\nTarleton State Texans (9-5)", "12.9%\n87.1%", "+240\n-305", "+7\u00bd-110\n-7\u00bd-110", "65.9\n77.3", "143.2", "o142\u00bd-110\nu142\u00bd-110", "", ""]
+2026-12-28T08:14:33.204390-05:00 | RAW TABLE ROW | idx=9 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n09:00 PM", "Incarnate Word Cardinals (2-12)\nArizona Wildcats (11-2)", "0.5%\n99.5%", "", "+36\u00bd-110\n-36\u00bd-110", "61.7\n92.7", "154.4", "o151\u00bd-110\nu151\u00bd-110", "", ""]
+2026-12-28T08:14:33.204447-05:00 | RAW TABLE ROW | idx=10 | section=upcoming | cell_count=10 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Points", "Total\nPoints", "Best\nO/U", "Bet\nValue", "More Details"] | cells=["12/28/2026\n10:00 PM", "Cornell Big Red (8-5)\nWashington Huskies (7-6)", "9.5%\n90.5%", "+825\n-1100", "+14\u00bd-110\n-14\u00bd-110", "73.6\n86.7", "160.3", "o159-110\nu159\u00bd-110", "", ""]
+2026-12-28T08:14:33.204518-05:00 | RAW TABLE ROW | idx=11 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n08:10 PM", "St. John's Red Storm\nSeton Hall Pirates", "75.7%\n24.3%", "-320\n+280", "-7\u00bd-110\n+8-110", "75\n68", "-0.29670", "-0.27904"]
+2026-12-28T08:14:33.204575-05:00 | RAW TABLE ROW | idx=12 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n08:00 PM", "Idaho Vandals\nArizona State Sun Devils", "3.6%\n96.4%", "+2500\n-6000", "+22\u00bd-110\n-21\u00bd-110", "60\n72", "-0.03836", "-0.03680"]
+2026-12-28T08:14:33.204629-05:00 | RAW TABLE ROW | idx=13 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n07:00 PM", "Southeastern Louisiana Lions\nDayton Flyers", "7.2%\n92.8%", "+1050\n-1800", "+16-110\n-15-110", "54\n71", "-0.08782", "-0.07440"]
+2026-12-28T08:14:33.204680-05:00 | RAW TABLE ROW | idx=14 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n06:10 PM", "Oregon State Beavers\nSanta Clara Broncos", "59.7%\n40.3%", "-155\n+150", "-3-110\n+3-110", "85\n100", "-0.92410", "-0.90927"]
+2026-12-28T08:14:33.204733-05:00 | RAW TABLE ROW | idx=15 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n06:00 PM", "Marquette Golden Eagles\nButler Bulldogs", "76.2%\n23.8%", "-330\n+290", "-7\u00bd-110\n+7\u00bd-110", "80\n77", "-0.28827", "-0.27142"]
+2026-12-28T08:14:33.204784-05:00 | RAW TABLE ROW | idx=16 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n03:30 PM", "New Mexico Lobos\nBoise State Broncos", "60.8%\n39.2%", "-155\n+140", "-3-110\n+3-110", "73\n61", "-0.52206", "-0.49776"]
+2026-12-28T08:14:33.204835-05:00 | RAW TABLE ROW | idx=17 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n03:03 PM", "Georgetown Hoyas\nConnecticut Huskies", "12.5%\n87.5%", "+750\n-1000", "+14-110\n-13-110", "63\n87", "-0.12170", "-0.13344"]
+2026-12-28T08:14:33.204887-05:00 | RAW TABLE ROW | idx=18 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n02:00 PM", "Ohio Bobcats\nRobert Morris Colonials", "71.7%\n28.3%", "-270\n+235", "-6\u00bd-110\n+6\u00bd-110", "92\n74", "-0.34293", "-0.33241"]
+2026-12-28T08:14:33.204938-05:00 | RAW TABLE ROW | idx=19 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n01:00 PM", "NJIT Highlanders\nWagner Seahawks", "39.1%\n60.9%", "+190\n-200", "+5\u00bd-110\n-4\u00bd-110", "69\n71", "-0.41690", "-0.49574"]
+2026-12-28T08:14:33.204995-05:00 | RAW TABLE ROW | idx=20 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/23/2026\n12:00 AM", "Alabama State Hornets\nHawaii Rainbow Warriors", "3.2%\n96.8%", "+2500\n-10000", "+23\u00bd-110\n-22\u00bd-110", "67\n79", "-0.03811", "-0.03222"]
+2026-12-28T08:14:33.205048-05:00 | RAW TABLE ROW | idx=21 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/22/2026\n10:10 PM", "Western Michigan Broncos\nUSC Trojans", "3.6%\n96.4%", "+2050\n-6200", "+22-110\n-21\u00bd-110", "62\n82", "-0.04618", "-0.03711"]
+2026-12-28T08:14:33.205099-05:00 | RAW TABLE ROW | idx=22 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/22/2026\n10:00 PM", "Pacific Tigers\nSacramento State Hornets", "59.7%\n40.3%", "-115\n+110", "-1-110\n+1\u00bd-110", "83\n75", "-0.63673", "-0.51524"]
+2026-12-28T08:14:33.205150-05:00 | RAW TABLE ROW | idx=23 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/22/2026\n10:00 PM", "North Dakota State Bison\nCal State Northridge Matadors", "32.0%\n68.0%", "+222\n-260", "+6\u00bd-110\n-5\u00bd-110", "74\n90", "-0.35768", "-0.38502"]
+2026-12-28T08:14:33.205202-05:00 | RAW TABLE ROW | idx=24 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/22/2026\n10:00 PM", "Cal Poly Mustangs\nUNLV Rebels", "13.8%\n86.2%", "+525\n-650", "+11\u00bd-110\n-10\u00bd-110", "89\n92", "-0.16941", "-0.14821"]
+2026-12-28T08:14:33.205253-05:00 | RAW TABLE ROW | idx=25 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/22/2026\n10:00 PM", "UC Davis Aggies\nSeattle Redhawks", "10.0%\n90.0%", "+1100\n-1950", "+17-110\n-16-110", "71\n85", "-0.08398", "-0.10568"]
+2026-12-28T08:14:33.205304-05:00 | RAW TABLE ROW | idx=26 | section=completed | cell_count=8 | headers=["Time", "Teams", "Win", "Best\nML", "Best\nSpread", "Final\nPoints", "Sportsbook\nLog Loss", "DRatings\nLog Loss"] | cells=["12/22/2026\n10:00 PM", "Eastern Washington Eagles\nWashington State Cougars", "32.7%\n67.3%", "+185\n-210", "+5-110\n-5-110", "59\n65", "-0.41737", "-0.39598"]
+2026-12-28T08:14:33.205354-05:00 | RAW TABLE ROW | idx=27 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["Sportsbooks", "0", "0-0 (0.000)", "0", "", ""]
+2026-12-28T08:14:33.205405-05:00 | RAW TABLE ROW | idx=28 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["Sportsbooks", "0", "0-0 (0.000)", "0", "", ""]
+2026-12-28T08:14:33.205454-05:00 | RAW TABLE ROW | idx=29 | section=completed | cell_count=6 | headers=["", "Games", "Record (Pct)", "No Pick", "Log Loss", "+/-"] | cells=["DRatings", "0", "0-0 (0.000)", "0", "", ""]
+2026-12-28T08:14:33.205512-05:00 | RAW ROWS | sport=ncaa | count=30
+2026-12-28T08:14:33.205782-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'charleston southern buccaneers', 'old dominion monarchs')
+2026-12-28T08:14:33.205965-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', "gardner webb runnin' bulldogs", 'kentucky wildcats')
+2026-12-28T08:14:33.206135-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'jackson state tigers', 'ole miss rebels')
+2026-12-28T08:14:33.206322-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'campbell fighting camels', 'mississippi state bulldogs')
+2026-12-28T08:14:33.206501-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'ms valley state delta devils', 'texas tech red raiders')
+2026-12-28T08:14:33.206670-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'stetson hatters', 'central arkansas bears')
+2026-12-28T08:14:33.206833-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'washington state cougars', 'lsu tigers')
+2026-12-28T08:14:33.206987-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'louisiana monroe warhawks', 'oklahoma sooners')
+2026-12-28T08:14:33.207142-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'west florida argonauts', 'tarleton state texans')
+2026-12-28T08:14:33.207294-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'incarnate word cardinals', 'arizona wildcats')
+2026-12-28T08:14:33.207449-05:00 | NEW PREGAME PREDICTION | sport=ncaa | game=('ncaa', '12/28/2026', 'cornell big red', 'washington huskies')
+2026-12-28T08:14:33.207516-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=St. John's Red Storm
+Seton Hall Pirates
+2026-12-28T08:14:33.207561-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Idaho Vandals
+Arizona State Sun Devils
+2026-12-28T08:14:33.207600-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Southeastern Louisiana Lions
+Dayton Flyers
+2026-12-28T08:14:33.207638-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Oregon State Beavers
+Santa Clara Broncos
+2026-12-28T08:14:33.207675-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Marquette Golden Eagles
+Butler Bulldogs
+2026-12-28T08:14:33.207714-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=New Mexico Lobos
+Boise State Broncos
+2026-12-28T08:14:33.207754-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Georgetown Hoyas
+Connecticut Huskies
+2026-12-28T08:14:33.207794-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Ohio Bobcats
+Robert Morris Colonials
+2026-12-28T08:14:33.207831-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=NJIT Highlanders
+Wagner Seahawks
+2026-12-28T08:14:33.207868-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Alabama State Hornets
+Hawaii Rainbow Warriors
+2026-12-28T08:14:33.207908-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Western Michigan Broncos
+USC Trojans
+2026-12-28T08:14:33.207946-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Pacific Tigers
+Sacramento State Hornets
+2026-12-28T08:14:33.207983-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=North Dakota State Bison
+Cal State Northridge Matadors
+2026-12-28T08:14:33.208021-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Cal Poly Mustangs
+UNLV Rebels
+2026-12-28T08:14:33.208058-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=UC Davis Aggies
+Seattle Redhawks
+2026-12-28T08:14:33.208095-05:00 | PREGAME PREDICTION PROTECTED | sport=ncaa | section=completed | teams=Eastern Washington Eagles
+Washington State Cougars
+2026-12-28T08:14:33.208991-05:00 | WROTE docs/win/basketball/00_intake/drat_raw/ncaam/2026_12_28_ncaam_raw.json (11 games)
+2026-12-28T08:14:33.209054-05:00 | SCRAPE SUMMARY | sport=ncaa | existing=0 | final=11 | new=11 | updated=0 | unchanged=0 | protected_live=0 | protected_completed=16 | protected_unknown=0 | invalid=0 | stale=0
+2026-12-28T08:14:36.212317-05:00 | --- SUMMARY ---
+2026-12-28T08:14:36.212440-05:00 | Files processed: 2
+2026-12-28T08:14:36.212521-05:00 | FILE: docs/win/basketball/00_intake/drat_raw/nba/2026_12_28_nba_raw.json (4 games)
+2026-12-28T08:14:36.212569-05:00 | FILE: docs/win/basketball/00_intake/drat_raw/ncaam/2026_12_28_ncaam_raw.json (11 games)
+2026-12-28T08:14:36.212611-05:00 | STATUS: SUCCESS
