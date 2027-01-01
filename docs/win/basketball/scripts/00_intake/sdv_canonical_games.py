@@ -1571,7 +1571,7 @@ def build_league(
     *,
     internal_season: int | None = None,
     allow_cached_on_fetch_error: bool = True,
-) -> Path:
+) -> Path | None:
     if league not in LEAGUES:
         raise ValueError(
             f"Unsupported league: {league}"
@@ -1611,7 +1611,7 @@ def build_league(
     # WNBA_2027_SEASON_REFRESH_HOOK_V1
     if league == "wnba" and int(internal) == 2027:
         from wnba_sdv_2027_refresh import refresh as _wnba_2027_refresh
-        _wnba_2027_refresh(Path.cwd())
+        _wnba_2027_result = _wnba_2027_refresh(Path.cwd())
         _wnba_2027_canonical = output_path("wnba", 2027)
         if _wnba_2027_canonical.is_file():
             # avoids truncated season-wide SDV fetch
@@ -1645,6 +1645,17 @@ def build_league(
             )
 
             return _wnba_2027_canonical
+
+        # No canonical file is expected before the first refresh window.
+        # Only the explicit preseason status is non-fatal; other missing
+        # schedules and refresh failures must still fail validation.
+        if _wnba_2027_result.get("status") == "preseason_no_window":
+            log(
+                "FETCH SKIPPED | league=WNBA "
+                "reason=preseason_no_window"
+            )
+            return None
+
         raise RuntimeError("WNBA 2027 scoreboard has no regular/playoff schedule yet")
 
     # A corrupted existing cache must not be used as a
@@ -1835,9 +1846,9 @@ def build_current_canonical_games(
 
     try:
         for league in selected:
-            paths.append(
-                build_league(league)
-            )
+            path = build_league(league)
+            if path is not None:
+                paths.append(path)
 
     except Exception as exc:
         log(f"FATAL: {exc}")
