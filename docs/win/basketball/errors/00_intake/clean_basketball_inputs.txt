@@ -1,99 +1,99 @@
-=== clean_basketball_inputs RUN 2026-12-31T15:15:01.069772 ===
-2026-12-31T15:15:01.070910 | INFO | Starting basketball input cleanup
-2026-12-31T15:15:01.070932 | INFO | Model config: docs/win/basketball/config/model_config.yaml
-2026-12-31T15:15:01.070942 | INFO | Dynamic bias state: docs/win/basketball/config/rolling_bias_state.yaml
-2026-12-31T15:15:01.070952 | INFO | Odds cleanup active: blanks only the affected market; does not drop entire games
-2026-12-31T15:15:01.070960 | INFO | Missing market odds are treated as unavailable market, not bad game
-2026-12-31T15:15:01.070968 | INFO | Hold-based odds filtering removed
-2026-12-31T15:15:01.070976 | INFO | Spread outlier fix active: sportsbook home_spread is converted to model-margin convention using -home_spread
-2026-12-31T15:15:01.070987 | INFO | Outlier cleanup active: blanks only affected sportsbook market fields; prediction rows are retained
-2026-12-31T15:15:01.070996 | INFO | Historical cleaned predictions are preserved; current dynamic bias is only applied to current/future raw predictions
-2026-12-31T15:15:01.071018 | INFO | League logs: {'NBA': PosixPath('docs/win/basketball/errors/00_intake/clean_basketball_inputs_nba.txt'), 'NCAAM': PosixPath('docs/win/basketball/errors/00_intake/clean_basketball_inputs_ncaam.txt'), 'WNBA': PosixPath('docs/win/basketball/errors/00_intake/clean_basketball_inputs_wnba.txt')}
-2026-12-31T15:15:01.077401 | INFO | Production prediction source: ensemble
-2026-12-31T15:15:01.093293 | INFO | Bias state accepted: generated_at_utc=2026-12-31T15:14:59+00:00 age_hours=0.00 run_status=success_with_warnings
-2026-12-31T15:15:01.181297 | LOADED | predictions_files=253 sportsbook_files=249
-2026-12-31T15:15:01.505469 | 
-2026-12-31T15:15:01.505479 | ============================================================
-2026-12-31T15:15:01.505487 | SUMMARY
-2026-12-31T15:15:01.505495 | ============================================================
-2026-12-31T15:15:01.505504 | 
-2026-12-31T15:15:01.505513 | --- NBA ---
-2026-12-31T15:15:01.505521 | prediction_files_loaded              : 66
-2026-12-31T15:15:01.505530 | sportsbook_files_loaded              : 68
-2026-12-31T15:15:01.505538 | bad_ml_market_rows_blanked           : 31
-2026-12-31T15:15:01.505546 | bad_total_market_rows_blanked        : 34
-2026-12-31T15:15:01.505553 | bad_spread_market_rows_blanked       : 34
-2026-12-31T15:15:01.505561 | bad_odds_market_rows_blanked_total   : 99
-2026-12-31T15:15:01.505569 | bad_total_line_rows_blanked          : 0
-2026-12-31T15:15:01.505577 | bad_spread_line_rows_blanked         : 0
-2026-12-31T15:15:01.505585 | bad_line_rows_blanked_total          : 0
-2026-12-31T15:15:01.505593 | spread_outlier_events_found          : 0
-2026-12-31T15:15:01.505601 | total_outlier_events_found           : 0
-2026-12-31T15:15:01.505609 | sportsbook_outlier_market_rows_blanked: 0
-2026-12-31T15:15:01.505617 | historical_cleaned_files_preserved   : 65
-2026-12-31T15:15:01.505625 | historical_raw_missing_cleaned_skipped: 3
-2026-12-31T15:15:01.505633 | prediction_duplicate_keys_kept_last  : 0
-2026-12-31T15:15:01.505642 | prediction_rows_removed              : 0
-2026-12-31T15:15:01.505650 | sportsbook_rows_removed              : 0
-2026-12-31T15:15:01.505658 | bias_files_with_adjusted_rows        : 1
-2026-12-31T15:15:01.505666 | bias_rows_adjusted                   : 9
-2026-12-31T15:15:01.505674 | prediction_files_written             : 66
-2026-12-31T15:15:01.505682 | prediction_rows_written              : 487
-2026-12-31T15:15:01.505690 | sportsbook_files_written             : 68
-2026-12-31T15:15:01.505699 | sportsbook_rows_written              : 505
-2026-12-31T15:15:01.505707 | league_detail_log                    : docs/win/basketball/errors/00_intake/clean_basketball_inputs_nba.txt
-2026-12-31T15:15:01.505717 | 
-2026-12-31T15:15:01.505725 | --- NCAAM ---
-2026-12-31T15:15:01.505733 | prediction_files_loaded              : 54
-2026-12-31T15:15:01.505741 | sportsbook_files_loaded              : 56
-2026-12-31T15:15:01.505749 | bad_ml_market_rows_blanked           : 905
-2026-12-31T15:15:01.505757 | bad_total_market_rows_blanked        : 615
-2026-12-31T15:15:01.505768 | bad_spread_market_rows_blanked       : 618
-2026-12-31T15:15:01.505776 | bad_odds_market_rows_blanked_total   : 2138
-2026-12-31T15:15:01.505783 | bad_total_line_rows_blanked          : 0
-2026-12-31T15:15:01.505791 | bad_spread_line_rows_blanked         : 0
-2026-12-31T15:15:01.505798 | bad_line_rows_blanked_total          : 0
-2026-12-31T15:15:01.505806 | spread_outlier_events_found          : 4
-2026-12-31T15:15:01.505813 | total_outlier_events_found           : 0
-2026-12-31T15:15:01.505821 | sportsbook_outlier_market_rows_blanked: 4
-2026-12-31T15:15:01.505828 | historical_cleaned_files_preserved   : 53
-2026-12-31T15:15:01.505836 | historical_raw_missing_cleaned_skipped: 3
-2026-12-31T15:15:01.505844 | prediction_duplicate_keys_kept_last  : 0
-2026-12-31T15:15:01.505852 | prediction_rows_removed              : 101
-2026-12-31T15:15:01.505860 | sportsbook_rows_removed              : 0
-2026-12-31T15:15:01.505868 | bias_files_with_adjusted_rows        : 1
-2026-12-31T15:15:01.505875 | bias_rows_adjusted                   : 41
-2026-12-31T15:15:01.505883 | prediction_files_written             : 54
-2026-12-31T15:15:01.505891 | prediction_rows_written              : 2177
-2026-12-31T15:15:01.505898 | sportsbook_files_written             : 56
-2026-12-31T15:15:01.505906 | sportsbook_rows_written              : 2946
-2026-12-31T15:15:01.505914 | league_detail_log                    : docs/win/basketball/errors/00_intake/clean_basketball_inputs_ncaam.txt
-2026-12-31T15:15:01.505923 | 
-2026-12-31T15:15:01.505930 | --- WNBA ---
-2026-12-31T15:15:01.505938 | prediction_files_loaded              : 116
-2026-12-31T15:15:01.505946 | sportsbook_files_loaded              : 125
-2026-12-31T15:15:01.505953 | bad_ml_market_rows_blanked           : 32
-2026-12-31T15:15:01.505961 | bad_total_market_rows_blanked        : 31
-2026-12-31T15:15:01.505969 | bad_spread_market_rows_blanked       : 32
-2026-12-31T15:15:01.505976 | bad_odds_market_rows_blanked_total   : 95
-2026-12-31T15:15:01.505984 | bad_total_line_rows_blanked          : 0
-2026-12-31T15:15:01.505991 | bad_spread_line_rows_blanked         : 0
-2026-12-31T15:15:01.505999 | bad_line_rows_blanked_total          : 0
-2026-12-31T15:15:01.506007 | spread_outlier_events_found          : 0
-2026-12-31T15:15:01.506014 | total_outlier_events_found           : 0
-2026-12-31T15:15:01.506022 | sportsbook_outlier_market_rows_blanked: 0
-2026-12-31T15:15:01.506030 | historical_cleaned_files_preserved   : 116
-2026-12-31T15:15:01.506037 | historical_raw_missing_cleaned_skipped: 11
-2026-12-31T15:15:01.506045 | prediction_duplicate_keys_kept_last  : 0
-2026-12-31T15:15:01.506053 | prediction_rows_removed              : 2
-2026-12-31T15:15:01.506061 | sportsbook_rows_removed              : 0
-2026-12-31T15:15:01.506069 | bias_files_with_adjusted_rows        : 0
-2026-12-31T15:15:01.506077 | bias_rows_adjusted                   : 0
-2026-12-31T15:15:01.506085 | prediction_files_written             : 116
-2026-12-31T15:15:01.506092 | prediction_rows_written              : 326
-2026-12-31T15:15:01.506100 | sportsbook_files_written             : 125
-2026-12-31T15:15:01.506108 | sportsbook_rows_written              : 346
-2026-12-31T15:15:01.506115 | league_detail_log                    : docs/win/basketball/errors/00_intake/clean_basketball_inputs_wnba.txt
-2026-12-31T15:15:01.506123 | 
-2026-12-31T15:15:01.506131 | STATUS: SUCCESS
-2026-12-31T15:15:01.506139 | ============================================================
+=== clean_basketball_inputs RUN 2027-01-01T16:18:44.183837 ===
+2027-01-01T16:18:44.184648 | INFO | Starting basketball input cleanup
+2027-01-01T16:18:44.184696 | INFO | Model config: docs/win/basketball/config/model_config.yaml
+2027-01-01T16:18:44.184733 | INFO | Dynamic bias state: docs/win/basketball/config/rolling_bias_state.yaml
+2027-01-01T16:18:44.184756 | INFO | Odds cleanup active: blanks only the affected market; does not drop entire games
+2027-01-01T16:18:44.184775 | INFO | Missing market odds are treated as unavailable market, not bad game
+2027-01-01T16:18:44.184793 | INFO | Hold-based odds filtering removed
+2027-01-01T16:18:44.184810 | INFO | Spread outlier fix active: sportsbook home_spread is converted to model-margin convention using -home_spread
+2027-01-01T16:18:44.184830 | INFO | Outlier cleanup active: blanks only affected sportsbook market fields; prediction rows are retained
+2027-01-01T16:18:44.184849 | INFO | Historical cleaned predictions are preserved; current dynamic bias is only applied to current/future raw predictions
+2027-01-01T16:18:44.184881 | INFO | League logs: {'NBA': PosixPath('docs/win/basketball/errors/00_intake/clean_basketball_inputs_nba.txt'), 'NCAAM': PosixPath('docs/win/basketball/errors/00_intake/clean_basketball_inputs_ncaam.txt'), 'WNBA': PosixPath('docs/win/basketball/errors/00_intake/clean_basketball_inputs_wnba.txt')}
+2027-01-01T16:18:44.193031 | INFO | Production prediction source: ensemble
+2027-01-01T16:18:44.213873 | INFO | Bias state accepted: generated_at_utc=2027-01-01T16:18:41+00:00 age_hours=0.00 run_status=success_with_warnings
+2027-01-01T16:18:44.333054 | LOADED | predictions_files=255 sportsbook_files=251
+2027-01-01T16:18:44.750457 | 
+2027-01-01T16:18:44.750475 | ============================================================
+2027-01-01T16:18:44.750493 | SUMMARY
+2027-01-01T16:18:44.750510 | ============================================================
+2027-01-01T16:18:44.750529 | 
+2027-01-01T16:18:44.750570 | --- NBA ---
+2027-01-01T16:18:44.750591 | prediction_files_loaded              : 67
+2027-01-01T16:18:44.750609 | sportsbook_files_loaded              : 69
+2027-01-01T16:18:44.750627 | bad_ml_market_rows_blanked           : 31
+2027-01-01T16:18:44.750644 | bad_total_market_rows_blanked        : 34
+2027-01-01T16:18:44.750661 | bad_spread_market_rows_blanked       : 34
+2027-01-01T16:18:44.750678 | bad_odds_market_rows_blanked_total   : 99
+2027-01-01T16:18:44.750695 | bad_total_line_rows_blanked          : 0
+2027-01-01T16:18:44.750712 | bad_spread_line_rows_blanked         : 0
+2027-01-01T16:18:44.750730 | bad_line_rows_blanked_total          : 0
+2027-01-01T16:18:44.750747 | spread_outlier_events_found          : 0
+2027-01-01T16:18:44.750764 | total_outlier_events_found           : 0
+2027-01-01T16:18:44.750781 | sportsbook_outlier_market_rows_blanked: 0
+2027-01-01T16:18:44.750799 | historical_cleaned_files_preserved   : 66
+2027-01-01T16:18:44.750816 | historical_raw_missing_cleaned_skipped: 3
+2027-01-01T16:18:44.750833 | prediction_duplicate_keys_kept_last  : 0
+2027-01-01T16:18:44.750851 | prediction_rows_removed              : 0
+2027-01-01T16:18:44.750869 | sportsbook_rows_removed              : 0
+2027-01-01T16:18:44.750887 | bias_files_with_adjusted_rows        : 1
+2027-01-01T16:18:44.750905 | bias_rows_adjusted                   : 6
+2027-01-01T16:18:44.750922 | prediction_files_written             : 67
+2027-01-01T16:18:44.750939 | prediction_rows_written              : 493
+2027-01-01T16:18:44.750957 | sportsbook_files_written             : 69
+2027-01-01T16:18:44.750974 | sportsbook_rows_written              : 511
+2027-01-01T16:18:44.750992 | league_detail_log                    : docs/win/basketball/errors/00_intake/clean_basketball_inputs_nba.txt
+2027-01-01T16:18:44.751012 | 
+2027-01-01T16:18:44.751030 | --- NCAAM ---
+2027-01-01T16:18:44.751048 | prediction_files_loaded              : 55
+2027-01-01T16:18:44.751066 | sportsbook_files_loaded              : 57
+2027-01-01T16:18:44.751083 | bad_ml_market_rows_blanked           : 906
+2027-01-01T16:18:44.751100 | bad_total_market_rows_blanked        : 616
+2027-01-01T16:18:44.751124 | bad_spread_market_rows_blanked       : 619
+2027-01-01T16:18:44.751141 | bad_odds_market_rows_blanked_total   : 2141
+2027-01-01T16:18:44.751157 | bad_total_line_rows_blanked          : 0
+2027-01-01T16:18:44.751174 | bad_spread_line_rows_blanked         : 0
+2027-01-01T16:18:44.751199 | bad_line_rows_blanked_total          : 0
+2027-01-01T16:18:44.751216 | spread_outlier_events_found          : 4
+2027-01-01T16:18:44.751232 | total_outlier_events_found           : 0
+2027-01-01T16:18:44.751249 | sportsbook_outlier_market_rows_blanked: 4
+2027-01-01T16:18:44.751265 | historical_cleaned_files_preserved   : 54
+2027-01-01T16:18:44.751281 | historical_raw_missing_cleaned_skipped: 3
+2027-01-01T16:18:44.751298 | prediction_duplicate_keys_kept_last  : 0
+2027-01-01T16:18:44.751320 | prediction_rows_removed              : 101
+2027-01-01T16:18:44.751338 | sportsbook_rows_removed              : 0
+2027-01-01T16:18:44.751355 | bias_files_with_adjusted_rows        : 1
+2027-01-01T16:18:44.751372 | bias_rows_adjusted                   : 12
+2027-01-01T16:18:44.751388 | prediction_files_written             : 55
+2027-01-01T16:18:44.751405 | prediction_rows_written              : 2189
+2027-01-01T16:18:44.751422 | sportsbook_files_written             : 57
+2027-01-01T16:18:44.751438 | sportsbook_rows_written              : 2959
+2027-01-01T16:18:44.751455 | league_detail_log                    : docs/win/basketball/errors/00_intake/clean_basketball_inputs_ncaam.txt
+2027-01-01T16:18:44.751474 | 
+2027-01-01T16:18:44.751490 | --- WNBA ---
+2027-01-01T16:18:44.751507 | prediction_files_loaded              : 116
+2027-01-01T16:18:44.751524 | sportsbook_files_loaded              : 125
+2027-01-01T16:18:44.751556 | bad_ml_market_rows_blanked           : 32
+2027-01-01T16:18:44.751575 | bad_total_market_rows_blanked        : 31
+2027-01-01T16:18:44.751591 | bad_spread_market_rows_blanked       : 32
+2027-01-01T16:18:44.751608 | bad_odds_market_rows_blanked_total   : 95
+2027-01-01T16:18:44.751625 | bad_total_line_rows_blanked          : 0
+2027-01-01T16:18:44.751641 | bad_spread_line_rows_blanked         : 0
+2027-01-01T16:18:44.751657 | bad_line_rows_blanked_total          : 0
+2027-01-01T16:18:44.751673 | spread_outlier_events_found          : 0
+2027-01-01T16:18:44.751689 | total_outlier_events_found           : 0
+2027-01-01T16:18:44.751706 | sportsbook_outlier_market_rows_blanked: 0
+2027-01-01T16:18:44.751722 | historical_cleaned_files_preserved   : 116
+2027-01-01T16:18:44.751738 | historical_raw_missing_cleaned_skipped: 11
+2027-01-01T16:18:44.751754 | prediction_duplicate_keys_kept_last  : 0
+2027-01-01T16:18:44.751771 | prediction_rows_removed              : 2
+2027-01-01T16:18:44.751788 | sportsbook_rows_removed              : 0
+2027-01-01T16:18:44.751804 | bias_files_with_adjusted_rows        : 0
+2027-01-01T16:18:44.751821 | bias_rows_adjusted                   : 0
+2027-01-01T16:18:44.751837 | prediction_files_written             : 116
+2027-01-01T16:18:44.751853 | prediction_rows_written              : 326
+2027-01-01T16:18:44.751870 | sportsbook_files_written             : 125
+2027-01-01T16:18:44.751887 | sportsbook_rows_written              : 346
+2027-01-01T16:18:44.751903 | league_detail_log                    : docs/win/basketball/errors/00_intake/clean_basketball_inputs_wnba.txt
+2027-01-01T16:18:44.751920 | 
+2027-01-01T16:18:44.751936 | STATUS: SUCCESS
+2027-01-01T16:18:44.751952 | ============================================================
